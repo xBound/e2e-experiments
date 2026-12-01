@@ -1,0 +1,28 @@
+diff --git a/src/execution/operator/join/physical_hash_join.cpp b/src/execution/operator/join/physical_hash_join.cpp
+--- a/src/execution/operator/join/physical_hash_join.cpp
++++ b/src/execution/operator/join/physical_hash_join.cpp
+@@ -969,6 +969,16 @@
+ 	sink.temporary_memory_state->UpdateReservation(context);
+ 	auto reservation = sink.temporary_memory_state->GetReservationForMemoryLimit();
+ 	sink.external = reservation < sink.total_size;
++	const bool resident_build_is_cheaper = sink.external && !ClientConfig::GetConfig(context).force_external &&
++	                                       sink.total_size <= sink.probe_side_requirement;
++	if (resident_build_is_cheaper) {
++		// A scaled reservation can make a tiny table external even though merely
++		// partitioning its probe stream costs more than retaining the whole build.
++		// Prefer the cheaper working set and keep its full native cost accounted.
++		sink.temporary_memory_state->SetMinimumReservation(sink.total_size);
++		sink.temporary_memory_state->SetRemainingSizeAndUpdateReservation(context, sink.total_size);
++		sink.external = false;
++	}
+ 	if (sink.external) {
+ 		// For external join we reduce the load factor, this may even prevent the external join altogether
+ 		ht.load_factor = JoinHashTable::EXTERNAL_LOAD_FACTOR;
+@@ -993,6 +1003,7 @@
+ 	}
+ 	DUCKDB_LOG(context, PhysicalOperatorLogType, *this, "PhysicalHashJoin", "Finalize",
+ 	           {{"external", to_string(sink.external)},
++	            {"resident_build_is_cheaper", to_string(resident_build_is_cheaper)},
+ 	            {"total_size_bytes", to_string(sink.total_size)},
+ 	            {"reservation_bytes", to_string(sink.temporary_memory_state->GetReservation())},
+ 	            {"usable_reservation_bytes", to_string(sink.temporary_memory_state->GetReservationForMemoryLimit())},

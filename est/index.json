@@ -1,0 +1,862 @@
+[
+  {
+    "path": "est/joblight/sf1/stock/act::imdb::joblight-build_probe_inputs_host=hausberg.jsonl",
+    "records": 368,
+    "kind": "actuals",
+    "sha256": "7464d3e66e2c9ad0e3d75c391a4440c80065c4b81512fdfadd8be62b20dbc9e1"
+  },
+  {
+    "path": "est/joblight/sf1/stock/act::imdb::joblight-joins.jsonl",
+    "records": 70,
+    "kind": "actuals",
+    "sha256": "f49ac4d636a0385b808dd522040aaaa6bce7bee1174c64e0f99e8f5aec835667"
+  },
+  {
+    "path": "est/joblight/sf1/stock/act::imdb::joblight-ndvs-1.jsonl",
+    "records": 696,
+    "kind": "actuals",
+    "sha256": "bd0e2cc712ea2d4684e0d69ec8be06b76ebad556788f571eb9cd9b57fb8b3d12"
+  },
+  {
+    "path": "est/joblight/sf1/stock/act::imdb::joblight-ndvs-128.jsonl",
+    "records": 696,
+    "kind": "actuals",
+    "sha256": "ed860fc4514ec0a4a3fc1fbde714fc60177e217a4f6e33f88462bf42a413807b"
+  },
+  {
+    "path": "est/joblight/sf1/stock/act::imdb::joblight-ndvs-16.jsonl",
+    "records": 696,
+    "kind": "actuals",
+    "sha256": "049c4db1e94d0fb716a7e92a4d43fae02b15f1e8e626c9786f9a526f5700d78f"
+  },
+  {
+    "path": "est/joblight/sf1/stock/act::imdb::joblight-ndvs-2.jsonl",
+    "records": 696,
+    "kind": "actuals",
+    "sha256": "999ca60ae6607d5df6b731e3d10f3f80d0ffa829a0335a3e517aedf4ac162f0a"
+  },
+  {
+    "path": "est/joblight/sf1/stock/act::imdb::joblight-ndvs-256.jsonl",
+    "records": 696,
+    "kind": "actuals",
+    "sha256": "c60d99286bd6574c64d18ce2ead76d5b3823b20558f97467d9bcf6038ee3ce22"
+  },
+  {
+    "path": "est/joblight/sf1/stock/act::imdb::joblight-ndvs-32.jsonl",
+    "records": 696,
+    "kind": "actuals",
+    "sha256": "3027f9c0ec065e54acde0b5d6993d6bc976b59284971a52597764ac01d16b547"
+  },
+  {
+    "path": "est/joblight/sf1/stock/act::imdb::joblight-ndvs-4.jsonl",
+    "records": 696,
+    "kind": "actuals",
+    "sha256": "232010ed1a04a120d2fb49b3e922e44842602b28425cd71469b9b8ffb62caeb7"
+  },
+  {
+    "path": "est/joblight/sf1/stock/act::imdb::joblight-ndvs-64.jsonl",
+    "records": 696,
+    "kind": "actuals",
+    "sha256": "34bfafe0649b0a08e9b0b9dd1834cd156982bce35f1fc685d0b724a8548708ae"
+  },
+  {
+    "path": "est/joblight/sf1/stock/act::imdb::joblight-ndvs-8.jsonl",
+    "records": 696,
+    "kind": "actuals",
+    "sha256": "a2cb694306680e5d19d27df062286ac42478c3b3a13514b98b70b623699c8108"
+  },
+  {
+    "path": "est/joblight/sf1/stock/act::imdb::joblight-queries-sorted.jsonl",
+    "records": 70,
+    "kind": "actuals",
+    "sha256": "8c68f35698a5068ebdb4af70e9f4c869b9bd6a618adf8b68475d0ae2c369eb2f"
+  },
+  {
+    "path": "est/joblight/sf1/stock/act::imdb::joblight-queries.jsonl",
+    "records": 70,
+    "kind": "actuals",
+    "sha256": "7d5f8bd28d9ec9992f668a017616c337669f949516e8552fc12a82c286c6cab5"
+  },
+  {
+    "path": "est/joblight/sf1/stock/act::imdb::joblight-subexpressions.jsonl",
+    "records": 950,
+    "kind": "actuals",
+    "sha256": "522abde6da6b8f94e2b1687a8e2f96d897cf29953ac7d3ebe540fbfd306f4c01"
+  },
+  {
+    "path": "est/joblight/sf1/stock/xbound::imdb::joblight-subexpressions_host=stoian_parts=1_ns=1_ub=0_l0-theta=8_hh-theta=12_heavy-limit=64_stats=vanilla_max-p=2_mcv=1024.jsonl",
+    "records": 950,
+    "kind": "lower_bounds",
+    "sha256": "a313bd2d731fc5fd419d184caa81eddd6982344ecd81e204b81b9b5a75a1c089"
+  },
+  {
+    "path": "est/joblight/sf1/stock/xbound::joblight-build_subplans_host=stoian_parts=16_ns=1_ub=0_l0-theta=8_hh-theta=12_max-p=2_mcv=1024.jsonl",
+    "records": 111,
+    "kind": "lower_bounds",
+    "sha256": "1818d8c9ee2d6ae6cf4fe6022140edf0577083e24f797e96384ffa77e1a58387"
+  },
+  {
+    "path": "est/joblight/sf1/stock/xbound::joblight-build_subplans_host=stoian_parts=1_ns=1_ub=0_l0-theta=8_hh-theta=12_max-p=10_mcv=1024.jsonl",
+    "records": 111,
+    "kind": "lower_bounds",
+    "sha256": "9801e6ff2411935725ce9d9a3577e0f2cabdebf57d90f0acaf2c43ae9a242c00"
+  },
+  {
+    "path": "est/joblight/sf1/stock/xbound::joblight-build_subplans_host=stoian_parts=1_ns=1_ub=0_l0-theta=8_hh-theta=12_max-p=2_mcv=1024.jsonl",
+    "records": 111,
+    "kind": "lower_bounds",
+    "sha256": "9801e6ff2411935725ce9d9a3577e0f2cabdebf57d90f0acaf2c43ae9a242c00"
+  },
+  {
+    "path": "est/joblight/sf1/stock/xbound::joblight-queries_host=hausberg_parts=16_ns=1_ub=0_l0-theta=8_hh-theta=12_mcv=1024.jsonl",
+    "records": 70,
+    "kind": "lower_bounds",
+    "sha256": "c8a2c121e70a5f486973c96fa9d94533dd539319dbab3856258393251dbe3089"
+  },
+  {
+    "path": "est/joblight/sf1/stock/xbound::joblight-queries_host=stoian_parts=16_ns=1_ub=0_l0-theta=8_hh-theta=0_max-p=10_mcv=1024.jsonl",
+    "records": 70,
+    "kind": "lower_bounds",
+    "sha256": "486dbd31bbd59750ed4f7d04d8f54cdc59815e916f98d886a6c9228e6a27110b"
+  },
+  {
+    "path": "est/joblight/sf1/stock/xbound::joblight-queries_host=stoian_parts=16_ns=1_ub=0_l0-theta=8_hh-theta=12_max-p=10_mcv=1024.jsonl",
+    "records": 70,
+    "kind": "lower_bounds",
+    "sha256": "6b6194bace5d71513ef2af322363afdbcb49924e6a6bf7285800665b486d679b"
+  },
+  {
+    "path": "est/joblight/sf1/stock/xbound::joblight-queries_host=stoian_parts=16_ns=1_ub=0_l0-theta=8_hh-theta=12_mcv=1024.jsonl",
+    "records": 70,
+    "kind": "lower_bounds",
+    "sha256": "d217e7a88fc2307597507873ef8d69a226cf8e8c7f7c715c0f09e0e6a0b20d09"
+  },
+  {
+    "path": "est/joblight/sf1/stock/xbound::joblight-queries_host=stoian_parts=1_ns=1_ub=0_l0-theta=8_hh-theta=12_heavy-limit=64_max-p=2_mcv=1024.jsonl",
+    "records": 70,
+    "kind": "lower_bounds",
+    "sha256": "889fcfd622f827917198a46764859a7a7aeee93ec34d72560357911e8365e161"
+  },
+  {
+    "path": "est/joblight/sf1/stock/xbound::joblight-queries_host=stoian_parts=1_ns=1_ub=0_l0-theta=8_hh-theta=12_max-p=10_mcv=1024.jsonl",
+    "records": 70,
+    "kind": "lower_bounds",
+    "sha256": "889fcfd622f827917198a46764859a7a7aeee93ec34d72560357911e8365e161"
+  },
+  {
+    "path": "est/joblight/sf1/stock/xbound::joblight-subexpressions_host=stoian_parts=16_ns=1_ub=0_l0-theta=8_hh-theta=12_max-p=10_mcv=1024_query=60-%3E27.jsonl",
+    "records": 1,
+    "kind": "lower_bounds",
+    "sha256": "c42caa4c0b3ebc962c6757b92e9ca7ece28371cd5f90f827ee178bc02a70d41b"
+  },
+  {
+    "path": "est/joblight/sf1/stock/xbound::joblight-subexpressions_host=stoian_parts=1_ns=1_ub=0_l0-theta=8_hh-theta=12_max-p=10_mcv=1024_query=60-%3E27.jsonl",
+    "records": 1,
+    "kind": "lower_bounds",
+    "sha256": "ae4f13a04f474f0db17f53ba07a96e2f817c3de626fa0df408ca78907e68af30"
+  },
+  {
+    "path": "est/joblight/sf1/stock/xbound::joblight-subexpressions_host=stoian_parts=256_ns=1_ub=0_l0-theta=8_hh-theta=12_max-p=10_mcv=1024_query=60-%3E27.jsonl",
+    "records": 1,
+    "kind": "lower_bounds",
+    "sha256": "b0f10979d74f33a80cd60c787c2fd7c93f22823ce328f1f5efde7c21a3169a65"
+  },
+  {
+    "path": "est/joblight/sf10/stock/act::imdb-sf10::joblight-subexpressions.jsonl",
+    "records": 950,
+    "kind": "actuals",
+    "sha256": "a1ef16b0c992407c325ebcecdeeec413a5b0393ec0a7b5f7b74eae1c2cd21caa"
+  },
+  {
+    "path": "est/joblight/sf10/stock/xbound::imdb-sf10::joblight-subexpressions_host=hausberg_parts=1_ns=1_ub=0_l0-theta=12_hh-theta=12_heavy-limit=64_stats=vanilla_max-p=2_tune-l0=1_mcv=1024.jsonl",
+    "records": 950,
+    "kind": "lower_bounds",
+    "sha256": "a34d6c85961e06f59a069db21bdb46d90c186000870c6e18f4f1ea797359a91c"
+  },
+  {
+    "path": "est/joblight/sf10/stock/xbound::imdb-sf10::joblight-subexpressions_host=hausberg_parts=1_ns=1_ub=0_l0-theta=5_hh-theta=12_heavy-limit=64_stats=vanilla_max-p=2_tune-l0=1_mcv=1024.jsonl",
+    "records": 950,
+    "kind": "lower_bounds",
+    "sha256": "64bcb8e45394309b4b944f3e565381449077e7ebfce28d8232fb8ac2f114c2ab"
+  },
+  {
+    "path": "est/joblight/sf10/stock/xbound::imdb-sf10::joblight-subexpressions_host=hausberg_parts=1_ns=1_ub=0_l0-theta=8_hh-theta=12_heavy-limit=64_stats=vanilla_max-p=2_tune-l0=1_mcv=1024.jsonl",
+    "records": 950,
+    "kind": "lower_bounds",
+    "sha256": "54a45ba29eaf8187c850196aad7cc02af01cf37ff0433df04ad40d952647db70"
+  },
+  {
+    "path": "est/joblight/sf10/stock/xbound::imdb-sf10::joblight-subexpressions_host=stoian_parts=1_ns=1_ub=0_l0-theta=12_hh-theta=12_heavy-limit=64_stats=vanilla_max-p=2_mcv=1024.jsonl",
+    "records": 950,
+    "kind": "lower_bounds",
+    "sha256": "336701e6e81fa743e0984ef527515d3ab8daa8cf29329b68fb3046528ce558cf"
+  },
+  {
+    "path": "est/joblight/sf10/stock/xbound::imdb-sf10::joblight-subexpressions_host=stoian_parts=1_ns=1_ub=0_l0-theta=12_hh-theta=12_heavy-limit=64_stats=vanilla_max-p=2_tune-l0=1_mcv=1024.jsonl",
+    "records": 950,
+    "kind": "lower_bounds",
+    "sha256": "336701e6e81fa743e0984ef527515d3ab8daa8cf29329b68fb3046528ce558cf"
+  },
+  {
+    "path": "est/joblight/sf10/stock/xbound::imdb-sf10::joblight-subexpressions_host=stoian_parts=1_ns=1_ub=0_l0-theta=5_hh-theta=12_heavy-limit=64_stats=vanilla_max-p=2_mcv=1024.jsonl",
+    "records": 950,
+    "kind": "lower_bounds",
+    "sha256": "0e001be9094ab604e01eea26efde65758b8a5889877736d277f6a250a85a878d"
+  },
+  {
+    "path": "est/joblight/sf10/stock/xbound::imdb-sf10::joblight-subexpressions_host=stoian_parts=1_ns=1_ub=0_l0-theta=5_hh-theta=12_heavy-limit=64_stats=vanilla_max-p=2_tune-l0=1_mcv=1024.jsonl",
+    "records": 950,
+    "kind": "lower_bounds",
+    "sha256": "0e001be9094ab604e01eea26efde65758b8a5889877736d277f6a250a85a878d"
+  },
+  {
+    "path": "est/joblight/sf10/stock/xbound::imdb-sf10::joblight-subexpressions_host=stoian_parts=1_ns=1_ub=0_l0-theta=8_hh-theta=12_heavy-limit=64_stats=vanilla_max-p=2_mcv=1024.jsonl",
+    "records": 950,
+    "kind": "lower_bounds",
+    "sha256": "a7fba75e163bd5190cdfb36305c4817c94264c2b33e8400719347f5445bf513a"
+  },
+  {
+    "path": "est/joblight/sf10/stock/xbound::imdb-sf10::joblight-subexpressions_host=stoian_parts=1_ns=1_ub=0_l0-theta=8_hh-theta=12_heavy-limit=64_stats=vanilla_max-p=2_tune-l0=1_mcv=1024.jsonl",
+    "records": 950,
+    "kind": "lower_bounds",
+    "sha256": "a7fba75e163bd5190cdfb36305c4817c94264c2b33e8400719347f5445bf513a"
+  },
+  {
+    "path": "est/so_dba_ceb/sf1/stock/act::so_dba::old_stackoverflow_dba_ceb-subqueries.jsonl",
+    "records": 1818,
+    "kind": "actuals",
+    "sha256": "2ed37e9cf4174706028b0cb5be2923002967925574d23d8d8f699e19ab85ae2c"
+  },
+  {
+    "path": "est/so_dba_ceb/sf1/stock/act::so_dba::so_dba_ceb-queries.jsonl",
+    "records": 145,
+    "kind": "actuals",
+    "sha256": "980c8879005cdfe0d7e050d389ba975e31493823ca9d0b35ec8ebf1fe52ec981"
+  },
+  {
+    "path": "est/so_dba_ceb/sf1/stock/act::so_dba::so_dba_ceb-subexpressions.jsonl",
+    "records": 3235,
+    "kind": "actuals",
+    "sha256": "341284c3852b5c0303a4f48c207d7e38f6e3f1f154fde71b7682e229f37c4fe1"
+  },
+  {
+    "path": "est/so_dba_ceb/sf1/stock/xbound::so_dba::so_dba_ceb-subexpressions_host=hausberg_parts=1_ns=1_ub=0_l0-theta=8_hh-theta=12_heavy-limit=1024_stats=vanilla_max-p=2_mcv=1024.jsonl",
+    "records": 3235,
+    "kind": "lower_bounds",
+    "sha256": "960a01542c8fe113ecab0067b8a9ab33c8dce1fe563f86dd1ac434862c03efe8"
+  },
+  {
+    "path": "est/so_dba_ceb/sf1/stock/xbound::so_dba::so_dba_ceb-subexpressions_host=hausberg_parts=1_ns=1_ub=0_l0-theta=8_hh-theta=12_heavy-limit=1024_stats=vanilla_max-p=2_two-pool=1_mcv=1024.jsonl",
+    "records": 3235,
+    "kind": "lower_bounds",
+    "sha256": "ba2a913dffafde6219c6e5610a2837a4dd4e3e69eeb809d7b6946acfbfb625b0"
+  },
+  {
+    "path": "est/so_dba_ceb/sf1/stock/xbound::so_dba::so_dba_ceb-subexpressions_host=hausberg_parts=1_ns=1_ub=0_l0-theta=8_hh-theta=12_heavy-limit=256_stats=vanilla_max-p=2_mcv=1024.jsonl",
+    "records": 3235,
+    "kind": "lower_bounds",
+    "sha256": "64b67056b6f9e626e2ee69ff7ddd3c0d2bea090452060d21697948862ee1045c"
+  },
+  {
+    "path": "est/so_dba_ceb/sf1/stock/xbound::so_dba::so_dba_ceb-subexpressions_host=hausberg_parts=1_ns=1_ub=0_l0-theta=8_hh-theta=12_heavy-limit=256_stats=vanilla_max-p=2_two-pool=1_mcv=1024.jsonl",
+    "records": 3235,
+    "kind": "lower_bounds",
+    "sha256": "832bf309899d13c6e466897f6c639c36d5006821cf1ed151f2ed9d0565a1424e"
+  },
+  {
+    "path": "est/so_dba_ceb/sf1/stock/xbound::so_dba::so_dba_ceb-subexpressions_host=hausberg_parts=1_ns=1_ub=0_l0-theta=8_hh-theta=12_heavy-limit=64_stats=vanilla_max-p=2_mcv=1024.jsonl",
+    "records": 3235,
+    "kind": "lower_bounds",
+    "sha256": "574760d1c5787e783d1f3c2ebdcb7ae11226adf45f7c2b835c33f7693f655150"
+  },
+  {
+    "path": "est/so_dba_ceb/sf1/stock/xbound::so_dba::so_dba_ceb-subexpressions_host=hausberg_parts=1_ns=1_ub=0_l0-theta=8_hh-theta=12_heavy-limit=64_stats=vanilla_max-p=2_two-pool=1_mcv=1024.jsonl",
+    "records": 3235,
+    "kind": "lower_bounds",
+    "sha256": "8f6702e362da586193fcd3cd14ea654488c10fd004f437bd736aae18177afbde"
+  },
+  {
+    "path": "est/so_full_ceb/sf1/stock/act::so_full::so_full_ceb-joins.jsonl",
+    "records": 146,
+    "kind": "actuals",
+    "sha256": "2bfdbe69f2d4fcae4cfdc7c0098feef15fd00228421ff66aa6fe81f124d0a612"
+  },
+  {
+    "path": "est/so_full_ceb/sf1/stock/act::so_full::so_full_ceb-queries.jsonl",
+    "records": 146,
+    "kind": "actuals",
+    "sha256": "0dfa935eb3d47991aa324f3c98f8f923026f7a11316873fd38d396b0333ada65"
+  },
+  {
+    "path": "est/so_full_ceb/sf1/stock/act::so_full::so_full_ceb-queries11.jsonl",
+    "records": 46,
+    "kind": "actuals",
+    "sha256": "9849c23333160b7ed746e7e77e80a37372c09769f46f4019f7694d0bd27bea4d"
+  },
+  {
+    "path": "est/so_full_ceb/sf1/stock/xbound::so_full::so_full_ceb-queries_host=hausberg_parts=1_ns=1_ub=0_l0-theta=8_hh-theta=12_heavy-limit=1024_max-p=2_mcv=1024.jsonl",
+    "records": 146,
+    "kind": "lower_bounds",
+    "sha256": "9bdb55dbca4874829809823a3bbe2f28afbd7b1a48c69373c0d0551ac2b5e4f4"
+  },
+  {
+    "path": "est/so_full_ceb/sf1/stock/xbound::so_full::so_full_ceb-queries_host=hausberg_parts=1_ns=1_ub=0_l0-theta=8_hh-theta=12_heavy-limit=1024_stats=vanilla_max-p=2_two-pool=1_mcv=1024.jsonl",
+    "records": 146,
+    "kind": "lower_bounds",
+    "sha256": "8695089a09ad42e96b6e95f0643405b6957b384fd25cc8f9fd531ac19c3f8ad7"
+  },
+  {
+    "path": "est/so_full_ceb/sf1/stock/xbound::so_full::so_full_ceb-queries_host=hausberg_parts=1_ns=1_ub=0_l0-theta=8_hh-theta=12_heavy-limit=128_max-p=2_mcv=1024.jsonl",
+    "records": 146,
+    "kind": "lower_bounds",
+    "sha256": "1dd257b7ffa05e6475777ce9ad734002377bacdecacacfa5cea8c32c8e7dd0f9"
+  },
+  {
+    "path": "est/so_full_ceb/sf1/stock/xbound::so_full::so_full_ceb-queries_host=hausberg_parts=1_ns=1_ub=0_l0-theta=8_hh-theta=12_heavy-limit=256_max-p=2_mcv=1024.jsonl",
+    "records": 146,
+    "kind": "lower_bounds",
+    "sha256": "a8a7fa16b1003a39b63d6e9310c313ea097c0f85ed970b7c2ceeb22a8aa2a7ab"
+  },
+  {
+    "path": "est/so_full_ceb/sf1/stock/xbound::so_full::so_full_ceb-queries_host=hausberg_parts=1_ns=1_ub=0_l0-theta=8_hh-theta=12_heavy-limit=256_stats=vanilla_max-p=2_two-pool=1_mcv=1024.jsonl",
+    "records": 146,
+    "kind": "lower_bounds",
+    "sha256": "596cec84175c04195fe7bbc97ecf67c420bdd73952ab8152a2607d78067dc20f"
+  },
+  {
+    "path": "est/so_full_ceb/sf1/stock/xbound::so_full::so_full_ceb-queries_host=hausberg_parts=1_ns=1_ub=0_l0-theta=8_hh-theta=12_heavy-limit=64_max-p=2_mcv=1024.jsonl",
+    "records": 146,
+    "kind": "lower_bounds",
+    "sha256": "f924756aec29019abc68be852e8c8986e3f655bbd6f65776c01662aa18ffbbbf"
+  },
+  {
+    "path": "est/so_full_ceb/sf1/stock/xbound::so_full::so_full_ceb-queries_host=hausberg_parts=1_ns=1_ub=0_l0-theta=8_hh-theta=12_heavy-limit=64_stats=vanilla_max-p=2_mcv=1024.jsonl",
+    "records": 16,
+    "kind": "lower_bounds",
+    "sha256": "a3a4463612ac5d52fba3ca8d6acdb23629ba7c85438b9e0b567e4212cd24b3d4"
+  },
+  {
+    "path": "est/so_full_ceb/sf1/stock/xbound::so_full::so_full_ceb-queries_host=hausberg_parts=1_ns=1_ub=0_l0-theta=8_hh-theta=12_heavy-limit=64_stats=vanilla_max-p=2_two-pool=1_mcv=1024.jsonl",
+    "records": 146,
+    "kind": "lower_bounds",
+    "sha256": "fad8ef49492a0a5d32f9947d9ea5eb6077d049cddcef0d6da611683429c0443f"
+  },
+  {
+    "path": "est/so_full_ceb/sf1/stock/xbound::so_full_ceb-joins_hostname=hausberg_parts=256_ns=1_ie=0_ub=0_dp=0_dyn=0_theta=1_heavy=1_mcv=5000.jsonl",
+    "records": 146,
+    "kind": "lower_bounds",
+    "sha256": "10776f6369bad18c692e722de363e57e0c21330de1a88b73734d55b051b89f5d"
+  },
+  {
+    "path": "est/so_full_ceb/sf1/stock/xbound::so_full_ceb-joins_hostname=hausberg_parts=8192_ns=1_ie=0_ub=0_dp=0_dyn=0_theta=1_mcv=5000.jsonl",
+    "records": 148,
+    "kind": "lower_bounds",
+    "sha256": "7dc690fa0d8ef536c50cd41655b8e286e4142240a8f6d369bb2381e902587d0f"
+  },
+  {
+    "path": "est/so_full_ceb/sf1/stock/xbound::so_full_ceb-queries00_hostname=hausberg_parts=256_ns=1_ie=0_ub=0_dp=0_dyn=0_theta=1_heavy=0_mcv=5000.jsonl",
+    "records": 146,
+    "kind": "lower_bounds",
+    "sha256": "c6cbd434358a16b45f7fae3804cfe58978312657a05d925d932d7c3bf0b1355e"
+  },
+  {
+    "path": "est/stats_ceb/sf1/stock/act::stats::stats_ceb-build_probe_inputs_host=hausberg.jsonl",
+    "records": 972,
+    "kind": "actuals",
+    "sha256": "317b91d97fdb0c9d7e03e0dd05c554159fd31c7cdd789c04f9d69cb6d434e73e"
+  },
+  {
+    "path": "est/stats_ceb/sf1/stock/act::stats::stats_ceb-joins.jsonl",
+    "records": 46,
+    "kind": "actuals",
+    "sha256": "290117f42cbe86611bb985712127ad3d44b92d92de49c0802e2be9561455d9a7"
+  },
+  {
+    "path": "est/stats_ceb/sf1/stock/act::stats::stats_ceb-queries-sorted.jsonl",
+    "records": 146,
+    "kind": "actuals",
+    "sha256": "2b840b9d12e5c3688bcb5767edeeef191b5c0d774e2be73cfd0bc3fad3ae3f93"
+  },
+  {
+    "path": "est/stats_ceb/sf1/stock/act::stats::stats_ceb-queries.jsonl",
+    "records": 146,
+    "kind": "actuals",
+    "sha256": "fca4378a9488f4b44a631bcaeb3579d240a1ba9e2191956d0e446834ee373c22"
+  },
+  {
+    "path": "est/stats_ceb/sf1/stock/act::stats::stats_ceb-subexpressions.jsonl",
+    "records": 3226,
+    "kind": "actuals",
+    "sha256": "c49cd6ac5f1865f8f3f723906fba30a814e4355a61d46d904ecf6b4804e0ce36"
+  },
+  {
+    "path": "est/stats_ceb/sf1/stock/xbound::stats::stats_ceb-build_subplans_host=hausberg_parts=1_ns=1_ub=0_l0-theta=8_hh-theta=12_heavy-limit=1024_max-p=2_certified=1_two-pool=1_mcv=1024.jsonl",
+    "records": 486,
+    "kind": "lower_bounds",
+    "sha256": "c62b66da896f2a41f5ba68e820c6704f7f58552475c9250f14e86fe15fcfbe84"
+  },
+  {
+    "path": "est/stats_ceb/sf1/stock/xbound::stats::stats_ceb-build_subplans_host=hausberg_parts=1_ns=1_ub=0_l0-theta=8_hh-theta=12_heavy-limit=128_max-p=10_certified=1_two-pool=1_mcv=1024.jsonl",
+    "records": 6,
+    "kind": "lower_bounds",
+    "sha256": "41d51dc4328dffc3efecd0af154a6332042af09fb54b9d81fa2dac8418e70966"
+  },
+  {
+    "path": "est/stats_ceb/sf1/stock/xbound::stats::stats_ceb-build_subplans_host=hausberg_parts=1_ns=1_ub=0_l0-theta=8_hh-theta=12_heavy-limit=256_max-p=2_certified=1_two-pool=1_mcv=1024.jsonl",
+    "records": 486,
+    "kind": "lower_bounds",
+    "sha256": "5437ef41cc136f34d533b11962f396f04b9a865487d9a1c772c26759215c3e1f"
+  },
+  {
+    "path": "est/stats_ceb/sf1/stock/xbound::stats::stats_ceb-build_subplans_host=hausberg_parts=1_ns=1_ub=0_l0-theta=8_hh-theta=12_heavy-limit=64_max-p=2_certified=1_two-pool=1_mcv=1024.jsonl",
+    "records": 486,
+    "kind": "lower_bounds",
+    "sha256": "de0eb8d2b4c4a2f717c860ba561ae63fc6715955ffb4e977ab7f93b4c63d0d2a"
+  },
+  {
+    "path": "est/stats_ceb/sf1/stock/xbound::stats::stats_ceb-queries_host=stoian_parts=1_ns=1_ub=0_l0-theta=8_hh-theta=12_heavy-limit=64_max-p=2_mcv=1024.jsonl",
+    "records": 3,
+    "kind": "lower_bounds",
+    "sha256": "7019426c3dac11bf9ac3e184f4cde899954ce13427395a4233b741dd8a73203a"
+  },
+  {
+    "path": "est/stats_ceb/sf1/stock/xbound::stats::stats_ceb-subexpressions_host=hausberg_parts=1_ns=1_ub=0_l0-theta=8_hh-theta=12_heavy-limit=1024_stats=vanilla_max-p=2_mcv=1024.jsonl",
+    "records": 3226,
+    "kind": "lower_bounds",
+    "sha256": "e5f835e7394daa464d9c264a863cb54493aad85cedd0ff54a18991d509a162e4"
+  },
+  {
+    "path": "est/stats_ceb/sf1/stock/xbound::stats::stats_ceb-subexpressions_host=hausberg_parts=1_ns=1_ub=0_l0-theta=8_hh-theta=12_heavy-limit=1024_stats=vanilla_max-p=2_two-pool=1_mcv=1024.jsonl",
+    "records": 3226,
+    "kind": "lower_bounds",
+    "sha256": "d926d857148caf6aa13e65cb6be8ef8d93b136a4a9ca00ebabf1d240bc63fdf3"
+  },
+  {
+    "path": "est/stats_ceb/sf1/stock/xbound::stats::stats_ceb-subexpressions_host=hausberg_parts=1_ns=1_ub=0_l0-theta=8_hh-theta=12_heavy-limit=1024_stats=vanilla_max-p=2_two-pool=1_tuned=1_tune-l0=1_tune-2key-light=1_mcv=1024.jsonl",
+    "records": 3226,
+    "kind": "lower_bounds",
+    "sha256": "779b24c4d02a70ff749396c789a3a9d1f0e0ccd06e7e51b75b4bfe283d4fe90c"
+  },
+  {
+    "path": "est/stats_ceb/sf1/stock/xbound::stats::stats_ceb-subexpressions_host=hausberg_parts=1_ns=1_ub=0_l0-theta=8_hh-theta=12_heavy-limit=256_stats=vanilla_max-p=2_mcv=1024.jsonl",
+    "records": 3226,
+    "kind": "lower_bounds",
+    "sha256": "8ab79542581c114065ab7b7f615ed29c0c74bcc038fec98899368493deb9a4ea"
+  },
+  {
+    "path": "est/stats_ceb/sf1/stock/xbound::stats::stats_ceb-subexpressions_host=hausberg_parts=1_ns=1_ub=0_l0-theta=8_hh-theta=12_heavy-limit=256_stats=vanilla_max-p=2_two-pool=1_mcv=1024.jsonl",
+    "records": 3226,
+    "kind": "lower_bounds",
+    "sha256": "74c7fca042551f9c0d138523846b485ec12974ad0fad669aa843dde5bdab2056"
+  },
+  {
+    "path": "est/stats_ceb/sf1/stock/xbound::stats::stats_ceb-subexpressions_host=hausberg_parts=1_ns=1_ub=0_l0-theta=8_hh-theta=12_heavy-limit=256_stats=vanilla_max-p=2_two-pool=1_tuned=1_tune-l0=1_tune-2key-light=1_mcv=1024.jsonl",
+    "records": 3226,
+    "kind": "lower_bounds",
+    "sha256": "36210721ec0bb3b4df99b68479b219a4c718b73738b7f01de5f229d06be66a07"
+  },
+  {
+    "path": "est/stats_ceb/sf1/stock/xbound::stats::stats_ceb-subexpressions_host=hausberg_parts=1_ns=1_ub=0_l0-theta=8_hh-theta=12_heavy-limit=64_stats=vanilla_max-p=2_mcv=1024.jsonl",
+    "records": 3226,
+    "kind": "lower_bounds",
+    "sha256": "0146d1cb17de699bdb768308f1b52e443bc486cb52d6ad0bffa236f9566b9a10"
+  },
+  {
+    "path": "est/stats_ceb/sf1/stock/xbound::stats::stats_ceb-subexpressions_host=hausberg_parts=1_ns=1_ub=0_l0-theta=8_hh-theta=12_heavy-limit=64_stats=vanilla_max-p=2_two-pool=1_mcv=1024.jsonl",
+    "records": 3226,
+    "kind": "lower_bounds",
+    "sha256": "ffe302133ab6a74adf1d69c2e8b733beb9d6203b2410d30de3474b46c1f0f6ac"
+  },
+  {
+    "path": "est/stats_ceb/sf1/stock/xbound::stats::stats_ceb-subexpressions_host=hausberg_parts=1_ns=1_ub=0_l0-theta=8_hh-theta=12_heavy-limit=64_stats=vanilla_max-p=2_two-pool=1_tuned=1_tune-l0=1_tune-2key-light=1_mcv=1024.jsonl",
+    "records": 3226,
+    "kind": "lower_bounds",
+    "sha256": "5e373aa00d7a97abd675c83d2bb024a772ca4f01a55103b661f3ecd32942d7b1"
+  },
+  {
+    "path": "est/stats_ceb/sf1/stock/xbound::stats::stats_ceb-subexpressions_host=stoian_parts=1_ns=1_ub=0_l0-theta=8_hh-theta=12_heavy-limit=1024_stats=vanilla_max-p=2_mcv=1024.jsonl",
+    "records": 3226,
+    "kind": "lower_bounds",
+    "sha256": "e57ef3698d442885ba9f617abaf84d0fbf875d04c2baa315f273e201018d591f"
+  },
+  {
+    "path": "est/stats_ceb/sf1/stock/xbound::stats::stats_ceb-subexpressions_host=stoian_parts=1_ns=1_ub=0_l0-theta=8_hh-theta=12_heavy-limit=1024_stats=vanilla_max-p=2_two-pool=1_mcv=1024.jsonl",
+    "records": 3226,
+    "kind": "lower_bounds",
+    "sha256": "7802af68ca39a3cce5e0bf823363458c20cdf27d2a84b6fed4e4603d5e96e9f8"
+  },
+  {
+    "path": "est/stats_ceb/sf1/stock/xbound::stats::stats_ceb-subexpressions_host=stoian_parts=1_ns=1_ub=0_l0-theta=8_hh-theta=12_heavy-limit=1024_stats=vanilla_max-p=2_two-pool=1_tuned=1_tune-l0=1_tune-2key-light=1_mcv=1024.jsonl",
+    "records": 3226,
+    "kind": "lower_bounds",
+    "sha256": "84e528614b673b11fde30c52e0d60a6bfa54520ef25c3db055ee83714899ba9a"
+  },
+  {
+    "path": "est/stats_ceb/sf1/stock/xbound::stats::stats_ceb-subexpressions_host=stoian_parts=1_ns=1_ub=0_l0-theta=8_hh-theta=12_heavy-limit=256_stats=vanilla_max-p=2_mcv=1024.jsonl",
+    "records": 3226,
+    "kind": "lower_bounds",
+    "sha256": "891802bc8dc3c342ff9bec773774d83d4106598e7a8ce4420944e4a85b76568a"
+  },
+  {
+    "path": "est/stats_ceb/sf1/stock/xbound::stats::stats_ceb-subexpressions_host=stoian_parts=1_ns=1_ub=0_l0-theta=8_hh-theta=12_heavy-limit=256_stats=vanilla_max-p=2_two-pool=1_mcv=1024.jsonl",
+    "records": 3226,
+    "kind": "lower_bounds",
+    "sha256": "e38db3fe442a4dd095daa88499a698783ada3632570d9f814af4ebdfbad2053e"
+  },
+  {
+    "path": "est/stats_ceb/sf1/stock/xbound::stats::stats_ceb-subexpressions_host=stoian_parts=1_ns=1_ub=0_l0-theta=8_hh-theta=12_heavy-limit=256_stats=vanilla_max-p=2_two-pool=1_tuned=1_mcv=1024.jsonl",
+    "records": 3226,
+    "kind": "lower_bounds",
+    "sha256": "e38db3fe442a4dd095daa88499a698783ada3632570d9f814af4ebdfbad2053e"
+  },
+  {
+    "path": "est/stats_ceb/sf1/stock/xbound::stats::stats_ceb-subexpressions_host=stoian_parts=1_ns=1_ub=0_l0-theta=8_hh-theta=12_heavy-limit=256_stats=vanilla_max-p=2_two-pool=1_tuned=1_tune-l0=1_mcv=1024.jsonl",
+    "records": 3226,
+    "kind": "lower_bounds",
+    "sha256": "e38db3fe442a4dd095daa88499a698783ada3632570d9f814af4ebdfbad2053e"
+  },
+  {
+    "path": "est/stats_ceb/sf1/stock/xbound::stats::stats_ceb-subexpressions_host=stoian_parts=1_ns=1_ub=0_l0-theta=8_hh-theta=12_heavy-limit=256_stats=vanilla_max-p=2_two-pool=1_tuned=1_tune-l0=1_tune-2key-light=1_mcv=1024.jsonl",
+    "records": 3226,
+    "kind": "lower_bounds",
+    "sha256": "c952d75fb26403dc6b88871ddd4952e5b18146860ec9468d2bb83666a3945f44"
+  },
+  {
+    "path": "est/stats_ceb/sf1/stock/xbound::stats::stats_ceb-subexpressions_host=stoian_parts=1_ns=1_ub=0_l0-theta=8_hh-theta=12_heavy-limit=64_stats=vanilla_max-p=2_mcv=1024.jsonl",
+    "records": 3226,
+    "kind": "lower_bounds",
+    "sha256": "32243adb71cfd52a67333a8c148675003ca69c90c7ce773c01fa43022ea3c902"
+  },
+  {
+    "path": "est/stats_ceb/sf1/stock/xbound::stats::stats_ceb-subexpressions_host=stoian_parts=1_ns=1_ub=0_l0-theta=8_hh-theta=12_heavy-limit=64_stats=vanilla_max-p=2_two-pool=1_mcv=1024.jsonl",
+    "records": 3226,
+    "kind": "lower_bounds",
+    "sha256": "201f2c1b995970b8a17b58b3bc6099147e89c32c897ca2111a2c3f0296ce7f6e"
+  },
+  {
+    "path": "est/stats_ceb/sf1/stock/xbound::stats::stats_ceb-subexpressions_host=stoian_parts=1_ns=1_ub=0_l0-theta=8_hh-theta=12_heavy-limit=64_stats=vanilla_max-p=2_two-pool=1_tuned=1_mcv=1024.jsonl",
+    "records": 3226,
+    "kind": "lower_bounds",
+    "sha256": "201f2c1b995970b8a17b58b3bc6099147e89c32c897ca2111a2c3f0296ce7f6e"
+  },
+  {
+    "path": "est/stats_ceb/sf1/stock/xbound::stats::stats_ceb-subexpressions_host=stoian_parts=1_ns=1_ub=0_l0-theta=8_hh-theta=12_heavy-limit=64_stats=vanilla_max-p=2_two-pool=1_tuned=1_tune-l0=1_mcv=1024.jsonl",
+    "records": 3226,
+    "kind": "lower_bounds",
+    "sha256": "201f2c1b995970b8a17b58b3bc6099147e89c32c897ca2111a2c3f0296ce7f6e"
+  },
+  {
+    "path": "est/stats_ceb/sf1/stock/xbound::stats::stats_ceb-subexpressions_host=stoian_parts=1_ns=1_ub=0_l0-theta=8_hh-theta=12_heavy-limit=64_stats=vanilla_max-p=2_two-pool=1_tuned=1_tune-l0=1_tune-2key-light=1_mcv=1024.jsonl",
+    "records": 3226,
+    "kind": "lower_bounds",
+    "sha256": "7f3cb9abf66387be4834b5c55c301609683ec1783212f72dbc99b434efe76692"
+  },
+  {
+    "path": "est/stats_ceb/sf1/stock/xbound::stats_ceb-build_subplans_host=hausberg_parts=1_ns=1_ub=0_l0-theta=8_hh-theta=12_max-p=10_certified=1_two-pool=1_mcv=1024.jsonl",
+    "records": 338,
+    "kind": "lower_bounds",
+    "sha256": "de65cfde0f67c4ea075ef21092cd224e40df7f2af437f344af30aff37ba723db"
+  },
+  {
+    "path": "est/stats_ceb/sf1/stock/xbound::stats_ceb-queries_host=stoian_parts=1_ns=1_ub=0_l0-theta=8_hh-theta=0_max-p=10_mcv=1024.jsonl",
+    "records": 146,
+    "kind": "lower_bounds",
+    "sha256": "1f15436dc65d806c0e642a6ae07bb7098af0248f8e155eeface47890abcf3a32"
+  },
+  {
+    "path": "est/stats_ceb/sf1/stock/xbound::stats_ceb-queries_host=stoian_parts=1_ns=1_ub=0_l0-theta=8_hh-theta=12_max-p=10_mcv=1024.jsonl",
+    "records": 146,
+    "kind": "lower_bounds",
+    "sha256": "32f8d1dca2221ae541d0975c6820838a861c23d1d6faacd49a3ffed53ad1e5be"
+  },
+  {
+    "path": "est/stats_ceb/sf1/stock/xbound::stats_ceb-queries_host=stoian_parts=1_ns=1_ub=0_l0-theta=8_hh-theta=12_max-p=10_two-pool=1_mcv=1024.jsonl",
+    "records": 146,
+    "kind": "lower_bounds",
+    "sha256": "efaea1b648247f37f972eb3ea6e462037e80289f0424d41e7ad03a14a58b39fd"
+  },
+  {
+    "path": "est/build_probe/joblight/stoian/imdb-sf10/stock-1.5.6_threads=8/parts=16_ns=1_ub=0_l0-theta=8_hh-theta=12_heavy-limit=64_max-p=2_mcv=1024/act::imdb-sf10::joblight-build_probe_inputs.jsonl",
+    "records": 368,
+    "kind": "actuals",
+    "sha256": "44534ae014f7884e5b9a53f38e60aeb6640dd1a29b741b8c2ff2a50838e989f3"
+  },
+  {
+    "path": "est/build_probe/joblight/stoian/imdb-sf10/stock-1.5.6_threads=8/parts=1_ns=1_ub=0_l0-theta=12_hh-theta=12_heavy-limit=64_max-p=2_mcv=1024/act::imdb-sf10::joblight-build_probe_inputs.jsonl",
+    "records": 368,
+    "kind": "actuals",
+    "sha256": "44534ae014f7884e5b9a53f38e60aeb6640dd1a29b741b8c2ff2a50838e989f3"
+  },
+  {
+    "path": "est/build_probe/joblight/stoian/imdb-sf10/stock-1.5.6_threads=8/parts=1_ns=1_ub=0_l0-theta=12_hh-theta=12_heavy-limit=64_max-p=2_mcv=1024/xbound::imdb-sf10::joblight-build_probe_inputs_parts=1_ns=1_ub=0_l0-theta=12_hh-theta=12_heavy-limit=64_max-p=2_mcv=1024.jsonl",
+    "records": 368,
+    "kind": "lower_bounds",
+    "sha256": "9004f59745d94fcc2a40df7fe291d3fce3f567c5a2289f717152527f00b0ec06"
+  },
+  {
+    "path": "est/build_probe/joblight/stoian/imdb-sf10/stock-1.5.6_threads=8/parts=1_ns=1_ub=0_l0-theta=12_hh-theta=12_heavy-limit=64_stats=vanilla_max-p=2_mcv=1024/act::imdb-sf10::joblight-build_probe_inputs.jsonl",
+    "records": 716,
+    "kind": "actuals",
+    "sha256": "a0b341acdaa46baa724d2d9b1dcefb073feadfd63f9a0c096227598a12a205d9"
+  },
+  {
+    "path": "est/build_probe/joblight/stoian/imdb-sf10/stock-1.5.6_threads=8/parts=1_ns=1_ub=0_l0-theta=12_hh-theta=12_heavy-limit=64_stats=vanilla_max-p=2_mcv=1024/xbound::imdb-sf10::joblight-build_probe_inputs_parts=1_ns=1_ub=0_l0-theta=12_hh-theta=12_heavy-limit=64_stats=vanilla_max-p=2_mcv=1024.jsonl",
+    "records": 368,
+    "kind": "lower_bounds",
+    "sha256": "c1a09b313b582c8bc201986d12a58ef8bf585b00f2283df4053965ca8754417a"
+  },
+  {
+    "path": "est/build_probe/joblight/stoian/imdb-sf10/stock-1.5.6_threads=8/parts=1_ns=1_ub=0_l0-theta=5_hh-theta=12_heavy-limit=64_max-p=2_mcv=1024/act::imdb-sf10::joblight-build_probe_inputs.jsonl",
+    "records": 368,
+    "kind": "actuals",
+    "sha256": "44534ae014f7884e5b9a53f38e60aeb6640dd1a29b741b8c2ff2a50838e989f3"
+  },
+  {
+    "path": "est/build_probe/joblight/stoian/imdb-sf10/stock-1.5.6_threads=8/parts=1_ns=1_ub=0_l0-theta=5_hh-theta=12_heavy-limit=64_max-p=2_mcv=1024/xbound::imdb-sf10::joblight-build_probe_inputs_parts=1_ns=1_ub=0_l0-theta=5_hh-theta=12_heavy-limit=64_max-p=2_mcv=1024.jsonl",
+    "records": 368,
+    "kind": "lower_bounds",
+    "sha256": "c0c573cff0b4e15d0a0fff20836ae19c47e16a3702489ddad96ff5856be190c5"
+  },
+  {
+    "path": "est/build_probe/joblight/stoian/imdb-sf10/stock-1.5.6_threads=8/parts=1_ns=1_ub=0_l0-theta=5_hh-theta=12_heavy-limit=64_stats=vanilla_max-p=2_mcv=1024/act::imdb-sf10::joblight-build_probe_inputs.jsonl",
+    "records": 716,
+    "kind": "actuals",
+    "sha256": "a0b341acdaa46baa724d2d9b1dcefb073feadfd63f9a0c096227598a12a205d9"
+  },
+  {
+    "path": "est/build_probe/joblight/stoian/imdb-sf10/stock-1.5.6_threads=8/parts=1_ns=1_ub=0_l0-theta=5_hh-theta=12_heavy-limit=64_stats=vanilla_max-p=2_mcv=1024/xbound::imdb-sf10::joblight-build_probe_inputs_parts=1_ns=1_ub=0_l0-theta=5_hh-theta=12_heavy-limit=64_stats=vanilla_max-p=2_mcv=1024.jsonl",
+    "records": 368,
+    "kind": "lower_bounds",
+    "sha256": "a074ee81654bad2afa39c338293ffc5eca8f8d499677ca1b9960d4ffe6e97063"
+  },
+  {
+    "path": "est/build_probe/joblight/stoian/imdb-sf10/stock-1.5.6_threads=8/parts=1_ns=1_ub=0_l0-theta=8_hh-theta=12_heavy-limit=64_max-p=2_mcv=1024/act::imdb-sf10::joblight-build_probe_inputs.jsonl",
+    "records": 368,
+    "kind": "actuals",
+    "sha256": "44534ae014f7884e5b9a53f38e60aeb6640dd1a29b741b8c2ff2a50838e989f3"
+  },
+  {
+    "path": "est/build_probe/joblight/stoian/imdb-sf10/stock-1.5.6_threads=8/parts=1_ns=1_ub=0_l0-theta=8_hh-theta=12_heavy-limit=64_max-p=2_mcv=1024/xbound::imdb-sf10::joblight-build_probe_inputs_parts=1_ns=1_ub=0_l0-theta=8_hh-theta=12_heavy-limit=64_max-p=2_mcv=1024.jsonl",
+    "records": 368,
+    "kind": "lower_bounds",
+    "sha256": "1b289a3ce8addc48447f75a25d58fd9e19e289c903afa2c9321a61b94fcca5f5"
+  },
+  {
+    "path": "est/build_probe/joblight/stoian/imdb-sf10/stock-1.5.6_threads=8/parts=1_ns=1_ub=0_l0-theta=8_hh-theta=12_heavy-limit=64_stats=vanilla_max-p=2_mcv=1024/act::imdb-sf10::joblight-build_probe_inputs.jsonl",
+    "records": 716,
+    "kind": "actuals",
+    "sha256": "a0b341acdaa46baa724d2d9b1dcefb073feadfd63f9a0c096227598a12a205d9"
+  },
+  {
+    "path": "est/build_probe/joblight/stoian/imdb-sf10/stock-1.5.6_threads=8/parts=1_ns=1_ub=0_l0-theta=8_hh-theta=12_heavy-limit=64_stats=vanilla_max-p=2_mcv=1024/xbound::imdb-sf10::joblight-build_probe_inputs_parts=1_ns=1_ub=0_l0-theta=8_hh-theta=12_heavy-limit=64_stats=vanilla_max-p=2_mcv=1024.jsonl",
+    "records": 368,
+    "kind": "lower_bounds",
+    "sha256": "7eff1151d8383765bd9dc3452b5f69dd3817bc6ffc95fa6a9748d5a269a5eecc"
+  },
+  {
+    "path": "est/build_probe/joblight/stoian/stock-1.5.6_threads=8/parts=1_ns=1_ub=0_l0-theta=8_hh-theta=12_heavy-limit=64_max-p=2_mcv=1024/act::imdb::joblight-build_probe_inputs.jsonl",
+    "records": 368,
+    "kind": "actuals",
+    "sha256": "7464d3e66e2c9ad0e3d75c391a4440c80065c4b81512fdfadd8be62b20dbc9e1"
+  },
+  {
+    "path": "est/build_probe/stats_ceb/stoian/stock-1.5.6_threads=8/parts=1_ns=1_ub=0_l0-theta=8_hh-theta=12_heavy-limit=128_max-p=2_certified=1_two-pool=1_mcv=1024/act::stats::stats_ceb-build_probe_inputs.jsonl",
+    "records": 972,
+    "kind": "actuals",
+    "sha256": "6ae7a8798fd3f9230540665d339f33abc7937d473cd7fac7f9fe2c0917444486"
+  },
+  {
+    "path": "est/build_probe/stats_ceb/stoian/stock-1.5.6_threads=8/parts=1_ns=1_ub=0_l0-theta=8_hh-theta=12_heavy-limit=256_max-p=2_certified=1_two-pool=1_mcv=1024/act::stats::stats_ceb-build_probe_inputs.jsonl",
+    "records": 972,
+    "kind": "actuals",
+    "sha256": "6ae7a8798fd3f9230540665d339f33abc7937d473cd7fac7f9fe2c0917444486"
+  },
+  {
+    "path": "est/build_probe/stats_ceb/stoian/stock-1.5.6_threads=8/parts=1_ns=1_ub=0_l0-theta=8_hh-theta=12_heavy-limit=64_max-p=2_certified=1_two-pool=1_mcv=1024/act::stats::stats_ceb-build_probe_inputs.jsonl",
+    "records": 972,
+    "kind": "actuals",
+    "sha256": "6ae7a8798fd3f9230540665d339f33abc7937d473cd7fac7f9fe2c0917444486"
+  },
+  {
+    "path": "est/stats_ceb/sf1/stock/xbound::stats_ceb-queries_host=stoian_parts=16_ns=1_ub=0_l0-theta=8_hh-theta=0_max-p=10_mcv=1024.jsonl",
+    "records": 89,
+    "unbounded_source_records": 57,
+    "kind": "lower_bounds",
+    "sha256": "f882807dbe151a2a5aa0ea81ac4ad987a4adb15763d1ae3461b104dc5d3e4bf2"
+  },
+  {
+    "path": "est/stats_ceb/sf1/stock/xbound::stats_ceb-build_probe_inputs_host=hausberg_parts=1_ns=1_ub=0_l0-theta=8_hh-theta=12_max-p=10_certified=1_two-pool=1_mcv=1024.jsonl",
+    "records": 340,
+    "unbounded_source_records": 632,
+    "kind": "lower_bounds",
+    "sha256": "e606063edf3b7d33c59abfd351749b1026a94402bf7b2e8ddf1412deb2acb640"
+  },
+  {
+    "path": "est/joblight/sf1/stock/xbound::imdb::joblight-build_subplans_host=stoian_parts=1_ns=1_ub=0_l0-theta=8_hh-theta=12_heavy-limit=64_max-p=2_mcv=1024.jsonl",
+    "records": 111,
+    "unbounded_source_records": 73,
+    "kind": "lower_bounds",
+    "sha256": "11278af9ba1e247076b9815329c6abf65428bf7ce03a8d82b34e715505d6b77d"
+  },
+  {
+    "path": "est/joblight/sf1/stock/xbound::joblight-subexpressions_host=stoian_parts=1_ns=1_ub=0_l0-theta=8_hh-theta=12_max-p=10_mcv=1024.jsonl",
+    "records": 696,
+    "unbounded_source_records": 254,
+    "kind": "lower_bounds",
+    "sha256": "b5696eb7ba0bcab94d5e9d99f93066ee2945da3a6d7a500618d2530cb28d0cd1"
+  },
+  {
+    "path": "est/joblight/sf1/stock/xbound::joblight-build_probe_inputs_host=hausberg_parts=1_ns=1_ub=0_l0-theta=8_hh-theta=12_max-p=10_mcv=1024.jsonl",
+    "records": 114,
+    "unbounded_source_records": 254,
+    "kind": "lower_bounds",
+    "sha256": "d4f2da7e3bdb90e0a7e22e16dde06b26dc7d7e8ab7ccb912b6c0f527216fc430"
+  },
+  {
+    "path": "est/joblight/sf10/stock/xbound::imdb-sf10::joblight-build_subplans_host=hausberg_parts=1_ns=1_ub=0_l0-theta=12_hh-theta=12_heavy-limit=64_max-p=2_mcv=1024.jsonl",
+    "records": 114,
+    "unbounded_source_records": 70,
+    "kind": "lower_bounds",
+    "sha256": "f338ee04e4bb74eb834e208c585d63047500de1baca81330e4902d5a9e119f2f"
+  },
+  {
+    "path": "est/joblight/sf10/stock/xbound::imdb-sf10::joblight-build_subplans_host=hausberg_parts=1_ns=1_ub=0_l0-theta=5_hh-theta=12_heavy-limit=64_max-p=2_mcv=1024.jsonl",
+    "records": 114,
+    "unbounded_source_records": 70,
+    "kind": "lower_bounds",
+    "sha256": "9ab9975cd7eed79ef297241d45e144b824a2946642370f4fa9b5fff3296718fe"
+  },
+  {
+    "path": "est/joblight/sf10/stock/xbound::imdb-sf10::joblight-build_subplans_host=hausberg_parts=16_ns=1_ub=0_l0-theta=8_hh-theta=12_heavy-limit=64_max-p=2_mcv=1024.jsonl",
+    "records": 114,
+    "unbounded_source_records": 70,
+    "kind": "lower_bounds",
+    "sha256": "59851b7705927c6bb86d7b8de1bd3b83722c531ec29f56d160c9883ec9f8123c"
+  },
+  {
+    "path": "est/joblight/sf10/stock/xbound::imdb-sf10::joblight-build_subplans_host=hausberg_parts=1_ns=1_ub=0_l0-theta=8_hh-theta=12_heavy-limit=64_max-p=2_mcv=1024.jsonl",
+    "records": 114,
+    "unbounded_source_records": 70,
+    "kind": "lower_bounds",
+    "sha256": "b3bff726c9a529b5f4aa32182755ccf676429be0ad52c400890775f47520532c"
+  },
+  {
+    "path": "est/so_full_ceb/sf1/stock/xbound::so_full_ceb-queries00_hostname=hausberg_parts=256_ns=1_ie=0_ub=0_dp=0_dyn=0_theta=1_heavy=1_mcv=1024.jsonl",
+    "records": 89,
+    "unbounded_source_records": 57,
+    "kind": "lower_bounds",
+    "sha256": "18ba55fc194e54547cae893e94c09d57d1e9479fb272f4fbe09e11da9b51ece9"
+  },
+  {
+    "path": "est/so_full_ceb/sf1/stock/xbound::so_full_ceb-queries00_host=hausberg_parts=4_ns=1_ub=0_l0-theta=5_hh-theta=12_mcv=1024.jsonl",
+    "records": 89,
+    "unbounded_source_records": 57,
+    "kind": "lower_bounds",
+    "sha256": "2a13df6e044c9a2928558621f3b7d1a76a5f9f27cc4a95f6356e161d139a1ec1"
+  },
+  {
+    "path": "est/so_full_ceb/sf1/stock/xbound::so_full_ceb-queries00_host=hausberg_parts=256_ns=1_ub=0_l0-theta=8_hh-theta=12_mcv=1024.jsonl",
+    "records": 89,
+    "unbounded_source_records": 57,
+    "kind": "lower_bounds",
+    "sha256": "89c3d0646e65a276c4b5527caa66d6f532374edf1a7ade9354fff4f1d79fe08a"
+  },
+  {
+    "path": "est/so_full_ceb/sf1/stock/xbound::so_full_ceb-queries00_host=hausberg_parts=16_ns=1_ub=0_l0-theta=8_hh-theta=8_mcv=1024.jsonl",
+    "records": 89,
+    "unbounded_source_records": 57,
+    "kind": "lower_bounds",
+    "sha256": "92f8e55f865fd7f5cb86a29b7e780cb82c751ddaab08073f5d9c2d515f9e645f"
+  },
+  {
+    "path": "est/so_full_ceb/sf1/stock/xbound::so_full_ceb-queries00_host=hausberg_parts=4_ns=1_ub=0_l0-theta=8_hh-theta=12_mcv=1024.jsonl",
+    "records": 89,
+    "unbounded_source_records": 57,
+    "kind": "lower_bounds",
+    "sha256": "96705806ff6b2a0e6c31b6b015cd9d72452e6eb669df9d4498e3c0a2ac4e5cd8"
+  },
+  {
+    "path": "est/so_full_ceb/sf1/stock/xbound::so_full_ceb-queries00_host=hausberg_parts=256_ns=1_ub=0_l0-theta=5_hh-theta=12_mcv=1024.jsonl",
+    "records": 89,
+    "unbounded_source_records": 57,
+    "kind": "lower_bounds",
+    "sha256": "290903e7d6570938049ad730f149c18036a289410ed5bbae4c521451d6559117"
+  },
+  {
+    "path": "est/so_full_ceb/sf1/stock/xbound::so_full_ceb-queries00_host=hausberg_parts=256_ns=1_ub=0_l0-theta=8_hh-theta=8_mcv=1024.jsonl",
+    "records": 89,
+    "unbounded_source_records": 57,
+    "kind": "lower_bounds",
+    "sha256": "d27862c0cee9e5c8845dcb2ca31dc3bdc54231e3646c8a5accc3099ae861821c"
+  },
+  {
+    "path": "est/so_full_ceb/sf1/stock/xbound::so_full_ceb-queries00_host=hausberg_parts=16_ns=1_ub=0_l0-theta=5_hh-theta=12_mcv=1024.jsonl",
+    "records": 89,
+    "unbounded_source_records": 57,
+    "kind": "lower_bounds",
+    "sha256": "a20a79ff0b7a9c1465af478e12144fdc6fa05ae13ab9db7b7bd412720229cb65"
+  },
+  {
+    "path": "est/so_full_ceb/sf1/stock/xbound::so_full_ceb-queries00_host=hausberg_parts=16_ns=1_ub=0_l0-theta=16_hh-theta=12_mcv=1024.jsonl",
+    "records": 89,
+    "unbounded_source_records": 57,
+    "kind": "lower_bounds",
+    "sha256": "1018915216332e1ed9a6b40d5b059f745237db9d48960b847730db51dd3d4224"
+  },
+  {
+    "path": "est/so_full_ceb/sf1/stock/xbound::so_full_ceb-queries00_host=hausberg_parts=256_ns=1_ub=0_l0-theta=6_hh-theta=12_mcv=1024.jsonl",
+    "records": 89,
+    "unbounded_source_records": 57,
+    "kind": "lower_bounds",
+    "sha256": "5c97b9f40be03c6126d9a55d301f8d8b8b54d889bd26304ede3c1cbd81385da3"
+  },
+  {
+    "path": "est/so_full_ceb/sf1/stock/xbound::so_full_ceb-queries00_hostname=hausberg_parts=256_ns=1_ie=0_ub=0_dp=0_dyn=0_theta=1_heavy=1_mcv=5000.jsonl",
+    "records": 89,
+    "unbounded_source_records": 57,
+    "kind": "lower_bounds",
+    "sha256": "18ba55fc194e54547cae893e94c09d57d1e9479fb272f4fbe09e11da9b51ece9"
+  },
+  {
+    "path": "est/so_full_ceb/sf1/stock/xbound::so_full_ceb-queries00_host=hausberg_parts=16_ns=1_ub=0_l0-theta=8_hh-theta=12_mcv=1024.jsonl",
+    "records": 89,
+    "unbounded_source_records": 57,
+    "kind": "lower_bounds",
+    "sha256": "9af3b67103a71fd2db0153974a673190a774d620eae85cd2f9e90cd4076d8c26"
+  },
+  {
+    "path": "est/build_probe/stats_ceb/stoian/stock-1.5.6_threads=8/parts=1_ns=1_ub=0_l0-theta=8_hh-theta=12_heavy-limit=256_max-p=2_certified=1_two-pool=1_mcv=1024/xbound::stats::stats_ceb-build_probe_inputs_parts=1_ns=1_ub=0_l0-theta=8_hh-theta=12_heavy-limit=256_max-p=2_certified=1_two-pool=1_mcv=1024.jsonl",
+    "records": 340,
+    "unbounded_source_records": 632,
+    "kind": "lower_bounds",
+    "sha256": "b45d80316e3f32dd5b582f02029a8fe1c7dceb245782f7c9c952c916f0b2eae3"
+  },
+  {
+    "path": "est/build_probe/stats_ceb/stoian/stock-1.5.6_threads=8/parts=1_ns=1_ub=0_l0-theta=8_hh-theta=12_heavy-limit=64_max-p=2_certified=1_two-pool=1_mcv=1024/xbound::stats::stats_ceb-build_probe_inputs_parts=1_ns=1_ub=0_l0-theta=8_hh-theta=12_heavy-limit=64_max-p=2_certified=1_two-pool=1_mcv=1024.jsonl",
+    "records": 340,
+    "unbounded_source_records": 632,
+    "kind": "lower_bounds",
+    "sha256": "d691e3f2a065c34c42102d3379e7431f789aad6ac1a418b02a350ab469befb8b"
+  },
+  {
+    "path": "est/build_probe/stats_ceb/stoian/stock-1.5.6_threads=8/parts=1_ns=1_ub=0_l0-theta=8_hh-theta=12_heavy-limit=128_max-p=2_certified=1_two-pool=1_mcv=1024/xbound::stats::stats_ceb-build_probe_inputs_parts=1_ns=1_ub=0_l0-theta=8_hh-theta=12_heavy-limit=128_max-p=2_certified=1_two-pool=1_mcv=1024.jsonl",
+    "records": 340,
+    "unbounded_source_records": 632,
+    "kind": "lower_bounds",
+    "sha256": "0b13072563ab47166a51dad67439604caf98d4e7125c7f8f09848969d208d0c7"
+  },
+  {
+    "path": "est/build_probe/joblight/stoian/imdb-sf10/stock-1.5.6_threads=8/parts=16_ns=1_ub=0_l0-theta=8_hh-theta=12_heavy-limit=64_max-p=2_mcv=1024/xbound::imdb-sf10::joblight-build_probe_inputs_parts=16_ns=1_ub=0_l0-theta=8_hh-theta=12_heavy-limit=64_max-p=2_mcv=1024.jsonl",
+    "records": 114,
+    "unbounded_source_records": 254,
+    "kind": "lower_bounds",
+    "sha256": "2a308c7b41531b9fde1359901c49c234e04d9d0ae0b29e843b20a9d88b46b73c"
+  },
+  {
+    "path": "est/build_probe/joblight/stoian/stock-1.5.6_threads=8/parts=1_ns=1_ub=0_l0-theta=8_hh-theta=12_heavy-limit=64_max-p=2_mcv=1024/xbound::imdb::joblight-build_probe_inputs_parts=1_ns=1_ub=0_l0-theta=8_hh-theta=12_heavy-limit=64_max-p=2_mcv=1024.jsonl",
+    "records": 114,
+    "unbounded_source_records": 254,
+    "kind": "lower_bounds",
+    "sha256": "c672fed22e66cc43f8ff37ccc0b3ae8c7881c380249025367ad542f342561d51"
+  }
+]

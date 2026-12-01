@@ -1,0 +1,402 @@
+diff --git a/src/include/duckdb/storage/buffer/spill_io_counters.hpp b/src/include/duckdb/storage/buffer/spill_io_counters.hpp
+new file mode 100644
+--- /dev/null
++++ b/src/include/duckdb/storage/buffer/spill_io_counters.hpp
+@@ -0,0 +1,31 @@
++#pragma once
++
++#include "duckdb/common/atomic.hpp"
++#include "duckdb/common/common.hpp"
++
++namespace duckdb {
++
++//! Monotonic byte counts for successful temporary-file I/O, after compression.
++//! Each counter is independently atomic; snapshots do not synchronize execution.
++//! Never reset shared counters: a profiler subtracts its own start snapshot.
++class SpillIOCounters {
++public:
++	void AddRead(idx_t bytes) {
++		bytes_read.fetch_add(bytes, std::memory_order_relaxed);
++	}
++	void AddWritten(idx_t bytes) {
++		bytes_written.fetch_add(bytes, std::memory_order_relaxed);
++	}
++	idx_t GetRead() const {
++		return bytes_read.load(std::memory_order_relaxed);
++	}
++	idx_t GetWritten() const {
++		return bytes_written.load(std::memory_order_relaxed);
++	}
++
++private:
++	atomic<idx_t> bytes_read {0};
++	atomic<idx_t> bytes_written {0};
++};
++
++} // namespace duckdb
+diff --git a/src/include/duckdb/storage/buffer_manager.hpp b/src/include/duckdb/storage/buffer_manager.hpp
+--- a/src/include/duckdb/storage/buffer_manager.hpp
++++ b/src/include/duckdb/storage/buffer_manager.hpp
+@@ -136,6 +136,7 @@
+ 	                                                   unique_ptr<FileBuffer> buffer);
+ 	//! Delete the temporary file containing the block memory.
+ 	virtual void DeleteTemporaryFile(BlockMemory &memory);
++
+ };
+ 
+ } // namespace duckdb
+diff --git a/src/include/duckdb/main/query_profiler.hpp b/src/include/duckdb/main/query_profiler.hpp
+--- a/src/include/duckdb/main/query_profiler.hpp
++++ b/src/include/duckdb/main/query_profiler.hpp
+@@ -241,6 +241,10 @@
+ 	bool is_explain_analyze;
+ 	//! Whether root metrics have been finalized for output
+ 	bool metrics_finalized;
++	//! Database-wide spill I/O at query start. Other concurrent queries are included
++	//! in the interval delta; this is unambiguous for sequential query experiments.
++	idx_t spill_bytes_read_at_start = 0;
++	idx_t spill_bytes_written_at_start = 0;
+ 
+ public:
+ 	const TreeMap &GetTreeMap() const {
+diff --git a/src/main/query_profiler.cpp b/src/main/query_profiler.cpp
+--- a/src/main/query_profiler.cpp
++++ b/src/main/query_profiler.cpp
+@@ -13,6 +13,7 @@
+ #include "duckdb/main/client_config.hpp"
+ #include "duckdb/main/client_context.hpp"
+ #include "duckdb/main/client_data.hpp"
++#include "duckdb/main/database.hpp"
+ #include "duckdb/main/profiling_utils.hpp"
+ #include "duckdb/main/profiling_info.hpp"
+ #include "duckdb/storage/buffer/buffer_pool.hpp"
+@@ -97,6 +98,9 @@
+ 
+ void QueryProfiler::Start(const string &query) {
+ 	Reset();
++	const auto &spill_io = DatabaseInstance::GetDatabase(context).GetBufferPool().GetSpillIOCounters();
++	spill_bytes_read_at_start = spill_io.GetRead();
++	spill_bytes_written_at_start = spill_io.GetWritten();
+ 	running = true;
+ 	query_metrics.query_name = query;
+ 	query_metrics.latency_timer = make_uniq<ActiveTimer>(StartTimer(MetricType::LATENCY));
+@@ -110,6 +114,8 @@
+ 	running = false;
+ 	query_metrics.Reset();
+ 	metrics_finalized = false;
++	spill_bytes_read_at_start = 0;
++	spill_bytes_written_at_start = 0;
+ }
+ 
+ void QueryProfiler::StartQuery(const string &query, bool is_explain_analyze_p, bool start_at_optimizer) {
+@@ -1042,6 +1048,15 @@
+ 			ProfilingUtils::CollectMetrics(metric.first, query_metrics, metric.second, *root, child_info);
+ 		}
+ 	}
++	const auto &spill_io = DatabaseInstance::GetDatabase(context).GetBufferPool().GetSpillIOCounters();
++	if (info.Enabled(settings, MetricType::SYSTEM_TOTAL_SPILL_BYTES_READ)) {
++		info.metrics[MetricType::SYSTEM_TOTAL_SPILL_BYTES_READ] =
++		    Value::UBIGINT(spill_io.GetRead() - spill_bytes_read_at_start);
++	}
++	if (info.Enabled(settings, MetricType::SYSTEM_TOTAL_SPILL_BYTES_WRITTEN)) {
++		info.metrics[MetricType::SYSTEM_TOTAL_SPILL_BYTES_WRITTEN] =
++		    Value::UBIGINT(spill_io.GetWritten() - spill_bytes_written_at_start);
++	}
+ 	metrics_finalized = true;
+ }
+ 
+diff --git a/src/storage/temporary_file_manager.cpp b/src/storage/temporary_file_manager.cpp
+--- a/src/storage/temporary_file_manager.cpp
++++ b/src/storage/temporary_file_manager.cpp
+@@ -5,6 +5,7 @@
+ #include "duckdb/common/enum_util.hpp"
+ #include "duckdb/parallel/task_scheduler.hpp"
+ #include "duckdb/storage/buffer/temporary_file_information.hpp"
++#include "duckdb/storage/buffer/buffer_pool.hpp"
+ #include "duckdb/main/database.hpp"
+ #include "duckdb/main/settings.hpp"
+ #include "duckdb/common/encryption_functions.hpp"
+@@ -239,16 +240,20 @@
+ 	}
+ 
+ 	idx_t read_position = GetPositionInFile(block_index);
++	auto &spill_io = buffer_manager.GetBufferPool().GetSpillIOCounters();
+ 	if (IsEncrypted()) {
+ 		uint8_t encryption_metadata[DEFAULT_ENCRYPTED_BUFFER_HEADER_SIZE];
+ 		//! Read nonce and tag.
+ 		handle->Read(context, encryption_metadata, DEFAULT_ENCRYPTED_BUFFER_HEADER_SIZE, read_position);
++		spill_io.AddRead(DEFAULT_ENCRYPTED_BUFFER_HEADER_SIZE);
+ 		//! Read the encrypted compressed buffer.
+ 		handle->Read(context, read_buffer, read_size, read_position + DEFAULT_ENCRYPTED_BUFFER_HEADER_SIZE);
++		spill_io.AddRead(read_size);
+ 		//! Decrypt the compressed buffer.
+ 		EncryptionEngine::DecryptTemporaryBuffer(db, read_buffer, read_size, encryption_metadata);
+ 	} else {
+ 		handle->Read(context, read_buffer, read_size, read_position);
++		spill_io.AddRead(read_size);
+ 	}
+ 
+ 	if (is_uncompressed) {
+@@ -293,15 +298,19 @@
+ 		write_size = TemporaryBufferSizeToSize(identifier.size);
+ 	}
+ 	idx_t write_position = GetPositionInFile(block_index);
++	auto &spill_io = db.GetBufferPool().GetSpillIOCounters();
+ 	if (IsEncrypted()) {
+ 		uint8_t encryption_metadata[DEFAULT_ENCRYPTED_BUFFER_HEADER_SIZE];
+ 		EncryptionEngine::EncryptTemporaryBuffer(db, write_buffer, write_size, encryption_metadata);
+ 
+ 		handle->Write(QueryContext(), encryption_metadata, DEFAULT_ENCRYPTED_BUFFER_HEADER_SIZE, write_position);
++		spill_io.AddWritten(DEFAULT_ENCRYPTED_BUFFER_HEADER_SIZE);
+ 		handle->Write(QueryContext(), write_buffer, write_size, write_position + DEFAULT_ENCRYPTED_BUFFER_HEADER_SIZE);
++		spill_io.AddWritten(write_size);
+ 	} else {
+ 		// write file directly
+ 		handle->Write(QueryContext(), write_buffer, write_size, write_position);
++		spill_io.AddWritten(write_size);
+ 	}
+ }
+ 
+diff --git a/src/storage/standard_buffer_manager.cpp b/src/storage/standard_buffer_manager.cpp
+--- a/src/storage/standard_buffer_manager.cpp
++++ b/src/storage/standard_buffer_manager.cpp
+@@ -497,7 +497,9 @@
+ 	//! for very large buffers, we store the size of the buffer in plaintext.
+ 	idx_t block_header_size = buffer.GetHeaderSize();
+ 	handle->Write(QueryContext(), &buffer.size, sizeof(idx_t), 0);
++	GetBufferPool().GetSpillIOCounters().AddWritten(sizeof(idx_t));
+ 	handle->Write(QueryContext(), &block_header_size, sizeof(idx_t), sizeof(idx_t));
++	GetBufferPool().GetSpillIOCounters().AddWritten(sizeof(idx_t));
+ 
+ 	idx_t offset = sizeof(idx_t) * 2;
+ 
+@@ -506,10 +508,12 @@
+ 		EncryptionEngine::EncryptTemporaryBuffer(db, buffer.InternalBuffer(), buffer.AllocSize(), encryption_metadata);
+ 		//! Write the nonce (and tag for GCM).
+ 		handle->Write(QueryContext(), encryption_metadata, DEFAULT_ENCRYPTED_BUFFER_HEADER_SIZE, offset);
++		GetBufferPool().GetSpillIOCounters().AddWritten(DEFAULT_ENCRYPTED_BUFFER_HEADER_SIZE);
+ 		offset += DEFAULT_ENCRYPTED_BUFFER_HEADER_SIZE;
+ 	}
+ 
+ 	buffer.Write(QueryContext(), *handle, offset);
++	GetBufferPool().GetSpillIOCounters().AddWritten(buffer.AllocSize());
+ }
+ 
+ unique_ptr<FileBuffer> StandardBufferManager::ReadTemporaryBuffer(QueryContext context, MemoryTag tag,
+@@ -539,7 +543,9 @@
+ 	auto &fs = FileSystem::GetFileSystem(db);
+ 	auto handle = fs.OpenFile(path, FileFlags::FILE_FLAGS_READ);
+ 	handle->Read(context, &block_size, sizeof(idx_t), 0);
++	GetBufferPool().GetSpillIOCounters().AddRead(sizeof(idx_t));
+ 	handle->Read(context, &block_header_size, sizeof(idx_t), sizeof(idx_t));
++	GetBufferPool().GetSpillIOCounters().AddRead(sizeof(idx_t));
+ 
+ 	idx_t offset = sizeof(idx_t) * 2;
+ 	if (EncryptTemporaryFiles()) {
+@@ -568,14 +574,17 @@
+ 		//! Read nonce and tag from file.
+ 		uint8_t encryption_metadata[DEFAULT_ENCRYPTED_BUFFER_HEADER_SIZE];
+ 		handle->Read(context, encryption_metadata, DEFAULT_ENCRYPTED_BUFFER_HEADER_SIZE, sizeof(idx_t) * 2);
++		GetBufferPool().GetSpillIOCounters().AddRead(DEFAULT_ENCRYPTED_BUFFER_HEADER_SIZE);
+ 
+ 		//! Read and decrypt the buffer.
+ 		buffer->Read(context, *handle, offset);
++		GetBufferPool().GetSpillIOCounters().AddRead(buffer->AllocSize());
+ 		EncryptionEngine::DecryptTemporaryBuffer(GetDatabase(), buffer->InternalBuffer(), buffer->AllocSize(),
+ 		                                         encryption_metadata);
+ 	} else {
+ 		// unencrypted: read the data directly
+ 		buffer->Read(context, *handle, offset);
++		GetBufferPool().GetSpillIOCounters().AddRead(buffer->AllocSize());
+ 	}
+ 
+ 	handle.reset();
+diff --git a/src/common/enums/metric_type.json b/src/common/enums/metric_type.json
+--- a/src/common/enums/metric_type.json
++++ b/src/common/enums/metric_type.json
+@@ -140,6 +140,24 @@
+         "is_default": true,
+         "query_root": true,
+         "collection_method": "query_metric"
++      },
++      {
++        "name": "SYSTEM_TOTAL_SPILL_BYTES_READ",
++        "enum_value": 104,
++        "description": "Database-instance temporary-file bytes read during the profiling window, after compression, including headers and repeated I/O. Includes concurrent queries sharing the buffer manager.",
++        "type": "uint64",
++        "unit": "bytes",
++        "is_default": true,
++        "query_root": true
++      },
++      {
++        "name": "SYSTEM_TOTAL_SPILL_BYTES_WRITTEN",
++        "enum_value": 105,
++        "description": "Database-instance temporary-file bytes written during the profiling window, after compression, including headers and repeated I/O. Includes concurrent queries sharing the buffer manager.",
++        "type": "uint64",
++        "unit": "bytes",
++        "is_default": true,
++        "query_root": true
+       }
+     ]
+   },
+diff --git a/src/include/duckdb/common/enums/metric_type.hpp b/src/include/duckdb/common/enums/metric_type.hpp
+--- a/src/include/duckdb/common/enums/metric_type.hpp
++++ b/src/include/duckdb/common/enums/metric_type.hpp
+@@ -45,6 +45,8 @@
+ 	BLOCKED_THREAD_TIME = 1,
+ 	SYSTEM_PEAK_BUFFER_MEMORY = 14,
+ 	SYSTEM_PEAK_TEMP_DIR_SIZE = 15,
++	SYSTEM_TOTAL_SPILL_BYTES_READ = 104,
++	SYSTEM_TOTAL_SPILL_BYTES_WRITTEN = 105,
+ 	TOTAL_MEMORY_ALLOCATED = 91,
+ 	// File metrics
+ 	ATTACH_LOAD_STORAGE_LATENCY = 92,
+diff --git a/src/common/enums/metric_type.cpp b/src/common/enums/metric_type.cpp
+--- a/src/common/enums/metric_type.cpp
++++ b/src/common/enums/metric_type.cpp
+@@ -74,6 +74,8 @@
+ 		MetricType::ROWS_RETURNED,
+ 		MetricType::SYSTEM_PEAK_BUFFER_MEMORY,
+ 		MetricType::SYSTEM_PEAK_TEMP_DIR_SIZE,
++		MetricType::SYSTEM_TOTAL_SPILL_BYTES_READ,
++		MetricType::SYSTEM_TOTAL_SPILL_BYTES_WRITTEN,
+ 		MetricType::TOTAL_BYTES_READ,
+ 		MetricType::TOTAL_BYTES_WRITTEN,
+ 		MetricType::TOTAL_MEMORY_ALLOCATED,
+@@ -161,6 +163,8 @@
+ 		MetricType::ROWS_RETURNED,
+ 		MetricType::SYSTEM_PEAK_BUFFER_MEMORY,
+ 		MetricType::SYSTEM_PEAK_TEMP_DIR_SIZE,
++		MetricType::SYSTEM_TOTAL_SPILL_BYTES_READ,
++		MetricType::SYSTEM_TOTAL_SPILL_BYTES_WRITTEN,
+ 		MetricType::TOTAL_BYTES_READ,
+ 		MetricType::TOTAL_BYTES_WRITTEN,
+ 		MetricType::TOTAL_MEMORY_ALLOCATED,
+@@ -192,6 +196,8 @@
+ 	case MetricType::ROWS_RETURNED:
+ 	case MetricType::SYSTEM_PEAK_BUFFER_MEMORY:
+ 	case MetricType::SYSTEM_PEAK_TEMP_DIR_SIZE:
++	case MetricType::SYSTEM_TOTAL_SPILL_BYTES_READ:
++	case MetricType::SYSTEM_TOTAL_SPILL_BYTES_WRITTEN:
+ 	case MetricType::TOTAL_BYTES_READ:
+ 	case MetricType::TOTAL_BYTES_WRITTEN:
+ 	case MetricType::TOTAL_MEMORY_ALLOCATED:
+@@ -209,6 +215,8 @@
+ 		MetricType::BLOCKED_THREAD_TIME,
+ 		MetricType::SYSTEM_PEAK_BUFFER_MEMORY,
+ 		MetricType::SYSTEM_PEAK_TEMP_DIR_SIZE,
++		MetricType::SYSTEM_TOTAL_SPILL_BYTES_READ,
++		MetricType::SYSTEM_TOTAL_SPILL_BYTES_WRITTEN,
+ 		MetricType::TOTAL_MEMORY_ALLOCATED,
+ 	};
+ }
+@@ -218,6 +226,8 @@
+ 	case MetricType::BLOCKED_THREAD_TIME:
+ 	case MetricType::SYSTEM_PEAK_BUFFER_MEMORY:
+ 	case MetricType::SYSTEM_PEAK_TEMP_DIR_SIZE:
++	case MetricType::SYSTEM_TOTAL_SPILL_BYTES_READ:
++	case MetricType::SYSTEM_TOTAL_SPILL_BYTES_WRITTEN:
+ 	case MetricType::TOTAL_MEMORY_ALLOCATED:
+ 		return true;
+ 	default:
+@@ -364,6 +374,8 @@
+ 		MetricType::LATENCY,
+ 		MetricType::QUERY_NAME,
+ 		MetricType::ROWS_RETURNED,
++		MetricType::SYSTEM_TOTAL_SPILL_BYTES_READ,
++		MetricType::SYSTEM_TOTAL_SPILL_BYTES_WRITTEN,
+ 		MetricType::TOTAL_BYTES_READ,
+ 		MetricType::TOTAL_BYTES_WRITTEN,
+ 		MetricType::TOTAL_MEMORY_ALLOCATED,
+@@ -384,6 +396,8 @@
+ 	case MetricType::LATENCY:
+ 	case MetricType::QUERY_NAME:
+ 	case MetricType::ROWS_RETURNED:
++	case MetricType::SYSTEM_TOTAL_SPILL_BYTES_READ:
++	case MetricType::SYSTEM_TOTAL_SPILL_BYTES_WRITTEN:
+ 	case MetricType::TOTAL_BYTES_READ:
+ 	case MetricType::TOTAL_BYTES_WRITTEN:
+ 	case MetricType::TOTAL_MEMORY_ALLOCATED:
+diff --git a/src/main/profiling_utils.cpp b/src/main/profiling_utils.cpp
+--- a/src/main/profiling_utils.cpp
++++ b/src/main/profiling_utils.cpp
+@@ -85,6 +85,8 @@
+ 	case MetricType::ROWS_RETURNED:
+ 	case MetricType::SYSTEM_PEAK_BUFFER_MEMORY:
+ 	case MetricType::SYSTEM_PEAK_TEMP_DIR_SIZE:
++	case MetricType::SYSTEM_TOTAL_SPILL_BYTES_READ:
++	case MetricType::SYSTEM_TOTAL_SPILL_BYTES_WRITTEN:
+ 	case MetricType::TOTAL_BYTES_READ:
+ 	case MetricType::TOTAL_BYTES_WRITTEN:
+ 	case MetricType::TOTAL_MEMORY_ALLOCATED:
+@@ -141,6 +143,8 @@
+ 	case MetricType::ROWS_RETURNED:
+ 	case MetricType::SYSTEM_PEAK_BUFFER_MEMORY:
+ 	case MetricType::SYSTEM_PEAK_TEMP_DIR_SIZE:
++	case MetricType::SYSTEM_TOTAL_SPILL_BYTES_READ:
++	case MetricType::SYSTEM_TOTAL_SPILL_BYTES_WRITTEN:
+ 	case MetricType::TOTAL_BYTES_READ:
+ 	case MetricType::TOTAL_BYTES_WRITTEN:
+ 	case MetricType::TOTAL_MEMORY_ALLOCATED:
+diff --git a/src/common/enum_util.cpp b/src/common/enum_util.cpp
+--- a/src/common/enum_util.cpp
++++ b/src/common/enum_util.cpp
+@@ -3159,6 +3159,8 @@
+ 		{ static_cast<uint32_t>(MetricType::BLOCKED_THREAD_TIME), "BLOCKED_THREAD_TIME" },
+ 		{ static_cast<uint32_t>(MetricType::SYSTEM_PEAK_BUFFER_MEMORY), "SYSTEM_PEAK_BUFFER_MEMORY" },
+ 		{ static_cast<uint32_t>(MetricType::SYSTEM_PEAK_TEMP_DIR_SIZE), "SYSTEM_PEAK_TEMP_DIR_SIZE" },
++		{ static_cast<uint32_t>(MetricType::SYSTEM_TOTAL_SPILL_BYTES_READ), "SYSTEM_TOTAL_SPILL_BYTES_READ" },
++		{ static_cast<uint32_t>(MetricType::SYSTEM_TOTAL_SPILL_BYTES_WRITTEN), "SYSTEM_TOTAL_SPILL_BYTES_WRITTEN" },
+ 		{ static_cast<uint32_t>(MetricType::TOTAL_MEMORY_ALLOCATED), "TOTAL_MEMORY_ALLOCATED" },
+ 		{ static_cast<uint32_t>(MetricType::ATTACH_LOAD_STORAGE_LATENCY), "ATTACH_LOAD_STORAGE_LATENCY" },
+ 		{ static_cast<uint32_t>(MetricType::ATTACH_REPLAY_WAL_LATENCY), "ATTACH_REPLAY_WAL_LATENCY" },
+@@ -3224,12 +3226,12 @@
+ 
+ template<>
+ const char* EnumUtil::ToChars<MetricType>(MetricType value) {
+-	return StringUtil::EnumToString(GetMetricTypeValues(), 72, "MetricType", static_cast<uint32_t>(value));
++	return StringUtil::EnumToString(GetMetricTypeValues(), 74, "MetricType", static_cast<uint32_t>(value));
+ }
+ 
+ template<>
+ MetricType EnumUtil::FromString<MetricType>(const char *value) {
+-	return static_cast<MetricType>(StringUtil::StringToEnum(GetMetricTypeValues(), 72, "MetricType", value));
++	return static_cast<MetricType>(StringUtil::StringToEnum(GetMetricTypeValues(), 74, "MetricType", value));
+ }
+ 
+ const StringUtil::EnumStringLiteral *GetMultiFileColumnMappingModeValues() {
+diff --git a/src/include/duckdb/storage/buffer/buffer_pool.hpp b/src/include/duckdb/storage/buffer/buffer_pool.hpp
+--- a/src/include/duckdb/storage/buffer/buffer_pool.hpp
++++ b/src/include/duckdb/storage/buffer/buffer_pool.hpp
+@@ -16,6 +16,7 @@
+ #include "duckdb/common/optional_ptr.hpp"
+ #include "duckdb/common/typedefs.hpp"
+ #include "duckdb/storage/buffer/block_handle.hpp"
++#include "duckdb/storage/buffer/spill_io_counters.hpp"
+ 
+ namespace duckdb {
+ 
+@@ -63,6 +64,14 @@
+ 	idx_t GetMaxMemory() const;
+ 
+ 	virtual idx_t GetQueryMaxMemory() const;
++
++	//! Shared-pool totals, including every thread using this database instance.
++	SpillIOCounters &GetSpillIOCounters() {
++		return spill_io_counters;
++	}
++	const SpillIOCounters &GetSpillIOCounters() const {
++		return spill_io_counters;
++	}
+ 
+ 	TemporaryMemoryManager &GetTemporaryMemoryManager();
+ 
+@@ -181,6 +190,8 @@
+ 	BlockAllocator &block_allocator;
+ 	//! Per-database singleton object cache managed by buffer pool.
+ 	optional_ptr<ObjectCache> object_cache = nullptr;
++	//! Keep instrumentation at the tail, preserving offsets of existing hot fields.
++	SpillIOCounters spill_io_counters;
+ };
+ 
+ } // namespace duckdb

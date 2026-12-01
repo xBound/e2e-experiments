@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+.runs/
+.build/
+*.duckdb
+*.duckdb.wal
+datasets/
+databases/dbs/
+results/

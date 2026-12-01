@@ -1,0 +1,8 @@
+{
+  "ci": "cast_info",
+  "mc": "movie_companies",
+  "mi": "movie_info",
+  "mi_idx": "movie_info_idx",
+  "mk": "movie_keyword",
+  "t": "title"
+}

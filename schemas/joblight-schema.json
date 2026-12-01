@@ -1,0 +1,205 @@
+{
+  "name": "joblight",
+  "pk-info": {
+    "title": "id",
+    "movie_companies": "id",
+    "movie_info_idx": "id",
+    "movie_keyword": "id",
+    "movie_info": "id",
+    "cast_info": "id",
+    "movie_link": "id",
+    "aka_title": "id"
+  },
+  "relations": {
+    "cast_info": {
+      "id": "int",
+      "person_id": "int",
+      "movie_id": "int",
+      "person_role_id": "int",
+      "note": "str",
+      "nr_order": "int",
+      "role_id": "int"
+    },
+    "movie_companies": {
+      "id": "int",
+      "movie_id": "int",
+      "company_id": "int",
+      "company_type_id": "int",
+      "note": "str"
+    },
+    "movie_info_idx": {
+      "id": "int",
+      "movie_id": "int",
+      "info_type_id": "int",
+      "info": "str",
+      "note": "str"
+    },
+    "movie_keyword": {
+      "id": "int",
+      "movie_id": "int",
+      "keyword_id": "int"
+    },
+    "title": {
+      "id": "int",
+      "title": "str",
+      "imdb_index": "str",
+      "kind_id": "int",
+      "production_year": "int",
+      "imdb_id": "int",
+      "phonetic_code": "str",
+      "episode_of_id": "int",
+      "season_nr": "int",
+      "episode_nr": "int",
+      "series_years": "str",
+      "md5sum": "str"
+    },
+    "movie_info": {
+      "id": "int",
+      "movie_id": "int",
+      "info_type_id": "int",
+      "info": "str",
+      "note": "str"
+    }
+  },
+  "join_pool_specs": [
+    {
+      "movie_companies": [
+        "movie_id"
+      ],
+      "title": [
+        "id"
+      ],
+      "movie_info_idx": [
+        "movie_id"
+      ],
+      "movie_keyword": [
+        "movie_id"
+      ],
+      "movie_info": [
+        "movie_id"
+      ],
+      "cast_info": [
+        "movie_id"
+      ]
+    }
+  ],
+  "join_variables": {
+    "title": [
+      "id"
+    ],
+    "cast_info": [
+      "movie_id"
+    ],
+    "movie_companies": [
+      "movie_id"
+    ],
+    "movie_info_idx": [
+      "movie_id"
+    ],
+    "movie_keyword": [
+      "movie_id"
+    ],
+    "movie_info": [
+      "movie_id"
+    ]
+  },
+  "groupby_variables": {
+    "movie_companies": [
+      [
+        "*"
+      ],
+      [
+        "company_type_id"
+      ],
+      [
+        "company_id"
+      ]
+    ],
+    "movie_info_idx": [
+      [
+        "*"
+      ],
+      [
+        "info_type_id"
+      ]
+    ],
+    "title": [
+      [
+        "*"
+      ],
+      [
+        "production_year"
+      ],
+      [
+        "kind_id"
+      ],
+      [
+        "season_nr"
+      ],
+      [
+        "episode_of_id"
+      ]
+    ],
+    "movie_keyword": [
+      [
+        "*"
+      ],
+      [
+        "keyword_id"
+      ]
+    ],
+    "cast_info": [
+      [
+        "*"
+      ],
+      [
+        "role_id"
+      ],
+      [
+        "person_id"
+      ],
+      [
+        "nr_order"
+      ],
+      [
+        "person_role_id"
+      ]
+    ],
+    "movie_info": [
+      [
+        "*"
+      ],
+      [
+        "info_type_id"
+      ]
+    ]
+  },
+  "equality_predicate_variables": {
+    "movie_companies": [
+      "company_id",
+      "company_type_id"
+    ],
+    "title": [
+      "kind_id",
+      "production_year"
+    ],
+    "movie_info_idx": [
+      "info_type_id"
+    ],
+    "movie_keyword": [
+      "keyword_id"
+    ],
+    "movie_info": [
+      "info_type_id"
+    ],
+    "cast_info": [
+      "role_id"
+    ]
+  },
+  "range_predicate_variables": {
+    "title": [
+      "production_year"
+    ]
+  },
+  "fk_pk_joins_dict": {}
+}

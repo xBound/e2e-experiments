@@ -1,0 +1,499 @@
+diff --git a/src/execution/join_hashtable.cpp b/src/execution/join_hashtable.cpp
+index 82d5829..91d2e9e 100644
+--- a/src/execution/join_hashtable.cpp
++++ b/src/execution/join_hashtable.cpp
+@@ -764,7 +764,14 @@ void JoinHashTable::AllocatePointerTable() {
+ 
+ 	DUCKDB_LOG(context, PhysicalOperatorLogType, op, "JoinHashTable", "Build",
+ 	           {{"rows", to_string(data_collection->Count())},
+-	            {"size", to_string(data_collection->SizeInBytes() + hash_map.GetSize())}});
++	            {"size", to_string(data_collection->SizeInBytes() + hash_map.GetSize())},
++	            {"tuple_width", to_string(entry_size)},
++	            {"tuple_bytes", to_string(data_collection->Count() * entry_size)},
++	            {"data_bytes", to_string(data_collection->SizeInBytes())},
++	            {"bucket_bytes", to_string(hash_map.GetSize())},
++	            {"bucket_capacity", to_string(capacity)},
++	            {"load_factor", to_string(load_factor)},
++	            {"buffer_bytes", to_string(buffer_manager.GetUsedMemory())}});
+ }
+ 
+ void JoinHashTable::InitializePointerTable(idx_t entry_idx_from, idx_t entry_idx_to) {
+diff --git a/src/execution/operator/join/physical_hash_join.cpp b/src/execution/operator/join/physical_hash_join.cpp
+index aed2de0..f19601e 100644
+--- a/src/execution/operator/join/physical_hash_join.cpp
++++ b/src/execution/operator/join/physical_hash_join.cpp
+@@ -171,6 +171,23 @@ public:
+ 
+ 	void ScheduleFinalize(Pipeline &pipeline, Event &event);
+ 	void InitializeProbeSpill();
++	void LogBuildRound() {
++		++build_round;
++		DUCKDB_LOG(context, PhysicalOperatorLogType, op, "PhysicalHashJoin", "BuildRound",
++		           {{"round", to_string(build_round)},
++		            {"external", to_string(external)},
++		            {"rows", to_string(hash_table->Count())},
++		            {"total_size_bytes", to_string(total_size)},
++		            {"reservation_bytes", to_string(temporary_memory_state->GetReservation())},
++		            {"usable_reservation_bytes", to_string(temporary_memory_state->GetReservationForMemoryLimit())},
++		            {"minimum_reservation_bytes", to_string(temporary_memory_state->GetMinimumReservation())},
++		            {"probe_requirement_bytes", to_string(probe_side_requirement)},
++		            {"radix_bits", to_string(hash_table->GetRadixBits())},
++		            {"radix_partitions", to_string(RadixPartitioning::NumberOfPartitions(hash_table->GetRadixBits()))},
++		            {"active_partitions", to_string(external ? hash_table->CurrentPartitionCount() : 1)},
++		            {"finished_partitions", to_string(external ? hash_table->FinishedPartitionCount() : 0)},
++		            {"load_factor", to_string(hash_table->load_factor)}});
++	}
+ 
+ public:
+ 	ClientContext &context;
+@@ -195,6 +212,7 @@ public:
+ 	idx_t max_partition_size;
+ 	idx_t max_partition_count;
+ 	idx_t probe_side_requirement;
++	idx_t build_round = 0;
+ 
+ 	//! Hash tables built by each thread
+ 	vector<unique_ptr<JoinHashTable>> local_hash_tables;
+@@ -447,6 +465,11 @@ static idx_t GetPartitioningSpaceRequirement(ClientContext &context, const vecto
+ 	return num_threads * num_partitions * size_per_partition;
+ }
+ 
++static idx_t GetMaxHTSizeForExternalFinalize(TemporaryMemoryState &state, idx_t probe_requirement) {
++	const auto budget = state.GetReservationForMemoryLimit();
++	return budget > probe_requirement ? budget - probe_requirement : 0;
++}
++
+ void PhysicalHashJoin::PrepareFinalize(ClientContext &context, GlobalSinkState &global_state) const {
+ 	auto &gstate = global_state.Cast<HashJoinGlobalSinkState>();
+ 	const auto &ht = *gstate.hash_table;
+@@ -597,6 +620,7 @@ void HashJoinGlobalSinkState::ScheduleFinalize(Pipeline &pipeline, Event &event)
+ 		hash_table->finalized = true;
+ 		return;
+ 	}
++	LogBuildRound();
+ 	hash_table->AllocatePointerTable();
+ 
+ 	auto new_init_event = make_shared_ptr<HashJoinTableInitEvent>(pipeline, *this);
+@@ -666,7 +690,7 @@ public:
+ 		auto partition_multiplier =
+ 		    RadixPartitioning::NumberOfPartitions(sink.hash_table->GetRadixBits() - JoinHashTable::INITIAL_RADIX_BITS);
+ 		auto thread_memory = 2 * blocks_per_vector * partition_multiplier * block_size;
+-		auto repartition_threads = MaxValue<idx_t>(sink.temporary_memory_state->GetReservation() / thread_memory, 1);
++		auto repartition_threads = MaxValue<idx_t>(sink.temporary_memory_state->GetReservationForMemoryLimit() / thread_memory, 1);
+ 
+ 		if (repartition_threads < local_hts.size()) {
+ 			// Limit the number of threads working on repartitioning based on our memory reservation
+@@ -704,9 +728,8 @@ public:
+ 		                                                   sink.probe_side_requirement);
+ 		sink.temporary_memory_state->UpdateReservation(executor.context);
+ 
+-		D_ASSERT(sink.temporary_memory_state->GetReservation() >= sink.probe_side_requirement);
+-		sink.hash_table->PrepareExternalFinalize(sink.temporary_memory_state->GetReservation() -
+-		                                         sink.probe_side_requirement);
++		sink.hash_table->PrepareExternalFinalize(
++		    GetMaxHTSizeForExternalFinalize(*sink.temporary_memory_state, sink.probe_side_requirement));
+ 		sink.ScheduleFinalize(*pipeline, *this);
+ 	}
+ };
+@@ -923,7 +946,8 @@ SinkFinalizeType PhysicalHashJoin::Finalize(Pipeline &pipeline, Event &event, Cl
+ 	auto &ht = *sink.hash_table;
+ 
+ 	sink.temporary_memory_state->UpdateReservation(context);
+-	sink.external = sink.temporary_memory_state->GetReservation() < sink.total_size;
++	auto reservation = sink.temporary_memory_state->GetReservationForMemoryLimit();
++	sink.external = reservation < sink.total_size;
+ 	if (sink.external) {
+ 		// For external join we reduce the load factor, this may even prevent the external join altogether
+ 		ht.load_factor = JoinHashTable::EXTERNAL_LOAD_FACTOR;
+@@ -933,7 +957,8 @@ SinkFinalizeType PhysicalHashJoin::Finalize(Pipeline &pipeline, Event &event, Cl
+ 		idx_t temp_total_size =
+ 		    ht.GetTotalSize(sink.local_hash_tables, temp_max_partition_size, temp_max_partition_count);
+ 
+-		if (temp_total_size < sink.temporary_memory_state->GetReservation()) {
++		reservation = sink.temporary_memory_state->GetReservationForMemoryLimit();
++		if (temp_total_size < reservation) {
+ 			// We prevented the external join by reducing the load factor. Update the state accordingly
+ 			sink.temporary_memory_state->SetMinimumReservation(temp_total_size);
+ 			sink.temporary_memory_state->SetRemainingSizeAndUpdateReservation(context, temp_total_size);
+@@ -946,7 +971,14 @@ SinkFinalizeType PhysicalHashJoin::Finalize(Pipeline &pipeline, Event &event, Cl
+ 		}
+ 	}
+ 	DUCKDB_LOG(context, PhysicalOperatorLogType, *this, "PhysicalHashJoin", "Finalize",
+-	           {{"external", to_string(sink.external)}});
++	           {{"external", to_string(sink.external)},
++	            {"total_size_bytes", to_string(sink.total_size)},
++	            {"reservation_bytes", to_string(sink.temporary_memory_state->GetReservation())},
++	            {"usable_reservation_bytes", to_string(sink.temporary_memory_state->GetReservationForMemoryLimit())},
++	            {"minimum_reservation_bytes", to_string(sink.temporary_memory_state->GetMinimumReservation())},
++	            {"probe_requirement_bytes", to_string(sink.probe_side_requirement)},
++	            {"radix_bits", to_string(ht.GetRadixBits())},
++	            {"load_factor", to_string(ht.load_factor)}});
+ 	if (sink.external) {
+ 		// External Hash Join
+ 		sink.perfect_join_executor.reset();
+@@ -954,12 +986,10 @@ SinkFinalizeType PhysicalHashJoin::Finalize(Pipeline &pipeline, Event &event, Cl
+ 		const auto max_partition_ht_size = sink.max_partition_size + ht.PointerTableSize(sink.max_partition_count);
+ 		const auto very_very_skewed = // No point in repartitioning if it's this skewed
+ 		    static_cast<double>(max_partition_ht_size) >= 0.8 * static_cast<double>(sink.total_size);
+-		if (!very_very_skewed &&
+-		    (max_partition_ht_size + sink.probe_side_requirement) > sink.temporary_memory_state->GetReservation()) {
++		if (!very_very_skewed && (max_partition_ht_size + sink.probe_side_requirement) >= reservation) {
+ 			// We have to repartition
+ 			const auto radix_bits_before = ht.GetRadixBits();
+-			ht.SetRepartitionRadixBits(sink.temporary_memory_state->GetReservation(), sink.max_partition_size,
+-			                           sink.max_partition_count);
++			ht.SetRepartitionRadixBits(reservation, sink.max_partition_size, sink.max_partition_count);
+ 			DUCKDB_LOG(context, PhysicalOperatorLogType, *this, "PhysicalHashJoin", "Repartition",
+ 			           {{"partitions_before", to_string(RadixPartitioning::NumberOfPartitions(radix_bits_before))},
+ 			            {"partitions_after", to_string(RadixPartitioning::NumberOfPartitions(ht.GetRadixBits()))}});
+@@ -971,9 +1001,8 @@ SinkFinalizeType PhysicalHashJoin::Finalize(Pipeline &pipeline, Event &event, Cl
+ 				ht.Merge(*local_ht);
+ 			}
+ 			sink.local_hash_tables.clear();
+-			D_ASSERT(sink.temporary_memory_state->GetReservation() >= sink.probe_side_requirement);
+-			sink.hash_table->PrepareExternalFinalize(sink.temporary_memory_state->GetReservation() -
+-			                                         sink.probe_side_requirement);
++			sink.hash_table->PrepareExternalFinalize(
++			    GetMaxHTSizeForExternalFinalize(*sink.temporary_memory_state, sink.probe_side_requirement));
+ 			sink.ScheduleFinalize(pipeline, event);
+ 		}
+ 		sink.finalized = true;
+@@ -1317,9 +1346,8 @@ void HashJoinGlobalSourceState::PrepareBuild(HashJoinGlobalSinkState &sink) {
+ 	                                                                                    sink.probe_side_requirement);
+ 
+ 	// Try to put the next partitions in the block collection of the HT
+-	D_ASSERT(!sink.external || sink.temporary_memory_state->GetReservation() >= sink.probe_side_requirement);
+-	if (!sink.external ||
+-	    !ht.PrepareExternalFinalize(sink.temporary_memory_state->GetReservation() - sink.probe_side_requirement)) {
++	const auto max_ht_size = GetMaxHTSizeForExternalFinalize(*sink.temporary_memory_state, sink.probe_side_requirement);
++	if (!sink.external || !ht.PrepareExternalFinalize(max_ht_size)) {
+ 		global_stage = HashJoinSourceStage::DONE;
+ 		sink.temporary_memory_state->SetZero();
+ 		return;
+@@ -1346,6 +1374,7 @@ void HashJoinGlobalSourceState::PrepareBuild(HashJoinGlobalSinkState &sink) {
+ 		}
+ 	}
+ 
++	sink.LogBuildRound();
+ 	ht.AllocatePointerTable();
+ 	ht.InitializePointerTable(0, ht.capacity);
+ 
+@@ -1617,6 +1646,19 @@ InsertionOrderPreservingMap<string> PhysicalHashJoin::ParamsToString() const {
+ 	InsertionOrderPreservingMap<string> result;
+ 	result["Join Type"] = EnumUtil::ToString(join_type);
+ 
++	// Diagnostic metadata: the same physical row layout used by JoinHashTable.
++	vector<LogicalType> memory_types(condition_types);
++	memory_types.insert(memory_types.end(), payload_columns.col_types.begin(), payload_columns.col_types.end());
++	if (PropagatesBuildSide(join_type)) {
++		memory_types.emplace_back(LogicalType::BOOLEAN);
++	}
++	memory_types.emplace_back(LogicalType::HASH);
++	TupleDataLayout memory_layout;
++	memory_layout.Initialize(memory_types, TupleDataValidityType::CAN_HAVE_NULL_VALUES);
++	result["Hash Table Tuple Width"] = to_string(memory_layout.GetRowWidth());
++	result["Hash Table Key Count"] = to_string(condition_types.size());
++	result["Hash Table Payload Count"] = to_string(payload_columns.col_types.size());
++
+ 	string condition_info;
+ 	for (idx_t i = 0; i < conditions.size(); i++) {
+ 		auto &join_condition = conditions[i];
+diff --git a/src/execution/operator/scan/physical_table_scan.cpp b/src/execution/operator/scan/physical_table_scan.cpp
+index a665516..e85e859 100644
+--- a/src/execution/operator/scan/physical_table_scan.cpp
++++ b/src/execution/operator/scan/physical_table_scan.cpp
+@@ -9,10 +9,99 @@
+ #include "duckdb/execution/physical_table_scan_enum.hpp"
+ #include "duckdb/main/settings.hpp"
+ 
++#include "duckdb/storage/block_manager.hpp"
++#include "duckdb/storage/table_io_manager.hpp"
++#include "duckdb/storage/table/row_group_collection.hpp"
++#include "duckdb/storage/table/row_group.hpp"
++#include "duckdb/storage/table/column_segment.hpp"
++
++#include <set>
+ #include <utility>
+ 
+ namespace duckdb {
+ 
++// VisitBlockIds uses storage metadata; pragma-style segment inspection can pin/decode data.
++struct ScanBlockCollector : public BlockIdVisitor {
++	explicit ScanBlockCollector(std::set<block_id_t> &blocks_p) : blocks(blocks_p) {
++	}
++	void Visit(block_id_t id) override {
++		if (id >= 0 && id < MAXIMUM_BLOCK) {
++			blocks.insert(id);
++		}
++	}
++	std::set<block_id_t> &blocks;
++};
++
++// Use bound storage columns (including filter-only columns), not rendered SQL names.
++// The inventory is before runtime/zone-map pruning and is not a minimum reservation.
++static InsertionOrderPreservingMap<string> GetScanStorage(const PhysicalTableScan &scan) {
++	InsertionOrderPreservingMap<string> result;
++	if (!scan.function.get_bind_info || (scan.function.name != "seq_scan" && scan.function.name != "index_scan")) {
++		return result;
++	}
++	auto bind_info = scan.function.get_bind_info(scan.bind_data.get());
++	if (bind_info.type != ScanType::TABLE || !bind_info.table) {
++		return result;
++	}
++	auto &table = *bind_info.table;
++	auto &storage = table.GetStorage();
++	auto &manager = storage.GetTableIOManager().GetBlockManagerForRowData();
++	std::set<idx_t> column_ids;
++	vector<string> column_names;
++	for (const auto &column : scan.column_ids) {
++		if (!column.IsVirtualColumn()) {
++			column_ids.insert(table.GetStorageIndex(column).GetPrimaryIndex());
++		}
++	}
++	for (auto id : column_ids) {
++		column_names.push_back(table.GetColumns().GetColumn(PhysicalIndex(id)).Name());
++	}
++	std::set<block_id_t> blocks;
++	std::set<idx_t> row_groups;
++	std::set<string> compression;
++	bool has_updates = false;
++	bool has_transient = false;
++	ScanBlockCollector collector(blocks);
++	auto groups = storage.GetRowGroupCollection()->GetRowGroups();
++	auto group_lock = groups->Lock();
++	for (auto &node : groups->SegmentNodes(group_lock)) {
++		row_groups.insert(node.GetIndex());
++		for (auto id : column_ids) {
++			auto &column = node.GetNode().GetRawColumnData(id);
++			column.VisitBlockIds(collector); // Includes validity and overflow/child blocks.
++			has_updates = has_updates || column.HasUpdates();
++			has_transient = has_transient || !column.IsPersistent();
++			for (auto &segment : column.GetSegmentTree().Segments()) {
++				compression.insert(CompressionTypeToString(segment.GetCompressionFunction().type));
++			}
++		}
++	}
++	vector<string> block_ids;
++	for (auto id : blocks) {
++		block_ids.push_back(to_string(id));
++	}
++	vector<string> physical_columns;
++	for (auto id : column_ids) {
++		physical_columns.push_back(to_string(id));
++	}
++	vector<string> methods(compression.begin(), compression.end());
++	result["Scan Storage Version"] = "1";
++	result["Scan Storage Scope"] = "All stored segments of bound columns, before pruning";
++	result["Scan Storage Columns"] = StringUtil::Join(column_names, "\n");
++	result["Scan Storage Column IDs"] = StringUtil::Join(physical_columns, ",");
++	result["Scan Storage Block IDs"] = StringUtil::Join(block_ids, ",");
++	result["Scan Storage Block Count"] = to_string(blocks.size());
++	result["Scan Storage Block Allocation Bytes"] = to_string(manager.GetBlockAllocSize());
++	result["Scan Storage Block Payload Bytes"] = to_string(manager.GetBlockSize());
++	result["Scan Storage Persistent Bytes"] = to_string(blocks.size() * manager.GetBlockAllocSize());
++	result["Scan Storage Row Groups"] = to_string(row_groups.size());
++	result["Scan Storage Compression"] = StringUtil::Join(methods, ",");
++	result["Scan Storage Prefetch Enabled"] = manager.Prefetch() ? "true" : "false";
++	result["Scan Storage Has Updates"] = has_updates ? "true" : "false";
++	result["Scan Storage Has Transient Segments"] = has_transient ? "true" : "false";
++	return result;
++}
++
+ PhysicalTableScan::PhysicalTableScan(PhysicalPlan &physical_plan, vector<LogicalType> types, TableFunction function_p,
+                                      unique_ptr<FunctionData> bind_data_p, vector<LogicalType> returned_types_p,
+                                      vector<ColumnIndex> column_ids_p, vector<idx_t> projection_ids_p,
+@@ -25,6 +114,7 @@ PhysicalTableScan::PhysicalTableScan(PhysicalPlan &physical_plan, vector<Logical
+       column_ids(std::move(column_ids_p)), projection_ids(std::move(projection_ids_p)), names(std::move(names_p)),
+       table_filters(std::move(table_filters_p)), extra_info(std::move(extra_info)), parameters(std::move(parameters_p)),
+       virtual_columns(std::move(virtual_columns_p)) {
++	scan_storage = GetScanStorage(*this);
+ }
+ 
+ class TableScanGlobalSourceState : public GlobalSourceState {
+@@ -378,6 +468,9 @@ InsertionOrderPreservingMap<string> PhysicalTableScan::ParamsToString() const {
+ 		}
+ 	}
+ 
++	for (const auto &entry : scan_storage) {
++		result[entry.first] = entry.second;
++	}
+ 	SetEstimatedCardinality(result, estimated_cardinality);
+ 	return result;
+ }
+diff --git a/src/execution/radix_partitioned_hashtable.cpp b/src/execution/radix_partitioned_hashtable.cpp
+index ecdafc8..738676d 100644
+--- a/src/execution/radix_partitioned_hashtable.cpp
++++ b/src/execution/radix_partitioned_hashtable.cpp
+@@ -160,7 +160,7 @@ public:
+ 
+ public:
+ 	idx_t GetThreadLimit() const {
+-		return temporary_memory_state->GetReservation() / number_of_threads / 10 * 8;
++		return temporary_memory_state->GetReservationForMemoryLimit() / number_of_threads / 10 * 8;
+ 	}
+ 
+ public:
+@@ -326,7 +326,7 @@ idx_t RadixHTConfig::ExternalRadixBits(const bool dynamic) const {
+ 	// Because we'll have too many pages in memory to do the partitioning in the first place
+ 
+ 	// Assume we can fill half of RAM with pages, and pessimistically assume 4 pages per partition
+-	const auto memory_limit = dynamic ? sink.temporary_memory_state->GetReservation() : sink.memory_limit / 2;
++	const auto memory_limit = dynamic ? sink.temporary_memory_state->GetReservationForMemoryLimit() : sink.memory_limit / 2;
+ 	const auto max_partitions = memory_limit / sink.number_of_threads / sink.block_alloc_size / 4;
+ 
+ 	// Compute number of bits, rounded down, at least as much as initial bits
+@@ -699,9 +699,8 @@ idx_t RadixPartitionedHashTable::MaxThreads(GlobalSinkState &sink_p) const {
+ 	    sink.context, sink.stored_allocators_size + max_threads * sink.max_partition_size);
+ 
+ 	// we cannot spill aggregate state memory
+-	const auto usable_memory = sink.temporary_memory_state->GetReservation() > sink.stored_allocators_size
+-	                               ? sink.temporary_memory_state->GetReservation() - sink.stored_allocators_size
+-	                               : 0;
++	const auto reservation = sink.temporary_memory_state->GetReservationForMemoryLimit();
++	const auto usable_memory = reservation > sink.stored_allocators_size ? reservation - sink.stored_allocators_size : 0;
+ 	// This many partitions will fit given our reservation (at least 1))
+ 	const auto partitions_fit = MaxValue<idx_t>(usable_memory / sink.max_partition_size, 1);
+ 
+diff --git a/src/include/duckdb/execution/operator/scan/physical_table_scan.hpp b/src/include/duckdb/execution/operator/scan/physical_table_scan.hpp
+index b54c18c..2538b26 100644
+--- a/src/include/duckdb/execution/operator/scan/physical_table_scan.hpp
++++ b/src/include/duckdb/execution/operator/scan/physical_table_scan.hpp
+@@ -56,6 +56,8 @@ public:
+ 	shared_ptr<DynamicTableFilterSet> dynamic_filters;
+ 	//! Virtual columns
+ 	virtual_column_map_t virtual_columns;
++	//! Immutable native storage inventory, collected once during physical planning.
++	InsertionOrderPreservingMap<string> scan_storage;
+ 
+ public:
+ 	string GetName() const override;
+diff --git a/src/include/duckdb/main/query_profiler.hpp b/src/include/duckdb/main/query_profiler.hpp
+index 28ea1d4..01af16d 100644
+--- a/src/include/duckdb/main/query_profiler.hpp
++++ b/src/include/duckdb/main/query_profiler.hpp
+@@ -70,7 +70,7 @@ struct OperatorInformation {
+ 			break;
+ 		case MetricType::SYSTEM_PEAK_BUFFER_MEMORY: {
+ 			if (metric > system_peak_buffer_manager_memory) {
+-				system_peak_buffer_manager_memory += LossyNumericCast<idx_t>(metric);
++				system_peak_buffer_manager_memory = LossyNumericCast<idx_t>(metric);
+ 			}
+ 			break;
+ 		}
+diff --git a/src/include/duckdb/storage/temporary_memory_manager.hpp b/src/include/duckdb/storage/temporary_memory_manager.hpp
+index af9539f..f53b130 100644
+--- a/src/include/duckdb/storage/temporary_memory_manager.hpp
++++ b/src/include/duckdb/storage/temporary_memory_manager.hpp
+@@ -46,6 +46,8 @@ public:
+ 	void UpdateReservation(ClientContext &context);
+ 	//! Get the reservation of this state
+ 	idx_t GetReservation() const;
++	//! Budget for spill decisions; logical minima can exceed physical memory.
++	idx_t GetReservationForMemoryLimit() const;
+ 	//! Set the materialization penalty for this state
+ 	void SetMaterializationPenalty(idx_t new_materialization_penalty);
+ 	//! Get the materialization penalty for this state
+@@ -114,6 +116,7 @@ private:
+ 	//! Set the reservation of a TemporaryMemoryState (must hold the lock)
+ 	void SetReservation(TemporaryMemoryState &temporary_memory_state, idx_t new_reservation);
+ 	//! Computes optimal reservation of a TemporaryMemoryState based on a cost function
++	idx_t GetReservationForMemoryLimit(const TemporaryMemoryState &temporary_memory_state) const;
+ 	idx_t ComputeReservation(const TemporaryMemoryState &temporary_memory_state) const;
+ 	//! Verify internal counts (must hold the lock)
+ 	void Verify() const;
+diff --git a/src/logging/log_types.cpp b/src/logging/log_types.cpp
+index 2ba853c..2a70979 100644
+--- a/src/logging/log_types.cpp
++++ b/src/logging/log_types.cpp
+@@ -3,6 +3,7 @@
+ #include "duckdb/logging/log_type.hpp"
+ #include "duckdb/common/file_opener.hpp"
+ #include "duckdb/common/http_util.hpp"
++#include "duckdb/common/string_util.hpp"
+ #include "duckdb/main/client_context.hpp"
+ #include "duckdb/main/database.hpp"
+ #include "duckdb/execution/physical_operator.hpp"
+@@ -145,9 +146,16 @@ static Value StringPairIterableToMap(const ITERABLE &iterable) {
+ 
+ string PhysicalOperatorLogType::ConstructLogMessage(const PhysicalOperator &physical_operator, const string &class_p,
+                                                     const string &event, const vector<pair<string, string>> &info) {
++	// Keep the storage inventory in EXPLAIN/profile plans, not every per-chunk log.
++	vector<pair<string, string>> parameters;
++	for (const auto &entry : physical_operator.ParamsToString()) {
++		if (!StringUtil::StartsWith(entry.first, "Scan Storage ")) {
++			parameters.push_back(entry);
++		}
++	}
+ 	child_list_t<Value> child_list = {
+ 	    {"operator_type", EnumUtil::ToString(physical_operator.type)},
+-	    {"parameters", StringPairIterableToMap(physical_operator.ParamsToString())},
++	    {"parameters", StringPairIterableToMap(parameters)},
+ 	    {"class", class_p},
+ 	    {"event", event},
+ 	    {"info", StringPairIterableToMap(info)},
+diff --git a/src/main/query_profiler.cpp b/src/main/query_profiler.cpp
+index 5735e64..18e1682 100644
+--- a/src/main/query_profiler.cpp
++++ b/src/main/query_profiler.cpp
+@@ -1,4 +1,5 @@
+ #include "duckdb/main/query_profiler.hpp"
++#include "duckdb/logging/log_manager.hpp"
+ 
+ #include "duckdb/common/enums/metric_type.hpp"
+ #include "duckdb/common/fstream.hpp"
+@@ -422,6 +423,20 @@ void OperatorProfiler::EndOperator(optional_ptr<DataChunk> chunk) {
+ 		}
+ 		if (ProfilingInfo::Enabled(settings, MetricType::SYSTEM_PEAK_BUFFER_MEMORY)) {
+ 			auto used_memory = BufferManager::GetBufferManager(context).GetBufferPool().GetUsedMemory(false);
++			// Sample new peak bands (8 MiB) without creating a log for every output chunk.
++			if (info.system_peak_buffer_manager_memory == 0 ||
++			    used_memory / (8 * 1024 * 1024) > info.system_peak_buffer_manager_memory / (8 * 1024 * 1024)) {
++				DUCKDB_LOG(context, PhysicalOperatorLogType, *active_operator, "MemoryUsage", "Peak",
++				           [&]() -> vector<pair<string, string>> {
++					           auto &manager = BufferManager::GetBufferManager(context);
++					           vector<pair<string, string>> values {{"profile_bytes", to_string(used_memory)},
++					                                                    {"total_bytes", to_string(manager.GetUsedMemory())}};
++					           for (const auto &memory : manager.GetMemoryUsageInfo()) {
++						           values.emplace_back(EnumUtil::ToString(memory.tag), to_string(memory.size));
++					           }
++					           return values;
++				           }());
++			}
+ 			info.AddMetric(MetricType::SYSTEM_PEAK_BUFFER_MEMORY, used_memory);
+ 		}
+ 		if (ProfilingInfo::Enabled(settings, MetricType::SYSTEM_PEAK_TEMP_DIR_SIZE)) {
+diff --git a/src/storage/temporary_memory_manager.cpp b/src/storage/temporary_memory_manager.cpp
+index 6d5a482..3687dd4 100644
+--- a/src/storage/temporary_memory_manager.cpp
++++ b/src/storage/temporary_memory_manager.cpp
+@@ -58,6 +58,11 @@ idx_t TemporaryMemoryState::GetReservation() const {
+ 	return reservation;
+ }
+ 
++idx_t TemporaryMemoryState::GetReservationForMemoryLimit() const {
++	auto guard = temporary_memory_manager.Lock();
++	return temporary_memory_manager.GetReservationForMemoryLimit(*this);
++}
++
+ void TemporaryMemoryState::SetMaterializationPenalty(idx_t new_materialization_penalty) {
+ 	auto guard = temporary_memory_manager.Lock();
+ 	materialization_penalty = new_materialization_penalty;
+@@ -175,6 +180,18 @@ void TemporaryMemoryManager::SetReservation(TemporaryMemoryState &temporary_memo
+ 	this->reservation += temporary_memory_state.GetReservation();
+ }
+ 
++// Backport of duckdb/duckdb#25343: keep accounting intact, but scale spill
++// decisions to the physical managed budget when minimum reservations overcommit it.
++idx_t TemporaryMemoryManager::GetReservationForMemoryLimit(const TemporaryMemoryState &state) const {
++	const auto state_reservation = state.GetReservation();
++	if (state_reservation == 0 || !has_temporary_directory || reservation <= memory_limit) {
++		return state_reservation;
++	}
++	const auto ratio = static_cast<double>(state_reservation) / static_cast<double>(reservation);
++	const auto result = LossyNumericCast<idx_t>(ratio * static_cast<double>(memory_limit));
++	return MinValue(state_reservation, MaxValue<idx_t>(result, 1));
++}
++
+ //! Compute initial reservation for use in ComputeReservation
+ static idx_t ComputeInitialReservation(const TemporaryMemoryState &temporary_memory_state) {
+ 	// Maximum of minimum reservation and the current reservation

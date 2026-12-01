@@ -1,0 +1,6 @@
+{"tag": "1->2", "sql": "SELECT COUNT(*)::BIGINT FROM users AS u WHERE u.upvotes>=0 ;", "config": ["u"], "meta": {"best": {"val": 5542.216801065179}}}
+{"tag": "2->2", "sql": "SELECT COUNT(*)::BIGINT FROM comments AS c WHERE c.score=0 ;", "config": ["c"], "meta": {"best": {"val": 134887.0}}}
+{"tag": "3->1", "sql": "SELECT COUNT(*)::BIGINT FROM comments AS c WHERE c.score=0 ;", "config": ["c"], "meta": {"best": {"val": 134887.0}}}
+{"tag": "4->2", "sql": "SELECT COUNT(*)::BIGINT FROM posthistory AS ph WHERE ph.posthistorytypeid=1 AND ph.creationdate>='2010-09-14 11:59:07'  ;", "config": ["ph"], "meta": {"best": {"val": 2834}}}
+{"tag": "5->1", "sql": "SELECT COUNT(*)::BIGINT FROM comments AS c WHERE c.score=0 ;", "config": ["c"], "meta": {"best": {"val": 134887.0}}}
+{"tag": "6->1", "sql": "SELECT COUNT(*)::BIGINT FROM badges AS b WHERE b.date<='2014-09-11 08:55:52' ;", "config": ["b"], "meta": {"best": {"val": 79245.0}}}

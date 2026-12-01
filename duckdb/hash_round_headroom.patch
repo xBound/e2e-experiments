@@ -1,0 +1,92 @@
+diff --git a/src/execution/operator/join/physical_hash_join.cpp b/src/execution/operator/join/physical_hash_join.cpp
+--- a/src/execution/operator/join/physical_hash_join.cpp
++++ b/src/execution/operator/join/physical_hash_join.cpp
+@@ -182,6 +182,8 @@
+ 		            {"usable_reservation_bytes", to_string(temporary_memory_state->GetReservationForMemoryLimit())},
+ 		            {"minimum_reservation_bytes", to_string(temporary_memory_state->GetMinimumReservation())},
+ 		            {"probe_requirement_bytes", to_string(probe_side_requirement)},
++		            {"allocator_usage_bytes", to_string(allocator_usage_bytes)},
++		            {"hash_round_budget_bytes", to_string(hash_round_budget_bytes)},
+ 		            {"radix_bits", to_string(hash_table->GetRadixBits())},
+ 		            {"radix_partitions", to_string(RadixPartitioning::NumberOfPartitions(hash_table->GetRadixBits()))},
+ 		            {"active_partitions", to_string(external ? hash_table->CurrentPartitionCount() : 1)},
+@@ -213,6 +215,8 @@
+ 	idx_t max_partition_count;
+ 	idx_t probe_side_requirement;
+ 	idx_t build_round = 0;
++	idx_t allocator_usage_bytes = 0;
++	idx_t hash_round_budget_bytes = 0;
+ 
+ 	//! Hash tables built by each thread
+ 	vector<unique_ptr<JoinHashTable>> local_hash_tables;
+@@ -465,9 +469,27 @@
+ 	return num_threads * num_partitions * size_per_partition;
+ }
+ 
+-static idx_t GetMaxHTSizeForExternalFinalize(TemporaryMemoryState &state, idx_t probe_requirement) {
+-	const auto budget = state.GetReservationForMemoryLimit();
+-	return budget > probe_requirement ? budget - probe_requirement : 0;
++static idx_t GetMaxHTSizeForExternalFinalize(HashJoinGlobalSinkState &sink) {
++	auto &buffer_manager = BufferManager::GetBufferManager(sink.context);
++	const auto memory_limit = buffer_manager.GetMaxMemory();
++	const auto reservation = sink.temporary_memory_state->GetReservationForMemoryLimit();
++	idx_t allocator_usage = 0;
++	for (const auto &info : buffer_manager.GetMemoryUsageInfo()) {
++		if (info.tag == MemoryTag::ALLOCATOR) {
++			allocator_usage = info.size;
++			break;
++		}
++	}
++	// BufferAllocator allocations are non-evictable and consume the same pool,
++	// but are not charged to this temporary-memory reservation. Retain the
++	// operator's share of the physical pool after accounting for that workspace.
++	// Recheck once per build round; leave the probe append fast path unchanged.
++	const auto available = memory_limit > allocator_usage ? memory_limit - allocator_usage : 0;
++	const auto budget = memory_limit == 0 ? 0 : LossyNumericCast<idx_t>(
++	    static_cast<double>(reservation) * static_cast<double>(available) / static_cast<double>(memory_limit));
++	sink.allocator_usage_bytes = allocator_usage;
++	sink.hash_round_budget_bytes = budget > sink.probe_side_requirement ? budget - sink.probe_side_requirement : 0;
++	return sink.hash_round_budget_bytes;
+ }
+ 
+ void PhysicalHashJoin::PrepareFinalize(ClientContext &context, GlobalSinkState &global_state) const {
+@@ -728,8 +750,7 @@
+ 		                                                   sink.probe_side_requirement);
+ 		sink.temporary_memory_state->UpdateReservation(executor.context);
+ 
+-		sink.hash_table->PrepareExternalFinalize(
+-		    GetMaxHTSizeForExternalFinalize(*sink.temporary_memory_state, sink.probe_side_requirement));
++		sink.hash_table->PrepareExternalFinalize(GetMaxHTSizeForExternalFinalize(sink));
+ 		sink.ScheduleFinalize(*pipeline, *this);
+ 	}
+ };
+@@ -1006,8 +1027,7 @@
+ 			ht.Merge(*local_ht);
+ 		}
+ 		sink.local_hash_tables.clear();
+-		sink.hash_table->PrepareExternalFinalize(
+-		    GetMaxHTSizeForExternalFinalize(*sink.temporary_memory_state, sink.probe_side_requirement));
++		sink.hash_table->PrepareExternalFinalize(GetMaxHTSizeForExternalFinalize(sink));
+ 		sink.ScheduleFinalize(pipeline, event);
+ 		sink.finalized = true;
+ 		return SinkFinalizeType::READY;
+@@ -1344,13 +1364,18 @@
+ void HashJoinGlobalSourceState::PrepareBuild(HashJoinGlobalSinkState &sink) {
+ 	D_ASSERT(global_stage != HashJoinSourceStage::BUILD);
+ 	auto &ht = *sink.hash_table;
++	if (sink.external && ht.finalized) {
++		// The previous round's bucket array is included in allocator usage. Release
++		// it before measuring workspace for the next round to avoid charging twice.
++		ht.Reset();
++	}
+ 
+ 	// Update remaining size
+ 	sink.temporary_memory_state->SetRemainingSizeAndUpdateReservation(sink.context, ht.GetRemainingSize() +
+ 	                                                                                    sink.probe_side_requirement);
+ 
+ 	// Try to put the next partitions in the block collection of the HT
+-	const auto max_ht_size = GetMaxHTSizeForExternalFinalize(*sink.temporary_memory_state, sink.probe_side_requirement);
++	const auto max_ht_size = sink.external ? GetMaxHTSizeForExternalFinalize(sink) : 0;
+ 	if (!sink.external || !ht.PrepareExternalFinalize(max_ht_size)) {
+ 		global_stage = HashJoinSourceStage::DONE;
+ 		sink.temporary_memory_state->SetZero();

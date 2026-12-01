@@ -1,0 +1,117 @@
+diff --git a/src/execution/join_hashtable.cpp b/src/execution/join_hashtable.cpp
+--- a/src/execution/join_hashtable.cpp
++++ b/src/execution/join_hashtable.cpp
+@@ -1556,24 +1556,36 @@
+ 	data_collection = sink_collection->GetUnpartitioned();
+ }
+ 
+-void JoinHashTable::SetRepartitionRadixBits(const idx_t max_ht_size, const idx_t max_partition_size,
+-                                            const idx_t max_partition_count) {
+-	D_ASSERT(max_partition_size + PointerTableSize(max_partition_count) > max_ht_size);
+-
++void JoinHashTable::SetRepartitionRadixBits(const idx_t memory_budget, const idx_t max_partition_size,
++                                            const idx_t max_partition_count, const idx_t probe_requirement) {
++	// Splitting the build saves hash-table memory but multiplies the probe buffers.
++	// Keep the existing partitioning when its irreducible bucket cost makes further
++	// splitting counterproductive, even if the assigned reservation is too small.
+ 	const auto max_added_bits = RadixPartitioning::MAX_RADIX_BITS - radix_bits;
+-	idx_t added_bits = 1;
+-	for (; added_bits < max_added_bits; added_bits++) {
+-		double partition_multiplier = static_cast<double>(RadixPartitioning::NumberOfPartitions(added_bits));
+-
+-		auto new_estimated_size = static_cast<double>(max_partition_size) / partition_multiplier;
+-		auto new_estimated_count = static_cast<double>(max_partition_count) / partition_multiplier;
++	idx_t added_bits = 0;
++	auto best_size = static_cast<double>(max_partition_size + PointerTableSize(max_partition_count)) +
++	                 static_cast<double>(probe_requirement);
++	for (idx_t candidate_bits = 1; candidate_bits <= max_added_bits; candidate_bits++) {
++		const auto partition_multiplier = RadixPartitioning::NumberOfPartitions(candidate_bits);
++
++		auto new_estimated_size = static_cast<double>(max_partition_size) / static_cast<double>(partition_multiplier);
++		const auto new_estimated_count = max_partition_count / partition_multiplier +
++		                                 (max_partition_count % partition_multiplier != 0);
+ 		auto new_estimated_ht_size =
+-		    new_estimated_size + static_cast<double>(PointerTableSize(LossyNumericCast<idx_t>(new_estimated_count)));
+-
+-		if (new_estimated_ht_size <= static_cast<double>(max_ht_size) / 4) {
+-			// Aim for an estimated partition size of max_ht_size / 4
+-			break;
+-		}
++		    new_estimated_size + static_cast<double>(PointerTableSize(new_estimated_count));
++
++		const auto working_size = new_estimated_ht_size +
++		                          static_cast<double>(probe_requirement) * static_cast<double>(partition_multiplier);
++		if (working_size < best_size) {
++			best_size = working_size;
++			added_bits = candidate_bits;
++			if (working_size <= static_cast<double>(memory_budget)) {
++				break;
++			}
++		}
++	}
++	if (added_bits == 0) {
++		return;
+ 	}
+ 	radix_bits += added_bits;
+ 	sink_collection = make_uniq<RadixPartitionedTupleData>(buffer_manager, layout_ptr, MemoryTag::HASH_TABLE,
+diff --git a/src/execution/operator/join/physical_hash_join.cpp b/src/execution/operator/join/physical_hash_join.cpp
+--- a/src/execution/operator/join/physical_hash_join.cpp
++++ b/src/execution/operator/join/physical_hash_join.cpp
+@@ -989,22 +989,26 @@
+ 		if (!very_very_skewed && (max_partition_ht_size + sink.probe_side_requirement) >= reservation) {
+ 			// We have to repartition
+ 			const auto radix_bits_before = ht.GetRadixBits();
+-			ht.SetRepartitionRadixBits(reservation, sink.max_partition_size, sink.max_partition_count);
+-			DUCKDB_LOG(context, PhysicalOperatorLogType, *this, "PhysicalHashJoin", "Repartition",
+-			           {{"partitions_before", to_string(RadixPartitioning::NumberOfPartitions(radix_bits_before))},
+-			            {"partitions_after", to_string(RadixPartitioning::NumberOfPartitions(ht.GetRadixBits()))}});
+-			auto new_event = make_shared_ptr<HashJoinRepartitionEvent>(pipeline, *this, sink, sink.local_hash_tables);
+-			event.InsertEvent(std::move(new_event));
+-		} else {
+-			// No repartitioning!
+-			for (auto &local_ht : sink.local_hash_tables) {
+-				ht.Merge(*local_ht);
++			ht.SetRepartitionRadixBits(reservation, sink.max_partition_size, sink.max_partition_count,
++			                           sink.probe_side_requirement);
++			if (ht.GetRadixBits() > radix_bits_before) {
++				DUCKDB_LOG(context, PhysicalOperatorLogType, *this, "PhysicalHashJoin", "Repartition",
++				           {{"partitions_before", to_string(RadixPartitioning::NumberOfPartitions(radix_bits_before))},
++				            {"partitions_after", to_string(RadixPartitioning::NumberOfPartitions(ht.GetRadixBits()))}});
++				auto new_event = make_shared_ptr<HashJoinRepartitionEvent>(pipeline, *this, sink, sink.local_hash_tables);
++				event.InsertEvent(std::move(new_event));
++				sink.finalized = true;
++				return SinkFinalizeType::READY;
+ 			}
+-			sink.local_hash_tables.clear();
+-			sink.hash_table->PrepareExternalFinalize(
+-			    GetMaxHTSizeForExternalFinalize(*sink.temporary_memory_state, sink.probe_side_requirement));
+-			sink.ScheduleFinalize(pipeline, event);
+-		}
++		}
++		// Retain the current partitioning when splitting would increase the working set.
++		for (auto &local_ht : sink.local_hash_tables) {
++			ht.Merge(*local_ht);
++		}
++		sink.local_hash_tables.clear();
++		sink.hash_table->PrepareExternalFinalize(
++		    GetMaxHTSizeForExternalFinalize(*sink.temporary_memory_state, sink.probe_side_requirement));
++		sink.ScheduleFinalize(pipeline, event);
+ 		sink.finalized = true;
+ 		return SinkFinalizeType::READY;
+ 	}
+diff --git a/src/include/duckdb/execution/join_hashtable.hpp b/src/include/duckdb/execution/join_hashtable.hpp
+--- a/src/include/duckdb/execution/join_hashtable.hpp
++++ b/src/include/duckdb/execution/join_hashtable.hpp
+@@ -438,9 +438,9 @@
+ 	                   idx_t &max_partition_size, idx_t &max_partition_count) const;
+ 	//! Get the remaining size of the unbuilt partitions
+ 	idx_t GetRemainingSize() const;
+-	//! Sets number of radix bits according to the max ht size
+-	void SetRepartitionRadixBits(const idx_t max_ht_size, const idx_t max_partition_size,
+-	                             const idx_t max_partition_count);
++	//! Increase radix bits when the build and probe working set benefits; otherwise leave them unchanged
++	void SetRepartitionRadixBits(const idx_t memory_budget, const idx_t max_partition_size,
++	                             const idx_t max_partition_count, const idx_t probe_requirement);
+ 	//! Initialized "current_partitions" and "completed_partitions"
+ 	void InitializePartitionMasks();
+ 	//! How many partitions are currently active

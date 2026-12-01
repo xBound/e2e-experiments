@@ -1,0 +1,13 @@
+workload = "joblight-queries"
+database_name = "imdb-sf10"
+reference_memory = "80%"
+
+threads = 1
+memory_overhead = 0.0
+
+timeout = 600.0
+disabled_optimizers = ["join_filter_pushdown", "statistics_propagation"]
+
+xbound_estimates = "est/joblight/sf10/stock/xbound::imdb-sf10::joblight-subexpressions_host=stoian_parts=1_ns=1_ub=0_l0-theta=8_hh-theta=12_heavy-limit=64_stats=vanilla_max-p=2_mcv=1024.jsonl"
+policies = ["estimated", "actual", "clipped"]
+

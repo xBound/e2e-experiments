@@ -1,0 +1,277 @@
+diff --git a/src/main/database.cpp b/src/main/database.cpp
+--- a/src/main/database.cpp
++++ b/src/main/database.cpp
+@@ -44,7 +44,27 @@
+ 
+ namespace duckdb {
+ 
++static void SetSpillDirectIO(ClientContext &context, SetScope scope, Value &value) {
++	if (scope != SetScope::AUTOMATIC && scope != SetScope::GLOBAL) {
++		throw InvalidInputException("spill_direct_io must be set globally");
++	}
++	auto &manager = BufferManager::GetBufferManager(context);
++	if (manager.HasFilesInTemporaryDirectory()) {
++		throw InvalidInputException("Cannot change spill_direct_io while temporary files exist");
++	}
++#ifndef __linux__
++	if (value.GetValue<bool>()) {
++		throw NotImplementedException("spill_direct_io is currently supported only on Linux");
++	}
++#endif
++	if (value.GetValue<bool>() && Settings::Get<TempFileEncryptionSetting>(context)) {
++		throw InvalidInputException("spill_direct_io does not support encrypted temporary files");
++	}
++}
++
+ DBConfig::DBConfig() {
++	AddExtensionOption("spill_direct_io", "Experimental Linux direct I/O for unencrypted spill files only",
++	                   LogicalType::BOOLEAN, Value::BOOLEAN(false), SetSpillDirectIO, SetScope::GLOBAL);
+ 	compression_functions = make_uniq<CompressionFunctionSet>();
+ 	encoding_functions = make_uniq<EncodingFunctionSet>();
+ 	encoding_functions->Initialize(*this);
+diff --git a/src/main/settings/custom_settings.cpp b/src/main/settings/custom_settings.cpp
+--- a/src/main/settings/custom_settings.cpp
++++ b/src/main/settings/custom_settings.cpp
+@@ -38,6 +38,7 @@
+ #include "duckdb/common/type_visitor.hpp"
+ #include "duckdb/function/variant/variant_shredding.hpp"
+ #include "duckdb/storage/block_allocator.hpp"
++#include "duckdb/storage/spill_direct_io.hpp"
+ 
+ #include "mbedtls_wrapper.hpp"
+ 
+@@ -1651,6 +1652,9 @@
+ 	if (!info.db) {
+ 		return;
+ 	}
++	if (input.GetValue<bool>() && SpillDirectIOEnabled(*info.db)) {
++		throw InvalidInputException("spill_direct_io does not support encrypted temporary files");
++	}
+ 	auto &buffer_manager = BufferManager::GetBufferManager(*info.db);
+ 	if (buffer_manager.HasFilesInTemporaryDirectory()) {
+ 		throw PermissionException("Existing temporary files found: Modifying the temp_file_encryption setting "
+diff --git a/src/storage/temporary_file_manager.cpp b/src/storage/temporary_file_manager.cpp
+--- a/src/storage/temporary_file_manager.cpp
++++ b/src/storage/temporary_file_manager.cpp
+@@ -9,6 +9,7 @@
+ #include "duckdb/main/database.hpp"
+ #include "duckdb/main/settings.hpp"
+ #include "duckdb/common/encryption_functions.hpp"
++#include "duckdb/storage/spill_direct_io.hpp"
+ #include "zstd.h"
+ 
+ namespace duckdb {
+@@ -252,7 +253,7 @@
+ 		//! Decrypt the compressed buffer.
+ 		EncryptionEngine::DecryptTemporaryBuffer(db, read_buffer, read_size, encryption_metadata);
+ 	} else {
+-		handle->Read(context, read_buffer, read_size, read_position);
++		SpillBufferIO(db, context, *handle, read_buffer, read_size, read_position, false);
+ 		spill_io.AddRead(read_size);
+ 	}
+ 
+@@ -309,7 +310,7 @@
+ 		spill_io.AddWritten(write_size);
+ 	} else {
+ 		// write file directly
+-		handle->Write(QueryContext(), write_buffer, write_size, write_position);
++		SpillBufferIO(db, QueryContext(), *handle, write_buffer, write_size, write_position, true);
+ 		spill_io.AddWritten(write_size);
+ 	}
+ }
+@@ -355,7 +356,7 @@
+ 	if (db.config.options.use_direct_io) {
+ 		open_flags |= FileFlags::FILE_FLAGS_DIRECT_IO;
+ 	}
+-	handle = fs.OpenFile(path, open_flags);
++	handle = OpenSpillFile(db, path, open_flags);
+ }
+ 
+ void TemporaryFileHandle::RemoveTempBlockIndex(TemporaryFileLock &, idx_t index) {
+diff --git a/src/storage/standard_buffer_manager.cpp b/src/storage/standard_buffer_manager.cpp
+--- a/src/storage/standard_buffer_manager.cpp
++++ b/src/storage/standard_buffer_manager.cpp
+@@ -1,4 +1,5 @@
+ #include "duckdb/storage/standard_buffer_manager.hpp"
++#include "duckdb/storage/spill_direct_io.hpp"
+ 
+ #include "duckdb/common/allocator.hpp"
+ #include "duckdb/common/enums/memory_tag.hpp"
+@@ -483,7 +484,8 @@
+ 	// These files are .block, and variable sized (larger then 256kb), as opposed to .tmp
+ 	auto path = GetTemporaryPath(block_id);
+ 
+-	idx_t header_size = sizeof(idx_t) * 2;
++	const bool direct_io = SpillDirectIOEnabled(db);
++	idx_t header_size = direct_io ? SPILL_DIRECT_IO_ALIGNMENT : sizeof(idx_t) * 2;
+ 	if (EncryptTemporaryFiles()) {
+ 		header_size += DEFAULT_ENCRYPTED_BUFFER_HEADER_SIZE;
+ 	}
+@@ -492,16 +494,26 @@
+ 
+ 	// Create the file and write the size followed by the buffer contents.
+ 	auto &fs = FileSystem::GetFileSystem(db);
+-	auto handle = fs.OpenFile(path, FileFlags::FILE_FLAGS_WRITE | FileFlags::FILE_FLAGS_FILE_CREATE);
+-	temporary_directory.handle->GetTempFile().IncreaseSizeOnDisk(buffer.AllocSize() + sizeof(idx_t) * 2 + header_size);
++	auto handle = OpenSpillFile(db, path, FileFlags::FILE_FLAGS_WRITE | FileFlags::FILE_FLAGS_FILE_CREATE);
++	temporary_directory.handle->GetTempFile().IncreaseSizeOnDisk(
++	    buffer.AllocSize() + header_size + (direct_io ? 0 : sizeof(idx_t) * 2));
+ 	//! for very large buffers, we store the size of the buffer in plaintext.
+ 	idx_t block_header_size = buffer.GetHeaderSize();
+-	handle->Write(QueryContext(), &buffer.size, sizeof(idx_t), 0);
+-	GetBufferPool().GetSpillIOCounters().AddWritten(sizeof(idx_t));
+-	handle->Write(QueryContext(), &block_header_size, sizeof(idx_t), sizeof(idx_t));
+-	GetBufferPool().GetSpillIOCounters().AddWritten(sizeof(idx_t));
+-
+-	idx_t offset = sizeof(idx_t) * 2;
++	idx_t offset;
++	if (direct_io) {
++		vector<data_t> header(SPILL_DIRECT_IO_ALIGNMENT, 0);
++		Store<idx_t>(buffer.size, header.data());
++		Store<idx_t>(block_header_size, header.data() + sizeof(idx_t));
++		SpillBufferIO(db, QueryContext(), *handle, header.data(), header.size(), 0, true);
++		GetBufferPool().GetSpillIOCounters().AddWritten(header.size());
++		offset = header.size();
++	} else {
++		handle->Write(QueryContext(), &buffer.size, sizeof(idx_t), 0);
++		GetBufferPool().GetSpillIOCounters().AddWritten(sizeof(idx_t));
++		handle->Write(QueryContext(), &block_header_size, sizeof(idx_t), sizeof(idx_t));
++		GetBufferPool().GetSpillIOCounters().AddWritten(sizeof(idx_t));
++		offset = sizeof(idx_t) * 2;
++	}
+ 
+ 	if (EncryptTemporaryFiles()) {
+ 		uint8_t encryption_metadata[DEFAULT_ENCRYPTED_BUFFER_HEADER_SIZE];
+@@ -512,7 +524,7 @@
+ 		offset += DEFAULT_ENCRYPTED_BUFFER_HEADER_SIZE;
+ 	}
+ 
+-	buffer.Write(QueryContext(), *handle, offset);
++	SpillBufferIO(db, QueryContext(), *handle, buffer.InternalBuffer(), buffer.AllocSize(), offset, true);
+ 	GetBufferPool().GetSpillIOCounters().AddWritten(buffer.AllocSize());
+ }
+ 
+@@ -541,13 +553,22 @@
+ 	idx_t block_header_size;
+ 	auto path = GetTemporaryPath(id);
+ 	auto &fs = FileSystem::GetFileSystem(db);
+-	auto handle = fs.OpenFile(path, FileFlags::FILE_FLAGS_READ);
+-	handle->Read(context, &block_size, sizeof(idx_t), 0);
+-	GetBufferPool().GetSpillIOCounters().AddRead(sizeof(idx_t));
+-	handle->Read(context, &block_header_size, sizeof(idx_t), sizeof(idx_t));
+-	GetBufferPool().GetSpillIOCounters().AddRead(sizeof(idx_t));
+-
+-	idx_t offset = sizeof(idx_t) * 2;
++	auto handle = OpenSpillFile(db, path, FileFlags::FILE_FLAGS_READ);
++	idx_t offset;
++	if (handle->GetFlags().DirectIO()) {
++		vector<data_t> header(SPILL_DIRECT_IO_ALIGNMENT);
++		SpillBufferIO(db, context, *handle, header.data(), header.size(), 0, false);
++		GetBufferPool().GetSpillIOCounters().AddRead(header.size());
++		block_size = Load<idx_t>(header.data());
++		block_header_size = Load<idx_t>(header.data() + sizeof(idx_t));
++		offset = header.size();
++	} else {
++		handle->Read(context, &block_size, sizeof(idx_t), 0);
++		GetBufferPool().GetSpillIOCounters().AddRead(sizeof(idx_t));
++		handle->Read(context, &block_header_size, sizeof(idx_t), sizeof(idx_t));
++		GetBufferPool().GetSpillIOCounters().AddRead(sizeof(idx_t));
++		offset = sizeof(idx_t) * 2;
++	}
+ 	if (EncryptTemporaryFiles()) {
+ 		offset += DEFAULT_ENCRYPTED_BUFFER_HEADER_SIZE;
+ 	}
+@@ -583,7 +604,7 @@
+ 		                                         encryption_metadata);
+ 	} else {
+ 		// unencrypted: read the data directly
+-		buffer->Read(context, *handle, offset);
++		SpillBufferIO(db, context, *handle, buffer->InternalBuffer(), buffer->AllocSize(), offset, false);
+ 		GetBufferPool().GetSpillIOCounters().AddRead(buffer->AllocSize());
+ 	}
+ 
+diff --git a/src/include/duckdb/storage/spill_direct_io.hpp b/src/include/duckdb/storage/spill_direct_io.hpp
+new file mode 100644
+--- /dev/null
++++ b/src/include/duckdb/storage/spill_direct_io.hpp
+@@ -0,0 +1,80 @@
++#pragma once
++
++#include "duckdb/common/allocator.hpp"
++#include "duckdb/common/file_system.hpp"
++#include "duckdb/main/client_context.hpp"
++#include "duckdb/main/database.hpp"
++#include "duckdb/main/settings.hpp"
++
++#include <cstring>
++
++namespace duckdb {
++
++//! Linux experimental spill-only direct I/O. Base-table storage is unaffected.
++//! 4 KiB also covers the 512-byte DMA alignment on the experiment host.
++static constexpr idx_t SPILL_DIRECT_IO_ALIGNMENT = 4096;
++static constexpr idx_t SPILL_DIRECT_IO_CHUNK = 262144;
++
++inline bool SpillDirectIOEnabled(DatabaseInstance &db) {
++	Value value;
++	return db.TryGetCurrentSetting("spill_direct_io", value) && value.GetValue<bool>();
++}
++
++inline unique_ptr<FileHandle> OpenSpillFile(DatabaseInstance &db, const string &path, FileOpenFlags flags) {
++	if (SpillDirectIOEnabled(db)) {
++#ifndef __linux__
++		throw NotImplementedException("spill_direct_io is currently supported only on Linux");
++#else
++		if (Settings::Get<TempFileEncryptionSetting>(db)) {
++			throw InvalidInputException("spill_direct_io does not support encrypted temporary files");
++		}
++		flags |= FileFlags::FILE_FLAGS_DIRECT_IO;
++#endif
++	}
++	return FileSystem::GetFileSystem(db).OpenFile(path, flags);
++}
++
++//! Bounded bounce storage fixes addresses of ordinary and compressed buffers.
++//! The allocation is outside buffer-manager accounting (at most 260 KiB per
++//! active I/O call). Do not reserve buffer-pool memory here: eviction can call
++//! this helper while the pool is already trying to free memory.
++inline void SpillBufferIO(DatabaseInstance &db, QueryContext context, FileHandle &handle, void *data,
++                          idx_t bytes, idx_t offset, bool write) {
++	if (!handle.GetFlags().DirectIO()) {
++		if (write) {
++			handle.Write(context, data, bytes, offset);
++		} else {
++			handle.Read(context, data, bytes, offset);
++		}
++		return;
++	}
++	if (bytes % SPILL_DIRECT_IO_ALIGNMENT || offset % SPILL_DIRECT_IO_ALIGNMENT) {
++		throw IOException("Unaligned direct spill I/O: size %llu, offset %llu", bytes, offset);
++	}
++	auto pointer = data_ptr_cast(data);
++	if (reinterpret_cast<uintptr_t>(pointer) % SPILL_DIRECT_IO_ALIGNMENT == 0) {
++		if (write) {
++			handle.Write(context, pointer, bytes, offset);
++		} else {
++			handle.Read(context, pointer, bytes, offset);
++		}
++		return;
++	}
++	const idx_t capacity = MinValue<idx_t>(bytes, SPILL_DIRECT_IO_CHUNK);
++	auto allocation = Allocator::Get(db).Allocate(capacity + SPILL_DIRECT_IO_ALIGNMENT - 1);
++	const auto address = AlignValue<uintptr_t>(reinterpret_cast<uintptr_t>(allocation.get()),
++	                                          SPILL_DIRECT_IO_ALIGNMENT);
++	auto aligned = reinterpret_cast<data_ptr_t>(address);
++	for (idx_t pos = 0; pos < bytes; pos += capacity) {
++		const auto count = MinValue<idx_t>(capacity, bytes - pos);
++		if (write) {
++			std::memcpy(aligned, pointer + pos, count);
++			handle.Write(context, aligned, count, offset + pos);
++		} else {
++			handle.Read(context, aligned, count, offset + pos);
++			std::memcpy(pointer + pos, aligned, count);
++		}
++	}
++}
++
++} // namespace duckdb

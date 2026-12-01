@@ -1,0 +1,10 @@
+engine = "duckdb"
+workload = "stats_ceb-queries"
+threads = "all"
+modes = ["estimated", "actual", "clipped"]
+output = "results/build_probe/{benchmark}/{hostname}/stock-{duckdb_version}_threads={threads}/saved-bounds"
+warmups = 0
+timeout = 300.0
+
+subexpressions = "workloads/stats_ceb/stats_ceb-subexpressions.jsonl"
+xbound_estimates = "est/stats_ceb/sf1/stock/xbound::stats::stats_ceb-subexpressions_host=hausberg_parts=1_ns=1_ub=0_l0-theta=8_hh-theta=12_heavy-limit=64_stats=vanilla_max-p=2_two-pool=1_mcv=1024.jsonl"

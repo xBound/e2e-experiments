@@ -1,0 +1,164 @@
+{
+  "name": "stats_ceb",
+  "dimension-tables": [
+    "tags"
+  ],
+  "pk-info": {
+    "users": "id",
+    "posts": "id",
+    "postlinks": "id",
+    "posthistory": "id",
+    "comments": "id",
+    "votes": "id",
+    "badges": "id",
+    "tags": "id"
+  },
+  "relations": {
+    "users": {
+      "id": "int",
+      "reputation": "int",
+      "creationdate": "date",
+      "views": "int",
+      "upvotes": "int",
+      "downvotes": "int"
+    },
+    "posts": {
+      "id": "int",
+      "posttypeid": "int",
+      "creationdate": "date",
+      "score": "int",
+      "viewcount": "int",
+      "owneruserid": "int",
+      "answercount": "int",
+      "commentcount": "int",
+      "favoritecount": "int",
+      "lasteditoruserid": "int"
+    },
+    "postlinks": {
+      "id": "int",
+      "creationdate": "date",
+      "postid": "int",
+      "relatedpostid": "int",
+      "linktypeid": "int"
+    },
+    "posthistory": {
+      "id": "int",
+      "posthistorytypeid": "int",
+      "postid": "int",
+      "creationdate": "date",
+      "userid": "int"
+    },
+    "comments": {
+      "id": "int",
+      "postid": "int",
+      "score": "int",
+      "creationdate": "date",
+      "userid": "int"
+    },
+    "votes": {
+      "id": "int",
+      "postid": "int",
+      "votetypeid": "int",
+      "creationdate": "date",
+      "userid": "int",
+      "bountyamount": "int"
+    },
+    "badges": {
+      "id": "int",
+      "userid": "int",
+      "date": "date"
+    },
+    "tags": {
+      "id": "int",
+      "count": "int",
+      "excerptpostid": "int"
+    }
+  },
+  "join_variables": {
+    "badges": ["userid"],
+    "users": ["id"],
+    "tags": ["excerptpostid"],
+    "comments": ["postid", "userid"],
+    "posthistory": ["postid", "userid"],
+    "votes": ["postid", "userid"],
+    "posts": ["owneruserid", "id"],
+    "postlinks": ["postid", "relatedpostid"]
+  },
+  "join_pool_specs": [
+    {
+      "posts": ["id"],
+      "tags": ["excerptpostid"],
+      "comments": ["postid"],
+      "posthistory": ["postid"],
+      "votes": ["postid"],
+      "postlinks": ["postid", "relatedpostid"]
+    },
+    {
+      "users": ["id"],
+      "badges": ["userid"],
+      "comments": ["userid"],
+      "posthistory": ["userid"],
+      "votes": ["userid"],
+      "posts": ["owneruserid"]
+    }
+  ],
+  "groupby_variables": {
+    "users": [
+      ["*"],
+      ["upvotes"],
+      ["downvotes"],
+      ["reputation"],
+      ["creationdate"],
+      ["views"]
+    ],
+    "badges": [["*"], ["date"], ["userid"]],
+    "comments": [["*"], ["score"], ["creationdate"]],
+    "posthistory": [["*"], ["posthistorytypeid"], ["creationdate"]],
+    "posts": [
+      ["*"],
+      ["answercount"],
+      ["commentcount"],
+      ["creationdate"],
+      ["favoritecount"],
+      ["score"],
+      ["posttypeid"],
+      ["viewcount"],
+      ["owneruserid"]
+    ],
+    "postlinks": [["*"], ["creationdate"], ["linktypeid"]],
+    "votes": [["*"], ["bountyamount"], ["creationdate"], ["votetypeid"]],
+    "tags": [["*"], ["count"], ["excerptpostid"]]
+  },
+  "equality_predicate_variables": {
+    "comments": ["score"],
+    "posthistory": ["posthistorytypeid"],
+    "postlinks": ["linktypeid"],
+    "users": ["views", "upvotes", "downvotes"],
+    "votes": ["votetypeid"],
+    "posts": [
+      "id",
+      "answercount",
+      "favoritecount",
+      "posttypeid",
+      "score",
+      "commentcount"
+    ]
+  },
+  "range_predicate_variables": {
+    "users": ["creationdate", "views", "upvotes", "reputation", "downvotes"],
+    "badges": ["date"],
+    "posthistory": ["creationdate"],
+    "posts": [
+      "creationdate",
+      "answercount",
+      "favoritecount",
+      "viewcount",
+      "score",
+      "commentcount"
+    ],
+    "postlinks": ["creationdate"],
+    "comments": ["creationdate"],
+    "votes": ["creationdate", "bountyamount"]
+  },
+  "fk_pk_joins_dict": {}
+}

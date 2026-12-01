@@ -1,0 +1,368 @@
+{"tag": "1->1", "sql": "SELECT COUNT(*)::BIGINT FROM movie_companies AS mc WHERE mc.company_type_id=2 ;", "config": ["mc"], "meta": {"best": {"val": 13348830.0}}}
+{"tag": "1->2", "sql": "SELECT COUNT(*)::BIGINT FROM movie_info_idx AS mi_idx WHERE mi_idx.info_type_id=112 ;", "config": ["mi_idx"], "meta": {"best": {"val": 2500.0}}}
+{"tag": "1->3", "sql": "SELECT COUNT(*)::BIGINT FROM title AS t ;", "config": ["t"], "meta": {"best": {"val": 25283120.0}}}
+{"tag": "1->4", "sql": "SELECT COUNT(*)::BIGINT FROM movie_companies AS mc, movie_info_idx AS mi_idx WHERE mc.movie_id = mi_idx.movie_id AND mi_idx.info_type_id=112 AND mc.company_type_id=2 ;", "config": ["mc", "mi_idx"], "meta": {"best": {"val": 3.0}}}
+{"tag": "2->1", "sql": "SELECT COUNT(*)::BIGINT FROM movie_companies AS mc WHERE mc.company_type_id=2 ;", "config": ["mc"], "meta": {"best": {"val": 13348830.0}}}
+{"tag": "2->2", "sql": "SELECT COUNT(*)::BIGINT FROM movie_info_idx AS mi_idx WHERE mi_idx.info_type_id=113 ;", "config": ["mi_idx"], "meta": {"best": {"val": 100.0}}}
+{"tag": "2->3", "sql": "SELECT COUNT(*)::BIGINT FROM title AS t WHERE t.production_year>2005 AND t.production_year<2010 ;", "config": ["t"], "meta": {"best": {"val": 4638801.746078016}}}
+{"tag": "2->6", "sql": "SELECT COUNT(*)::BIGINT FROM movie_info_idx AS mi_idx, title AS t WHERE t.id = mi_idx.movie_id AND mi_idx.info_type_id=113 AND t.production_year>2005 AND t.production_year<2010 ;", "config": ["mi_idx", "t"], "meta": {"best": {"val": 0.0}}}
+{"tag": "3->1", "sql": "SELECT COUNT(*)::BIGINT FROM movie_companies AS mc WHERE mc.company_type_id=2 ;", "config": ["mc"], "meta": {"best": {"val": 13348830.0}}}
+{"tag": "3->2", "sql": "SELECT COUNT(*)::BIGINT FROM movie_info_idx AS mi_idx WHERE mi_idx.info_type_id=112 ;", "config": ["mi_idx"], "meta": {"best": {"val": 2500.0}}}
+{"tag": "3->3", "sql": "SELECT COUNT(*)::BIGINT FROM title AS t WHERE t.production_year>2010 ;", "config": ["t"], "meta": {"best": {"val": 3681147.889886465}}}
+{"tag": "3->6", "sql": "SELECT COUNT(*)::BIGINT FROM movie_info_idx AS mi_idx, title AS t WHERE t.id = mi_idx.movie_id AND mi_idx.info_type_id=112 AND t.production_year>2010 ;", "config": ["mi_idx", "t"], "meta": {"best": {"val": 0.0}}}
+{"tag": "4->1", "sql": "SELECT COUNT(*)::BIGINT FROM movie_companies AS mc WHERE mc.company_type_id=2 ;", "config": ["mc"], "meta": {"best": {"val": 13348830.0}}}
+{"tag": "4->2", "sql": "SELECT COUNT(*)::BIGINT FROM movie_info_idx AS mi_idx WHERE mi_idx.info_type_id=113 ;", "config": ["mi_idx"], "meta": {"best": {"val": 100.0}}}
+{"tag": "4->3", "sql": "SELECT COUNT(*)::BIGINT FROM title AS t WHERE t.production_year>2000 ;", "config": ["t"], "meta": {"best": {"val": 12969512.218656339}}}
+{"tag": "4->6", "sql": "SELECT COUNT(*)::BIGINT FROM movie_info_idx AS mi_idx, title AS t WHERE t.id = mi_idx.movie_id AND mi_idx.info_type_id=113 AND t.production_year>2000 ;", "config": ["mi_idx", "t"], "meta": {"best": {"val": 0.0}}}
+{"tag": "5->1", "sql": "SELECT COUNT(*)::BIGINT FROM movie_companies AS mc ;", "config": ["mc"], "meta": {"best": {"val": 26091290.0}}}
+{"tag": "5->2", "sql": "SELECT COUNT(*)::BIGINT FROM movie_keyword AS mk WHERE mk.keyword_id=117 ;", "config": ["mk"], "meta": {"best": {"val": 418400.0}}}
+{"tag": "5->3", "sql": "SELECT COUNT(*)::BIGINT FROM title AS t ;", "config": ["t"], "meta": {"best": {"val": 25283120.0}}}
+{"tag": "5->6", "sql": "SELECT COUNT(*)::BIGINT FROM movie_keyword AS mk, title AS t WHERE t.id = mk.movie_id AND mk.keyword_id=117 ;", "config": ["mk", "t"], "meta": {"best": {"val": 224581.133136174}}}
+{"tag": "6->1", "sql": "SELECT COUNT(*)::BIGINT FROM movie_info AS mi ;", "config": ["mi"], "meta": {"best": {"val": 148357200.0}}}
+{"tag": "6->2", "sql": "SELECT COUNT(*)::BIGINT FROM movie_keyword AS mk ;", "config": ["mk"], "meta": {"best": {"val": 45239300.0}}}
+{"tag": "6->3", "sql": "SELECT COUNT(*)::BIGINT FROM title AS t WHERE t.production_year>2005 ;", "config": ["t"], "meta": {"best": {"val": 9692203.812917424}}}
+{"tag": "6->6", "sql": "SELECT COUNT(*)::BIGINT FROM movie_keyword AS mk, title AS t WHERE t.id = mk.movie_id AND t.production_year>2005 ;", "config": ["mk", "t"], "meta": {"best": {"val": 1234070.0617518655}}}
+{"tag": "7->1", "sql": "SELECT COUNT(*)::BIGINT FROM movie_info AS mi ;", "config": ["mi"], "meta": {"best": {"val": 148357200.0}}}
+{"tag": "7->2", "sql": "SELECT COUNT(*)::BIGINT FROM movie_keyword AS mk ;", "config": ["mk"], "meta": {"best": {"val": 45239300.0}}}
+{"tag": "7->3", "sql": "SELECT COUNT(*)::BIGINT FROM title AS t WHERE t.production_year>2010 ;", "config": ["t"], "meta": {"best": {"val": 3681147.889886465}}}
+{"tag": "7->6", "sql": "SELECT COUNT(*)::BIGINT FROM movie_keyword AS mk, title AS t WHERE t.id = mk.movie_id AND t.production_year>2010 ;", "config": ["mk", "t"], "meta": {"best": {"val": 320443.1217376398}}}
+{"tag": "8->1", "sql": "SELECT COUNT(*)::BIGINT FROM movie_info AS mi ;", "config": ["mi"], "meta": {"best": {"val": 148357200.0}}}
+{"tag": "8->2", "sql": "SELECT COUNT(*)::BIGINT FROM movie_keyword AS mk ;", "config": ["mk"], "meta": {"best": {"val": 45239300.0}}}
+{"tag": "8->3", "sql": "SELECT COUNT(*)::BIGINT FROM title AS t WHERE t.production_year>1990 ;", "config": ["t"], "meta": {"best": {"val": 16187502.681581724}}}
+{"tag": "8->6", "sql": "SELECT COUNT(*)::BIGINT FROM movie_keyword AS mk, title AS t WHERE t.id = mk.movie_id AND t.production_year>1990 ;", "config": ["mk", "t"], "meta": {"best": {"val": 3780191.3832431566}}}
+{"tag": "9->1", "sql": "SELECT COUNT(*)::BIGINT FROM movie_info_idx AS mi_idx WHERE mi_idx.info_type_id=101 ;", "config": ["mi_idx"], "meta": {"best": {"val": 4599250.0}}}
+{"tag": "9->2", "sql": "SELECT COUNT(*)::BIGINT FROM movie_keyword AS mk ;", "config": ["mk"], "meta": {"best": {"val": 45239300.0}}}
+{"tag": "9->3", "sql": "SELECT COUNT(*)::BIGINT FROM title AS t WHERE t.production_year>2005 ;", "config": ["t"], "meta": {"best": {"val": 9692203.812917424}}}
+{"tag": "9->5", "sql": "SELECT COUNT(*)::BIGINT FROM movie_info_idx AS mi_idx, title AS t WHERE t.id = mi_idx.movie_id AND mi_idx.info_type_id=101 AND t.production_year>2005 ;", "config": ["mi_idx", "t"], "meta": {"best": {"val": 1331788.8682742848}}}
+{"tag": "10->1", "sql": "SELECT COUNT(*)::BIGINT FROM movie_info_idx AS mi_idx WHERE mi_idx.info_type_id=101 ;", "config": ["mi_idx"], "meta": {"best": {"val": 4599250.0}}}
+{"tag": "10->2", "sql": "SELECT COUNT(*)::BIGINT FROM movie_keyword AS mk ;", "config": ["mk"], "meta": {"best": {"val": 45239300.0}}}
+{"tag": "10->3", "sql": "SELECT COUNT(*)::BIGINT FROM title AS t WHERE t.production_year>2010 ;", "config": ["t"], "meta": {"best": {"val": 3681147.889886465}}}
+{"tag": "10->5", "sql": "SELECT COUNT(*)::BIGINT FROM movie_info_idx AS mi_idx, title AS t WHERE t.id = mi_idx.movie_id AND mi_idx.info_type_id=101 AND t.production_year>2010 ;", "config": ["mi_idx", "t"], "meta": {"best": {"val": 383424.71948295337}}}
+{"tag": "11->1", "sql": "SELECT COUNT(*)::BIGINT FROM movie_info_idx AS mi_idx WHERE mi_idx.info_type_id=101 ;", "config": ["mi_idx"], "meta": {"best": {"val": 4599250.0}}}
+{"tag": "11->2", "sql": "SELECT COUNT(*)::BIGINT FROM movie_keyword AS mk ;", "config": ["mk"], "meta": {"best": {"val": 45239300.0}}}
+{"tag": "11->3", "sql": "SELECT COUNT(*)::BIGINT FROM title AS t WHERE t.production_year>1990 ;", "config": ["t"], "meta": {"best": {"val": 16187502.681581724}}}
+{"tag": "11->5", "sql": "SELECT COUNT(*)::BIGINT FROM movie_info_idx AS mi_idx, title AS t WHERE t.id = mi_idx.movie_id AND mi_idx.info_type_id=101 AND t.production_year>1990 ;", "config": ["mi_idx", "t"], "meta": {"best": {"val": 2579109.107601812}}}
+{"tag": "12->1", "sql": "SELECT COUNT(*)::BIGINT FROM movie_companies AS mc WHERE mc.company_type_id=2 ;", "config": ["mc"], "meta": {"best": {"val": 13348830.0}}}
+{"tag": "12->2", "sql": "SELECT COUNT(*)::BIGINT FROM movie_info AS mi ;", "config": ["mi"], "meta": {"best": {"val": 148357200.0}}}
+{"tag": "12->3", "sql": "SELECT COUNT(*)::BIGINT FROM title AS t WHERE t.production_year>2005 ;", "config": ["t"], "meta": {"best": {"val": 9692203.812917424}}}
+{"tag": "12->5", "sql": "SELECT COUNT(*)::BIGINT FROM movie_companies AS mc, title AS t WHERE t.id = mc.movie_id AND t.production_year>2005 AND mc.company_type_id=2 ;", "config": ["mc", "t"], "meta": {"best": {"val": 2806463.757485014}}}
+{"tag": "13->1", "sql": "SELECT COUNT(*)::BIGINT FROM movie_companies AS mc WHERE mc.company_type_id=2 ;", "config": ["mc"], "meta": {"best": {"val": 13348830.0}}}
+{"tag": "13->2", "sql": "SELECT COUNT(*)::BIGINT FROM movie_info AS mi ;", "config": ["mi"], "meta": {"best": {"val": 148357200.0}}}
+{"tag": "13->3", "sql": "SELECT COUNT(*)::BIGINT FROM title AS t WHERE t.production_year>2010 ;", "config": ["t"], "meta": {"best": {"val": 3681147.889886465}}}
+{"tag": "13->5", "sql": "SELECT COUNT(*)::BIGINT FROM movie_companies AS mc, title AS t WHERE t.id = mc.movie_id AND mc.company_type_id=2 AND t.production_year>2010 ;", "config": ["mc", "t"], "meta": {"best": {"val": 988889.0930729576}}}
+{"tag": "14->1", "sql": "SELECT COUNT(*)::BIGINT FROM movie_companies AS mc WHERE mc.company_type_id=2 ;", "config": ["mc"], "meta": {"best": {"val": 13348830.0}}}
+{"tag": "14->2", "sql": "SELECT COUNT(*)::BIGINT FROM movie_info AS mi ;", "config": ["mi"], "meta": {"best": {"val": 148357200.0}}}
+{"tag": "14->3", "sql": "SELECT COUNT(*)::BIGINT FROM title AS t WHERE t.production_year>1990 ;", "config": ["t"], "meta": {"best": {"val": 16187502.681581724}}}
+{"tag": "14->5", "sql": "SELECT COUNT(*)::BIGINT FROM movie_companies AS mc, title AS t WHERE t.id = mc.movie_id AND mc.company_type_id=2 AND t.production_year>1990 ;", "config": ["mc", "t"], "meta": {"best": {"val": 4493018.305457293}}}
+{"tag": "15->1", "sql": "SELECT COUNT(*)::BIGINT FROM cast_info AS ci ;", "config": ["ci"], "meta": {"best": {"val": 362443440.0}}}
+{"tag": "15->2", "sql": "SELECT COUNT(*)::BIGINT FROM movie_keyword AS mk WHERE mk.keyword_id=8200 ;", "config": ["mk"], "meta": {"best": {"val": 0}}}
+{"tag": "15->3", "sql": "SELECT COUNT(*)::BIGINT FROM title AS t WHERE t.production_year>2010 ;", "config": ["t"], "meta": {"best": {"val": 3681147.889886465}}}
+{"tag": "15->6", "sql": "SELECT COUNT(*)::BIGINT FROM movie_keyword AS mk, title AS t WHERE t.id = mk.movie_id AND mk.keyword_id=8200 AND t.production_year>2010 ;", "config": ["mk", "t"], "meta": {"best": {"val": 0}}}
+{"tag": "16->1", "sql": "SELECT COUNT(*)::BIGINT FROM cast_info AS ci ;", "config": ["ci"], "meta": {"best": {"val": 362443440.0}}}
+{"tag": "16->2", "sql": "SELECT COUNT(*)::BIGINT FROM movie_keyword AS mk ;", "config": ["mk"], "meta": {"best": {"val": 45239300.0}}}
+{"tag": "16->3", "sql": "SELECT COUNT(*)::BIGINT FROM title AS t WHERE t.production_year>2014 ;", "config": ["t"], "meta": {"best": {"val": 4345.028436138966}}}
+{"tag": "16->6", "sql": "SELECT COUNT(*)::BIGINT FROM movie_keyword AS mk, title AS t WHERE t.id = mk.movie_id AND t.production_year>2014 ;", "config": ["mk", "t"], "meta": {"best": {"val": 1.0}}}
+{"tag": "17->1", "sql": "SELECT COUNT(*)::BIGINT FROM cast_info AS ci ;", "config": ["ci"], "meta": {"best": {"val": 362443440.0}}}
+{"tag": "17->2", "sql": "SELECT COUNT(*)::BIGINT FROM movie_keyword AS mk WHERE mk.keyword_id=8200 ;", "config": ["mk"], "meta": {"best": {"val": 0}}}
+{"tag": "17->3", "sql": "SELECT COUNT(*)::BIGINT FROM title AS t WHERE t.production_year>2014 ;", "config": ["t"], "meta": {"best": {"val": 4345.028436138966}}}
+{"tag": "17->6", "sql": "SELECT COUNT(*)::BIGINT FROM movie_keyword AS mk, title AS t WHERE t.id = mk.movie_id AND t.production_year>2014 AND mk.keyword_id=8200 ;", "config": ["mk", "t"], "meta": {"best": {"val": 0}}}
+{"tag": "18->1", "sql": "SELECT COUNT(*)::BIGINT FROM cast_info AS ci ;", "config": ["ci"], "meta": {"best": {"val": 362443440.0}}}
+{"tag": "18->2", "sql": "SELECT COUNT(*)::BIGINT FROM movie_keyword AS mk WHERE mk.keyword_id=8200 ;", "config": ["mk"], "meta": {"best": {"val": 0}}}
+{"tag": "18->3", "sql": "SELECT COUNT(*)::BIGINT FROM title AS t WHERE t.production_year>2000 ;", "config": ["t"], "meta": {"best": {"val": 12969512.218656339}}}
+{"tag": "18->6", "sql": "SELECT COUNT(*)::BIGINT FROM movie_keyword AS mk, title AS t WHERE t.id = mk.movie_id AND mk.keyword_id=8200 AND t.production_year>2000 ;", "config": ["mk", "t"], "meta": {"best": {"val": 0}}}
+{"tag": "19->1", "sql": "SELECT COUNT(*)::BIGINT FROM cast_info AS ci ;", "config": ["ci"], "meta": {"best": {"val": 362443440.0}}}
+{"tag": "19->2", "sql": "SELECT COUNT(*)::BIGINT FROM movie_keyword AS mk ;", "config": ["mk"], "meta": {"best": {"val": 45239300.0}}}
+{"tag": "19->3", "sql": "SELECT COUNT(*)::BIGINT FROM title AS t WHERE t.production_year>2000 ;", "config": ["t"], "meta": {"best": {"val": 12969512.218656339}}}
+{"tag": "19->6", "sql": "SELECT COUNT(*)::BIGINT FROM movie_keyword AS mk, title AS t WHERE t.id = mk.movie_id AND t.production_year>2000 ;", "config": ["mk", "t"], "meta": {"best": {"val": 2236589.0364525663}}}
+{"tag": "20->1", "sql": "SELECT COUNT(*)::BIGINT FROM cast_info AS ci ;", "config": ["ci"], "meta": {"best": {"val": 362443440.0}}}
+{"tag": "20->2", "sql": "SELECT COUNT(*)::BIGINT FROM title AS t WHERE t.production_year>1980 AND t.production_year<1995 ;", "config": ["t"], "meta": {"best": {"val": 2855042.572054848}}}
+{"tag": "21->1", "sql": "SELECT COUNT(*)::BIGINT FROM cast_info AS ci ;", "config": ["ci"], "meta": {"best": {"val": 362443440.0}}}
+{"tag": "21->2", "sql": "SELECT COUNT(*)::BIGINT FROM title AS t WHERE t.production_year>1980 AND t.production_year<1984 ;", "config": ["t"], "meta": {"best": {"val": 443763.50795356894}}}
+{"tag": "22->1", "sql": "SELECT COUNT(*)::BIGINT FROM cast_info AS ci ;", "config": ["ci"], "meta": {"best": {"val": 362443440.0}}}
+{"tag": "22->2", "sql": "SELECT COUNT(*)::BIGINT FROM title AS t WHERE t.production_year>1980 AND t.production_year<2010 ;", "config": ["t"], "meta": {"best": {"val": 13260045.836849304}}}
+{"tag": "23->1", "sql": "SELECT COUNT(*)::BIGINT FROM cast_info AS ci WHERE ci.role_id=2 ;", "config": ["ci"], "meta": {"best": {"val": 74519730.0}}}
+{"tag": "23->2", "sql": "SELECT COUNT(*)::BIGINT FROM movie_companies AS mc ;", "config": ["mc"], "meta": {"best": {"val": 26091290.0}}}
+{"tag": "23->3", "sql": "SELECT COUNT(*)::BIGINT FROM title AS t ;", "config": ["t"], "meta": {"best": {"val": 25283120.0}}}
+{"tag": "23->6", "sql": "SELECT COUNT(*)::BIGINT FROM movie_companies AS mc, title AS t WHERE t.id = mc.movie_id ;", "config": ["mc", "t"], "meta": {"best": {"val": 17236608.768690422}}}
+{"tag": "24->1", "sql": "SELECT COUNT(*)::BIGINT FROM cast_info AS ci WHERE ci.role_id=4 ;", "config": ["ci"], "meta": {"best": {"val": 27289430.0}}}
+{"tag": "24->2", "sql": "SELECT COUNT(*)::BIGINT FROM movie_companies AS mc ;", "config": ["mc"], "meta": {"best": {"val": 26091290.0}}}
+{"tag": "24->3", "sql": "SELECT COUNT(*)::BIGINT FROM title AS t ;", "config": ["t"], "meta": {"best": {"val": 25283120.0}}}
+{"tag": "24->6", "sql": "SELECT COUNT(*)::BIGINT FROM movie_companies AS mc, title AS t WHERE t.id = mc.movie_id ;", "config": ["mc", "t"], "meta": {"best": {"val": 17236608.768690422}}}
+{"tag": "25->1", "sql": "SELECT COUNT(*)::BIGINT FROM cast_info AS ci WHERE ci.role_id=7 ;", "config": ["ci"], "meta": {"best": {"val": 2764030.0}}}
+{"tag": "25->2", "sql": "SELECT COUNT(*)::BIGINT FROM movie_companies AS mc ;", "config": ["mc"], "meta": {"best": {"val": 26091290.0}}}
+{"tag": "25->3", "sql": "SELECT COUNT(*)::BIGINT FROM title AS t ;", "config": ["t"], "meta": {"best": {"val": 25283120.0}}}
+{"tag": "25->6", "sql": "SELECT COUNT(*)::BIGINT FROM movie_companies AS mc, title AS t WHERE t.id = mc.movie_id ;", "config": ["mc", "t"], "meta": {"best": {"val": 17236608.768690422}}}
+{"tag": "26->1", "sql": "SELECT COUNT(*)::BIGINT FROM cast_info AS ci WHERE ci.role_id=2 ;", "config": ["ci"], "meta": {"best": {"val": 74519730.0}}}
+{"tag": "26->2", "sql": "SELECT COUNT(*)::BIGINT FROM movie_companies AS mc ;", "config": ["mc"], "meta": {"best": {"val": 26091290.0}}}
+{"tag": "26->3", "sql": "SELECT COUNT(*)::BIGINT FROM title AS t WHERE t.production_year>2005 AND t.production_year<2015 ;", "config": ["t"], "meta": {"best": {"val": 9689921.789220406}}}
+{"tag": "26->6", "sql": "SELECT COUNT(*)::BIGINT FROM movie_companies AS mc, title AS t WHERE t.id = mc.movie_id AND t.production_year>2005 AND t.production_year<2015 ;", "config": ["mc", "t"], "meta": {"best": {"val": 3239504.7744103926}}}
+{"tag": "27->1", "sql": "SELECT COUNT(*)::BIGINT FROM cast_info AS ci WHERE ci.role_id=2 ;", "config": ["ci"], "meta": {"best": {"val": 74519730.0}}}
+{"tag": "27->2", "sql": "SELECT COUNT(*)::BIGINT FROM movie_companies AS mc ;", "config": ["mc"], "meta": {"best": {"val": 26091290.0}}}
+{"tag": "27->3", "sql": "SELECT COUNT(*)::BIGINT FROM title AS t WHERE t.production_year>2007 AND t.production_year<2010 ;", "config": ["t"], "meta": {"best": {"val": 2413698.549151466}}}
+{"tag": "27->6", "sql": "SELECT COUNT(*)::BIGINT FROM movie_companies AS mc, title AS t WHERE t.id = mc.movie_id AND t.production_year>2007 AND t.production_year<2010 ;", "config": ["mc", "t"], "meta": {"best": {"val": 837145.8294568771}}}
+{"tag": "28->1", "sql": "SELECT COUNT(*)::BIGINT FROM cast_info AS ci WHERE ci.role_id=1 ;", "config": ["ci"], "meta": {"best": {"val": 126706880.0}}}
+{"tag": "28->2", "sql": "SELECT COUNT(*)::BIGINT FROM movie_companies AS mc ;", "config": ["mc"], "meta": {"best": {"val": 26091290.0}}}
+{"tag": "28->3", "sql": "SELECT COUNT(*)::BIGINT FROM title AS t WHERE t.production_year>2005 ;", "config": ["t"], "meta": {"best": {"val": 9692203.812917424}}}
+{"tag": "28->6", "sql": "SELECT COUNT(*)::BIGINT FROM movie_companies AS mc, title AS t WHERE t.id = mc.movie_id AND t.production_year>2005 ;", "config": ["mc", "t"], "meta": {"best": {"val": 3242073.0808069417}}}
+{"tag": "29->1", "sql": "SELECT COUNT(*)::BIGINT FROM cast_info AS ci WHERE ci.role_id=1 ;", "config": ["ci"], "meta": {"best": {"val": 126706880.0}}}
+{"tag": "29->2", "sql": "SELECT COUNT(*)::BIGINT FROM movie_companies AS mc ;", "config": ["mc"], "meta": {"best": {"val": 26091290.0}}}
+{"tag": "29->3", "sql": "SELECT COUNT(*)::BIGINT FROM title AS t WHERE t.production_year>2010 ;", "config": ["t"], "meta": {"best": {"val": 3681147.889886465}}}
+{"tag": "29->6", "sql": "SELECT COUNT(*)::BIGINT FROM movie_companies AS mc, title AS t WHERE t.id = mc.movie_id AND t.production_year>2010 ;", "config": ["mc", "t"], "meta": {"best": {"val": 1122778.9090321232}}}
+{"tag": "30->1", "sql": "SELECT COUNT(*)::BIGINT FROM cast_info AS ci ;", "config": ["ci"], "meta": {"best": {"val": 362443440.0}}}
+{"tag": "30->2", "sql": "SELECT COUNT(*)::BIGINT FROM movie_companies AS mc ;", "config": ["mc"], "meta": {"best": {"val": 26091290.0}}}
+{"tag": "30->3", "sql": "SELECT COUNT(*)::BIGINT FROM title AS t WHERE t.production_year>1990 ;", "config": ["t"], "meta": {"best": {"val": 16187502.681581724}}}
+{"tag": "30->6", "sql": "SELECT COUNT(*)::BIGINT FROM movie_companies AS mc, title AS t WHERE t.id = mc.movie_id AND t.production_year>1990 ;", "config": ["mc", "t"], "meta": {"best": {"val": 6640699.217280641}}}
+{"tag": "31->1", "sql": "SELECT COUNT(*)::BIGINT FROM movie_companies AS mc WHERE mc.company_type_id=2 ;", "config": ["mc"], "meta": {"best": {"val": 13348830.0}}}
+{"tag": "31->2", "sql": "SELECT COUNT(*)::BIGINT FROM movie_keyword AS mk WHERE mk.keyword_id=398 ;", "config": ["mk"], "meta": {"best": {"val": 105440.0}}}
+{"tag": "31->3", "sql": "SELECT COUNT(*)::BIGINT FROM title AS t WHERE t.production_year>1950 AND t.production_year<2000 ;", "config": ["t"], "meta": {"best": {"val": 8223325.135286584}}}
+{"tag": "31->6", "sql": "SELECT COUNT(*)::BIGINT FROM movie_keyword AS mk, title AS t WHERE t.id = mk.movie_id AND t.production_year>1950 AND t.production_year<2000 AND mk.keyword_id=398 ;", "config": ["mk", "t"], "meta": {"best": {"val": 19346.102406773338}}}
+{"tag": "32->1", "sql": "SELECT COUNT(*)::BIGINT FROM movie_companies AS mc WHERE mc.company_type_id=2 ;", "config": ["mc"], "meta": {"best": {"val": 13348830.0}}}
+{"tag": "32->2", "sql": "SELECT COUNT(*)::BIGINT FROM movie_keyword AS mk WHERE mk.keyword_id=398 ;", "config": ["mk"], "meta": {"best": {"val": 105440.0}}}
+{"tag": "32->3", "sql": "SELECT COUNT(*)::BIGINT FROM title AS t ;", "config": ["t"], "meta": {"best": {"val": 25283120.0}}}
+{"tag": "32->4", "sql": "SELECT COUNT(*)::BIGINT FROM movie_companies AS mc, movie_keyword AS mk WHERE mk.movie_id = mc.movie_id AND mc.company_type_id=2 AND mk.keyword_id=398 ;", "config": ["mc", "mk"], "meta": {"best": {"val": 48036.99059465329}}}
+{"tag": "33->1", "sql": "SELECT COUNT(*)::BIGINT FROM movie_companies AS mc ;", "config": ["mc"], "meta": {"best": {"val": 26091290.0}}}
+{"tag": "33->2", "sql": "SELECT COUNT(*)::BIGINT FROM movie_keyword AS mk ;", "config": ["mk"], "meta": {"best": {"val": 45239300.0}}}
+{"tag": "33->3", "sql": "SELECT COUNT(*)::BIGINT FROM title AS t WHERE t.production_year>1950 ;", "config": ["t"], "meta": {"best": {"val": 21419219.41229407}}}
+{"tag": "33->5", "sql": "SELECT COUNT(*)::BIGINT FROM movie_companies AS mc, title AS t WHERE t.id = mc.movie_id AND t.production_year>1950 ;", "config": ["mc", "t"], "meta": {"best": {"val": 12712069.579279412}}}
+{"tag": "34->1", "sql": "SELECT COUNT(*)::BIGINT FROM movie_companies AS mc WHERE mc.company_type_id=2 ;", "config": ["mc"], "meta": {"best": {"val": 13348830.0}}}
+{"tag": "34->2", "sql": "SELECT COUNT(*)::BIGINT FROM movie_info AS mi WHERE mi.info_type_id=3 ;", "config": ["mi"], "meta": {"best": {"val": 15339090.0}}}
+{"tag": "34->3", "sql": "SELECT COUNT(*)::BIGINT FROM movie_info_idx AS mi_idx WHERE mi_idx.info_type_id=101 ;", "config": ["mi_idx"], "meta": {"best": {"val": 4599250.0}}}
+{"tag": "34->4", "sql": "SELECT COUNT(*)::BIGINT FROM title AS t WHERE t.production_year>2005 AND t.production_year<2008 ;", "config": ["t"], "meta": {"best": {"val": 2153954.4397671}}}
+{"tag": "34->8", "sql": "SELECT COUNT(*)::BIGINT FROM movie_info AS mi, movie_info_idx AS mi_idx WHERE mi.movie_id = mi_idx.movie_id AND mi_idx.info_type_id=101 AND mi.info_type_id=3 ;", "config": ["mi", "mi_idx"], "meta": {"best": {"val": 2699005.888816709}}}
+{"tag": "34->14", "sql": "SELECT COUNT(*)::BIGINT FROM movie_info AS mi, movie_info_idx AS mi_idx, title AS t WHERE t.id = mi.movie_id AND t.id = mi_idx.movie_id AND mi.movie_id = mi_idx.movie_id AND mi_idx.info_type_id=101 AND mi.info_type_id=3 AND t.production_year>2005 AND t.production_year<2008 ;", "config": ["mi", "mi_idx", "t"], "meta": {"best": {"val": 166519.1086487004}}}
+{"tag": "35->1", "sql": "SELECT COUNT(*)::BIGINT FROM movie_companies AS mc ;", "config": ["mc"], "meta": {"best": {"val": 26091290.0}}}
+{"tag": "35->2", "sql": "SELECT COUNT(*)::BIGINT FROM movie_info AS mi WHERE mi.info_type_id=105 ;", "config": ["mi"], "meta": {"best": {"val": 1218630.0}}}
+{"tag": "35->3", "sql": "SELECT COUNT(*)::BIGINT FROM movie_info_idx AS mi_idx WHERE mi_idx.info_type_id=113 ;", "config": ["mi_idx"], "meta": {"best": {"val": 100.0}}}
+{"tag": "35->4", "sql": "SELECT COUNT(*)::BIGINT FROM title AS t ;", "config": ["t"], "meta": {"best": {"val": 25283120.0}}}
+{"tag": "35->8", "sql": "SELECT COUNT(*)::BIGINT FROM movie_info AS mi, movie_info_idx AS mi_idx WHERE mi.movie_id = mi_idx.movie_id AND mi.info_type_id=105 AND mi_idx.info_type_id=113 ;", "config": ["mi", "mi_idx"], "meta": {"best": {"val": 1.0}}}
+{"tag": "35->14", "sql": "SELECT COUNT(*)::BIGINT FROM movie_info AS mi, movie_info_idx AS mi_idx, title AS t WHERE t.id = mi.movie_id AND t.id = mi_idx.movie_id AND mi.movie_id = mi_idx.movie_id AND mi.info_type_id=105 AND mi_idx.info_type_id=113 ;", "config": ["mi", "mi_idx", "t"], "meta": {"best": {"val": 0.0}}}
+{"tag": "36->1", "sql": "SELECT COUNT(*)::BIGINT FROM movie_companies AS mc WHERE mc.company_type_id=2 ;", "config": ["mc"], "meta": {"best": {"val": 13348830.0}}}
+{"tag": "36->2", "sql": "SELECT COUNT(*)::BIGINT FROM movie_info AS mi WHERE mi.info_type_id=3 ;", "config": ["mi"], "meta": {"best": {"val": 15339090.0}}}
+{"tag": "36->3", "sql": "SELECT COUNT(*)::BIGINT FROM movie_info_idx AS mi_idx WHERE mi_idx.info_type_id=101 ;", "config": ["mi_idx"], "meta": {"best": {"val": 4599250.0}}}
+{"tag": "36->4", "sql": "SELECT COUNT(*)::BIGINT FROM title AS t WHERE t.production_year>2000 AND t.production_year<2010 ;", "config": ["t"], "meta": {"best": {"val": 8101285.6265875595}}}
+{"tag": "36->8", "sql": "SELECT COUNT(*)::BIGINT FROM movie_info AS mi, movie_info_idx AS mi_idx WHERE mi.movie_id = mi_idx.movie_id AND mi_idx.info_type_id=101 AND mi.info_type_id=3 ;", "config": ["mi", "mi_idx"], "meta": {"best": {"val": 2699005.888816709}}}
+{"tag": "36->14", "sql": "SELECT COUNT(*)::BIGINT FROM movie_info AS mi, movie_info_idx AS mi_idx, title AS t WHERE t.id = mi.movie_id AND t.id = mi_idx.movie_id AND mi.movie_id = mi_idx.movie_id AND t.production_year>2000 AND t.production_year<2010 AND mi_idx.info_type_id=101 AND mi.info_type_id=3 ;", "config": ["mi", "mi_idx", "t"], "meta": {"best": {"val": 913437.8886109935}}}
+{"tag": "37->1", "sql": "SELECT COUNT(*)::BIGINT FROM movie_companies AS mc WHERE mc.company_type_id=2 ;", "config": ["mc"], "meta": {"best": {"val": 13348830.0}}}
+{"tag": "37->2", "sql": "SELECT COUNT(*)::BIGINT FROM movie_info AS mi WHERE mi.info_type_id=16 ;", "config": ["mi"], "meta": {"best": {"val": 30367190.0}}}
+{"tag": "37->3", "sql": "SELECT COUNT(*)::BIGINT FROM movie_info_idx AS mi_idx WHERE mi_idx.info_type_id=101 ;", "config": ["mi_idx"], "meta": {"best": {"val": 4599250.0}}}
+{"tag": "37->4", "sql": "SELECT COUNT(*)::BIGINT FROM title AS t WHERE t.kind_id=1 ;", "config": ["t"], "meta": {"best": {"val": 6628250.0}}}
+{"tag": "37->8", "sql": "SELECT COUNT(*)::BIGINT FROM movie_info AS mi, movie_info_idx AS mi_idx WHERE mi.movie_id = mi_idx.movie_id AND mi_idx.info_type_id=101 AND mi.info_type_id=16 ;", "config": ["mi", "mi_idx"], "meta": {"best": {"val": 3561320.5534854583}}}
+{"tag": "37->14", "sql": "SELECT COUNT(*)::BIGINT FROM movie_info AS mi, movie_info_idx AS mi_idx, title AS t WHERE t.id = mi.movie_id AND t.id = mi_idx.movie_id AND mi.movie_id = mi_idx.movie_id AND mi_idx.info_type_id=101 AND t.kind_id=1 AND mi.info_type_id=16 ;", "config": ["mi", "mi_idx", "t"], "meta": {"best": {"val": 1460843.4366815516}}}
+{"tag": "38->1", "sql": "SELECT COUNT(*)::BIGINT FROM movie_info AS mi WHERE mi.info_type_id=8 ;", "config": ["mi"], "meta": {"best": {"val": 13253610.0}}}
+{"tag": "38->2", "sql": "SELECT COUNT(*)::BIGINT FROM movie_info_idx AS mi_idx WHERE mi_idx.info_type_id=101 ;", "config": ["mi_idx"], "meta": {"best": {"val": 4599250.0}}}
+{"tag": "38->3", "sql": "SELECT COUNT(*)::BIGINT FROM movie_keyword AS mk ;", "config": ["mk"], "meta": {"best": {"val": 45239300.0}}}
+{"tag": "38->4", "sql": "SELECT COUNT(*)::BIGINT FROM title AS t WHERE t.production_year>2010 AND t.kind_id=1 ;", "config": ["t"], "meta": {"best": {"val": 874729.3309064932}}}
+{"tag": "38->5", "sql": "SELECT COUNT(*)::BIGINT FROM movie_info AS mi, movie_info_idx AS mi_idx WHERE mi.movie_id = mi_idx.movie_id AND mi.info_type_id=8 AND mi_idx.info_type_id=101 ;", "config": ["mi", "mi_idx"], "meta": {"best": {"val": 3409710.9154244717}}}
+{"tag": "38->12", "sql": "SELECT COUNT(*)::BIGINT FROM movie_info AS mi, movie_info_idx AS mi_idx, title AS t WHERE t.id = mi.movie_id AND t.id = mi_idx.movie_id AND mi.movie_id = mi_idx.movie_id AND mi.info_type_id=8 AND mi_idx.info_type_id=101 AND t.production_year>2010 AND t.kind_id=1 ;", "config": ["mi", "mi_idx", "t"], "meta": {"best": {"val": 105125.99070738659}}}
+{"tag": "39->1", "sql": "SELECT COUNT(*)::BIGINT FROM movie_info AS mi WHERE mi.info_type_id=8 ;", "config": ["mi"], "meta": {"best": {"val": 13253610.0}}}
+{"tag": "39->2", "sql": "SELECT COUNT(*)::BIGINT FROM movie_info_idx AS mi_idx WHERE mi_idx.info_type_id=101 ;", "config": ["mi_idx"], "meta": {"best": {"val": 4599250.0}}}
+{"tag": "39->3", "sql": "SELECT COUNT(*)::BIGINT FROM movie_keyword AS mk ;", "config": ["mk"], "meta": {"best": {"val": 45239300.0}}}
+{"tag": "39->4", "sql": "SELECT COUNT(*)::BIGINT FROM title AS t WHERE t.kind_id=1 ;", "config": ["t"], "meta": {"best": {"val": 6628250.0}}}
+{"tag": "39->5", "sql": "SELECT COUNT(*)::BIGINT FROM movie_info AS mi, movie_info_idx AS mi_idx WHERE mi.movie_id = mi_idx.movie_id AND mi.info_type_id=8 AND mi_idx.info_type_id=101 ;", "config": ["mi", "mi_idx"], "meta": {"best": {"val": 3409710.9154244717}}}
+{"tag": "39->12", "sql": "SELECT COUNT(*)::BIGINT FROM movie_info AS mi, movie_info_idx AS mi_idx, title AS t WHERE t.id = mi.movie_id AND t.id = mi_idx.movie_id AND mi.movie_id = mi_idx.movie_id AND mi.info_type_id=8 AND t.kind_id=1 AND mi_idx.info_type_id=101 ;", "config": ["mi", "mi_idx", "t"], "meta": {"best": {"val": 1849187.198662104}}}
+{"tag": "40->1", "sql": "SELECT COUNT(*)::BIGINT FROM movie_info AS mi WHERE mi.info_type_id=8 ;", "config": ["mi"], "meta": {"best": {"val": 13253610.0}}}
+{"tag": "40->2", "sql": "SELECT COUNT(*)::BIGINT FROM movie_info_idx AS mi_idx WHERE mi_idx.info_type_id=101 ;", "config": ["mi_idx"], "meta": {"best": {"val": 4599250.0}}}
+{"tag": "40->3", "sql": "SELECT COUNT(*)::BIGINT FROM movie_keyword AS mk ;", "config": ["mk"], "meta": {"best": {"val": 45239300.0}}}
+{"tag": "40->4", "sql": "SELECT COUNT(*)::BIGINT FROM title AS t WHERE t.production_year>2005 ;", "config": ["t"], "meta": {"best": {"val": 9692203.812917424}}}
+{"tag": "40->5", "sql": "SELECT COUNT(*)::BIGINT FROM movie_info AS mi, movie_info_idx AS mi_idx WHERE mi.movie_id = mi_idx.movie_id AND mi_idx.info_type_id=101 AND mi.info_type_id=8 ;", "config": ["mi", "mi_idx"], "meta": {"best": {"val": 3409710.9154244717}}}
+{"tag": "40->12", "sql": "SELECT COUNT(*)::BIGINT FROM movie_info AS mi, movie_info_idx AS mi_idx, title AS t WHERE t.id = mi.movie_id AND t.id = mi_idx.movie_id AND mi.movie_id = mi_idx.movie_id AND t.production_year>2005 AND mi_idx.info_type_id=101 AND mi.info_type_id=8 ;", "config": ["mi", "mi_idx", "t"], "meta": {"best": {"val": 938381.2387177644}}}
+{"tag": "41->1", "sql": "SELECT COUNT(*)::BIGINT FROM movie_companies AS mc ;", "config": ["mc"], "meta": {"best": {"val": 26091290.0}}}
+{"tag": "41->2", "sql": "SELECT COUNT(*)::BIGINT FROM movie_info AS mi WHERE mi.info_type_id=16 ;", "config": ["mi"], "meta": {"best": {"val": 30367190.0}}}
+{"tag": "41->3", "sql": "SELECT COUNT(*)::BIGINT FROM movie_keyword AS mk ;", "config": ["mk"], "meta": {"best": {"val": 45239300.0}}}
+{"tag": "41->4", "sql": "SELECT COUNT(*)::BIGINT FROM title AS t WHERE t.production_year>2000 ;", "config": ["t"], "meta": {"best": {"val": 12969512.218656339}}}
+{"tag": "41->9", "sql": "SELECT COUNT(*)::BIGINT FROM movie_info AS mi, title AS t WHERE t.id = mi.movie_id AND mi.info_type_id=16 AND t.production_year>2000 ;", "config": ["mi", "t"], "meta": {"best": {"val": 11824073.208087383}}}
+{"tag": "41->12", "sql": "SELECT COUNT(*)::BIGINT FROM movie_companies AS mc, movie_info AS mi, title AS t WHERE t.id = mi.movie_id AND t.id = mc.movie_id AND mi.movie_id = mc.movie_id AND mi.info_type_id=16 AND t.production_year>2000 ;", "config": ["mc", "mi", "t"], "meta": {"best": {"val": 4105108.5349150454}}}
+{"tag": "42->1", "sql": "SELECT COUNT(*)::BIGINT FROM movie_companies AS mc ;", "config": ["mc"], "meta": {"best": {"val": 26091290.0}}}
+{"tag": "42->2", "sql": "SELECT COUNT(*)::BIGINT FROM movie_info AS mi WHERE mi.info_type_id=16 ;", "config": ["mi"], "meta": {"best": {"val": 30367190.0}}}
+{"tag": "42->3", "sql": "SELECT COUNT(*)::BIGINT FROM movie_keyword AS mk ;", "config": ["mk"], "meta": {"best": {"val": 45239300.0}}}
+{"tag": "42->4", "sql": "SELECT COUNT(*)::BIGINT FROM title AS t WHERE t.production_year>2005 AND t.production_year<2010 ;", "config": ["t"], "meta": {"best": {"val": 4638801.746078016}}}
+{"tag": "42->9", "sql": "SELECT COUNT(*)::BIGINT FROM movie_info AS mi, title AS t WHERE t.id = mi.movie_id AND mi.info_type_id=16 AND t.production_year>2005 AND t.production_year<2010 ;", "config": ["mi", "t"], "meta": {"best": {"val": 4125286.7232735306}}}
+{"tag": "42->12", "sql": "SELECT COUNT(*)::BIGINT FROM movie_companies AS mc, movie_info AS mi, title AS t WHERE t.id = mi.movie_id AND t.id = mc.movie_id AND mi.movie_id = mc.movie_id AND mi.info_type_id=16 AND t.production_year>2005 AND t.production_year<2010 ;", "config": ["mc", "mi", "t"], "meta": {"best": {"val": 1358614.5807407147}}}
+{"tag": "43->1", "sql": "SELECT COUNT(*)::BIGINT FROM movie_companies AS mc ;", "config": ["mc"], "meta": {"best": {"val": 26091290.0}}}
+{"tag": "43->2", "sql": "SELECT COUNT(*)::BIGINT FROM movie_info AS mi WHERE mi.info_type_id=16 ;", "config": ["mi"], "meta": {"best": {"val": 30367190.0}}}
+{"tag": "43->3", "sql": "SELECT COUNT(*)::BIGINT FROM movie_keyword AS mk ;", "config": ["mk"], "meta": {"best": {"val": 45239300.0}}}
+{"tag": "43->4", "sql": "SELECT COUNT(*)::BIGINT FROM title AS t WHERE t.production_year>1990 ;", "config": ["t"], "meta": {"best": {"val": 16187502.681581724}}}
+{"tag": "43->9", "sql": "SELECT COUNT(*)::BIGINT FROM movie_info AS mi, title AS t WHERE t.id = mi.movie_id AND t.production_year>1990 AND mi.info_type_id=16 ;", "config": ["mi", "t"], "meta": {"best": {"val": 14709239.816159504}}}
+{"tag": "43->12", "sql": "SELECT COUNT(*)::BIGINT FROM movie_companies AS mc, movie_info AS mi, title AS t WHERE t.id = mi.movie_id AND t.id = mc.movie_id AND mi.movie_id = mc.movie_id AND t.production_year>1990 AND mi.info_type_id=16 ;", "config": ["mc", "mi", "t"], "meta": {"best": {"val": 5569848.3430205565}}}
+{"tag": "44->1", "sql": "SELECT COUNT(*)::BIGINT FROM cast_info AS ci ;", "config": ["ci"], "meta": {"best": {"val": 362443440.0}}}
+{"tag": "44->2", "sql": "SELECT COUNT(*)::BIGINT FROM movie_companies AS mc ;", "config": ["mc"], "meta": {"best": {"val": 26091290.0}}}
+{"tag": "44->3", "sql": "SELECT COUNT(*)::BIGINT FROM movie_keyword AS mk WHERE mk.keyword_id=117 ;", "config": ["mk"], "meta": {"best": {"val": 418400.0}}}
+{"tag": "44->4", "sql": "SELECT COUNT(*)::BIGINT FROM title AS t ;", "config": ["t"], "meta": {"best": {"val": 25283120.0}}}
+{"tag": "44->10", "sql": "SELECT COUNT(*)::BIGINT FROM movie_keyword AS mk, title AS t WHERE t.id = mk.movie_id AND mk.keyword_id=117 ;", "config": ["mk", "t"], "meta": {"best": {"val": 224581.133136174}}}
+{"tag": "44->14", "sql": "SELECT COUNT(*)::BIGINT FROM movie_companies AS mc, movie_keyword AS mk, title AS t WHERE t.id = mk.movie_id AND t.id = mc.movie_id AND mk.movie_id = mc.movie_id AND mk.keyword_id=117 ;", "config": ["mc", "mk", "t"], "meta": {"best": {"val": 195577.78659873427}}}
+{"tag": "45->1", "sql": "SELECT COUNT(*)::BIGINT FROM cast_info AS ci ;", "config": ["ci"], "meta": {"best": {"val": 362443440.0}}}
+{"tag": "45->2", "sql": "SELECT COUNT(*)::BIGINT FROM movie_info AS mi WHERE mi.info_type_id=105 ;", "config": ["mi"], "meta": {"best": {"val": 1218630.0}}}
+{"tag": "45->3", "sql": "SELECT COUNT(*)::BIGINT FROM movie_info_idx AS mi_idx WHERE mi_idx.info_type_id=100 ;", "config": ["mi_idx"], "meta": {"best": {"val": 4599250.0}}}
+{"tag": "45->4", "sql": "SELECT COUNT(*)::BIGINT FROM title AS t ;", "config": ["t"], "meta": {"best": {"val": 25283120.0}}}
+{"tag": "45->8", "sql": "SELECT COUNT(*)::BIGINT FROM movie_info AS mi, movie_info_idx AS mi_idx WHERE mi.movie_id = mi_idx.movie_id AND mi_idx.info_type_id=100 AND mi.info_type_id=105 ;", "config": ["mi", "mi_idx"], "meta": {"best": {"val": 401206.372523628}}}
+{"tag": "45->14", "sql": "SELECT COUNT(*)::BIGINT FROM movie_info AS mi, movie_info_idx AS mi_idx, title AS t WHERE t.id = mi.movie_id AND t.id = mi_idx.movie_id AND mi.movie_id = mi_idx.movie_id AND mi_idx.info_type_id=100 AND mi.info_type_id=105 ;", "config": ["mi", "mi_idx", "t"], "meta": {"best": {"val": 298639.8250289912}}}
+{"tag": "46->1", "sql": "SELECT COUNT(*)::BIGINT FROM cast_info AS ci ;", "config": ["ci"], "meta": {"best": {"val": 362443440.0}}}
+{"tag": "46->2", "sql": "SELECT COUNT(*)::BIGINT FROM movie_info AS mi WHERE mi.info_type_id=3 ;", "config": ["mi"], "meta": {"best": {"val": 15339090.0}}}
+{"tag": "46->3", "sql": "SELECT COUNT(*)::BIGINT FROM movie_info_idx AS mi_idx WHERE mi_idx.info_type_id=101 ;", "config": ["mi_idx"], "meta": {"best": {"val": 4599250.0}}}
+{"tag": "46->4", "sql": "SELECT COUNT(*)::BIGINT FROM title AS t WHERE t.production_year>2008 AND t.production_year<2014 ;", "config": ["t"], "meta": {"best": {"val": 6343715.773948913}}}
+{"tag": "46->8", "sql": "SELECT COUNT(*)::BIGINT FROM movie_info AS mi, movie_info_idx AS mi_idx WHERE mi.movie_id = mi_idx.movie_id AND mi_idx.info_type_id=101 AND mi.info_type_id=3 ;", "config": ["mi", "mi_idx"], "meta": {"best": {"val": 2699005.888816709}}}
+{"tag": "46->14", "sql": "SELECT COUNT(*)::BIGINT FROM movie_info AS mi, movie_info_idx AS mi_idx, title AS t WHERE t.id = mi.movie_id AND t.id = mi_idx.movie_id AND mi.movie_id = mi_idx.movie_id AND mi_idx.info_type_id=101 AND mi.info_type_id=3 AND t.production_year>2008 AND t.production_year<2014 ;", "config": ["mi", "mi_idx", "t"], "meta": {"best": {"val": 394118.14840665535}}}
+{"tag": "47->1", "sql": "SELECT COUNT(*)::BIGINT FROM cast_info AS ci ;", "config": ["ci"], "meta": {"best": {"val": 362443440.0}}}
+{"tag": "47->2", "sql": "SELECT COUNT(*)::BIGINT FROM movie_info AS mi WHERE mi.info_type_id=3 ;", "config": ["mi"], "meta": {"best": {"val": 15339090.0}}}
+{"tag": "47->3", "sql": "SELECT COUNT(*)::BIGINT FROM movie_info_idx AS mi_idx WHERE mi_idx.info_type_id=100 ;", "config": ["mi_idx"], "meta": {"best": {"val": 4599250.0}}}
+{"tag": "47->4", "sql": "SELECT COUNT(*)::BIGINT FROM title AS t ;", "config": ["t"], "meta": {"best": {"val": 25283120.0}}}
+{"tag": "47->8", "sql": "SELECT COUNT(*)::BIGINT FROM movie_info AS mi, movie_info_idx AS mi_idx WHERE mi.movie_id = mi_idx.movie_id AND mi.info_type_id=3 AND mi_idx.info_type_id=100 ;", "config": ["mi", "mi_idx"], "meta": {"best": {"val": 2699005.888816709}}}
+{"tag": "47->14", "sql": "SELECT COUNT(*)::BIGINT FROM movie_info AS mi, movie_info_idx AS mi_idx, title AS t WHERE t.id = mi.movie_id AND t.id = mi_idx.movie_id AND mi.movie_id = mi_idx.movie_id AND mi.info_type_id=3 AND mi_idx.info_type_id=100 ;", "config": ["mi", "mi_idx", "t"], "meta": {"best": {"val": 2448398.243513723}}}
+{"tag": "48->1", "sql": "SELECT COUNT(*)::BIGINT FROM cast_info AS ci WHERE ci.role_id=2 ;", "config": ["ci"], "meta": {"best": {"val": 74519730.0}}}
+{"tag": "48->2", "sql": "SELECT COUNT(*)::BIGINT FROM movie_companies AS mc ;", "config": ["mc"], "meta": {"best": {"val": 26091290.0}}}
+{"tag": "48->3", "sql": "SELECT COUNT(*)::BIGINT FROM movie_info AS mi WHERE mi.info_type_id=16 ;", "config": ["mi"], "meta": {"best": {"val": 30367190.0}}}
+{"tag": "48->4", "sql": "SELECT COUNT(*)::BIGINT FROM title AS t WHERE t.production_year>2005 AND t.production_year<2009 ;", "config": ["t"], "meta": {"best": {"val": 3312758.6978741284}}}
+{"tag": "48->10", "sql": "SELECT COUNT(*)::BIGINT FROM movie_info AS mi, title AS t WHERE t.id = mi.movie_id AND mi.info_type_id=16 AND t.production_year>2005 AND t.production_year<2009 ;", "config": ["mi", "t"], "meta": {"best": {"val": 2934819.228787621}}}
+{"tag": "48->14", "sql": "SELECT COUNT(*)::BIGINT FROM movie_companies AS mc, movie_info AS mi, title AS t WHERE t.id = mi.movie_id AND t.id = mc.movie_id AND mi.movie_id = mc.movie_id AND mi.info_type_id=16 AND t.production_year>2005 AND t.production_year<2009 ;", "config": ["mc", "mi", "t"], "meta": {"best": {"val": 958186.4550531451}}}
+{"tag": "49->1", "sql": "SELECT COUNT(*)::BIGINT FROM cast_info AS ci WHERE ci.role_id=2 ;", "config": ["ci"], "meta": {"best": {"val": 74519730.0}}}
+{"tag": "49->2", "sql": "SELECT COUNT(*)::BIGINT FROM movie_companies AS mc ;", "config": ["mc"], "meta": {"best": {"val": 26091290.0}}}
+{"tag": "49->3", "sql": "SELECT COUNT(*)::BIGINT FROM movie_info AS mi WHERE mi.info_type_id=16 ;", "config": ["mi"], "meta": {"best": {"val": 30367190.0}}}
+{"tag": "49->4", "sql": "SELECT COUNT(*)::BIGINT FROM title AS t ;", "config": ["t"], "meta": {"best": {"val": 25283120.0}}}
+{"tag": "49->10", "sql": "SELECT COUNT(*)::BIGINT FROM movie_info AS mi, title AS t WHERE t.id = mi.movie_id AND mi.info_type_id=16 ;", "config": ["mi", "t"], "meta": {"best": {"val": 20670246.53072769}}}
+{"tag": "49->14", "sql": "SELECT COUNT(*)::BIGINT FROM movie_companies AS mc, movie_info AS mi, title AS t WHERE t.id = mi.movie_id AND t.id = mc.movie_id AND mi.movie_id = mc.movie_id AND mi.info_type_id=16 ;", "config": ["mc", "mi", "t"], "meta": {"best": {"val": 13623300.096074216}}}
+{"tag": "50->1", "sql": "SELECT COUNT(*)::BIGINT FROM cast_info AS ci WHERE ci.role_id=2 ;", "config": ["ci"], "meta": {"best": {"val": 74519730.0}}}
+{"tag": "50->2", "sql": "SELECT COUNT(*)::BIGINT FROM movie_companies AS mc ;", "config": ["mc"], "meta": {"best": {"val": 26091290.0}}}
+{"tag": "50->3", "sql": "SELECT COUNT(*)::BIGINT FROM movie_info AS mi WHERE mi.info_type_id=16 ;", "config": ["mi"], "meta": {"best": {"val": 30367190.0}}}
+{"tag": "50->4", "sql": "SELECT COUNT(*)::BIGINT FROM title AS t WHERE t.production_year>2000 ;", "config": ["t"], "meta": {"best": {"val": 12969512.218656339}}}
+{"tag": "50->10", "sql": "SELECT COUNT(*)::BIGINT FROM movie_info AS mi, title AS t WHERE t.id = mi.movie_id AND mi.info_type_id=16 AND t.production_year>2000 ;", "config": ["mi", "t"], "meta": {"best": {"val": 11824073.208087383}}}
+{"tag": "50->14", "sql": "SELECT COUNT(*)::BIGINT FROM movie_companies AS mc, movie_info AS mi, title AS t WHERE t.id = mi.movie_id AND t.id = mc.movie_id AND mi.movie_id = mc.movie_id AND t.production_year>2000 AND mi.info_type_id=16 ;", "config": ["mc", "mi", "t"], "meta": {"best": {"val": 4105108.5349150454}}}
+{"tag": "51->1", "sql": "SELECT COUNT(*)::BIGINT FROM cast_info AS ci ;", "config": ["ci"], "meta": {"best": {"val": 362443440.0}}}
+{"tag": "51->2", "sql": "SELECT COUNT(*)::BIGINT FROM movie_keyword AS mk ;", "config": ["mk"], "meta": {"best": {"val": 45239300.0}}}
+{"tag": "51->3", "sql": "SELECT COUNT(*)::BIGINT FROM title AS t WHERE t.production_year>1950 AND t.kind_id=1 ;", "config": ["t"], "meta": {"best": {"val": 4299652.436605746}}}
+{"tag": "51->6", "sql": "SELECT COUNT(*)::BIGINT FROM movie_keyword AS mk, title AS t WHERE t.id = mk.movie_id AND t.production_year>1950 AND t.kind_id=1 ;", "config": ["mk", "t"], "meta": {"best": {"val": 1370571.3809046054}}}
+{"tag": "52->1", "sql": "SELECT COUNT(*)::BIGINT FROM cast_info AS ci ;", "config": ["ci"], "meta": {"best": {"val": 362443440.0}}}
+{"tag": "52->2", "sql": "SELECT COUNT(*)::BIGINT FROM movie_keyword AS mk ;", "config": ["mk"], "meta": {"best": {"val": 45239300.0}}}
+{"tag": "52->3", "sql": "SELECT COUNT(*)::BIGINT FROM title AS t WHERE t.production_year>2000 AND t.kind_id=1 ;", "config": ["t"], "meta": {"best": {"val": 2442956.3730293284}}}
+{"tag": "52->6", "sql": "SELECT COUNT(*)::BIGINT FROM movie_keyword AS mk, title AS t WHERE t.id = mk.movie_id AND t.production_year>2000 AND t.kind_id=1 ;", "config": ["mk", "t"], "meta": {"best": {"val": 613068.1837342376}}}
+{"tag": "53->1", "sql": "SELECT COUNT(*)::BIGINT FROM movie_companies AS mc WHERE mc.company_type_id=2 ;", "config": ["mc"], "meta": {"best": {"val": 13348830.0}}}
+{"tag": "53->2", "sql": "SELECT COUNT(*)::BIGINT FROM movie_info AS mi ;", "config": ["mi"], "meta": {"best": {"val": 148357200.0}}}
+{"tag": "53->3", "sql": "SELECT COUNT(*)::BIGINT FROM movie_keyword AS mk WHERE mk.keyword_id=398 ;", "config": ["mk"], "meta": {"best": {"val": 105440.0}}}
+{"tag": "53->4", "sql": "SELECT COUNT(*)::BIGINT FROM title AS t WHERE t.production_year>1950 AND t.production_year<2000 ;", "config": ["t"], "meta": {"best": {"val": 8223325.135286584}}}
+{"tag": "53->10", "sql": "SELECT COUNT(*)::BIGINT FROM movie_keyword AS mk, title AS t WHERE t.id = mk.movie_id AND t.production_year>1950 AND t.production_year<2000 AND mk.keyword_id=398 ;", "config": ["mk", "t"], "meta": {"best": {"val": 19346.102406773338}}}
+{"tag": "53->13", "sql": "SELECT COUNT(*)::BIGINT FROM movie_companies AS mc, movie_keyword AS mk, title AS t WHERE t.id = mk.movie_id AND t.id = mc.movie_id AND mk.movie_id = mc.movie_id AND mk.keyword_id=398 AND t.production_year>1950 AND t.production_year<2000 AND mc.company_type_id=2 ;", "config": ["mc", "mk", "t"], "meta": {"best": {"val": 9760.2291821285}}}
+{"tag": "54->1", "sql": "SELECT COUNT(*)::BIGINT FROM movie_companies AS mc WHERE mc.company_type_id=2 ;", "config": ["mc"], "meta": {"best": {"val": 13348830.0}}}
+{"tag": "54->2", "sql": "SELECT COUNT(*)::BIGINT FROM movie_info AS mi ;", "config": ["mi"], "meta": {"best": {"val": 148357200.0}}}
+{"tag": "54->3", "sql": "SELECT COUNT(*)::BIGINT FROM movie_keyword AS mk WHERE mk.keyword_id=398 ;", "config": ["mk"], "meta": {"best": {"val": 105440.0}}}
+{"tag": "54->4", "sql": "SELECT COUNT(*)::BIGINT FROM title AS t WHERE t.production_year>2000 AND t.production_year<2010 ;", "config": ["t"], "meta": {"best": {"val": 8101285.6265875595}}}
+{"tag": "54->10", "sql": "SELECT COUNT(*)::BIGINT FROM movie_keyword AS mk, title AS t WHERE t.id = mk.movie_id AND t.production_year>2000 AND t.production_year<2010 AND mk.keyword_id=398 ;", "config": ["mk", "t"], "meta": {"best": {"val": 11128.217685395506}}}
+{"tag": "54->13", "sql": "SELECT COUNT(*)::BIGINT FROM movie_companies AS mc, movie_keyword AS mk, title AS t WHERE t.id = mk.movie_id AND t.id = mc.movie_id AND mk.movie_id = mc.movie_id AND mc.company_type_id=2 AND t.production_year>2000 AND t.production_year<2010 AND mk.keyword_id=398 ;", "config": ["mc", "mk", "t"], "meta": {"best": {"val": 4815.258392936419}}}
+{"tag": "55->1", "sql": "SELECT COUNT(*)::BIGINT FROM movie_companies AS mc WHERE mc.company_type_id=2 ;", "config": ["mc"], "meta": {"best": {"val": 13348830.0}}}
+{"tag": "55->2", "sql": "SELECT COUNT(*)::BIGINT FROM movie_info AS mi ;", "config": ["mi"], "meta": {"best": {"val": 148357200.0}}}
+{"tag": "55->3", "sql": "SELECT COUNT(*)::BIGINT FROM movie_keyword AS mk WHERE mk.keyword_id=398 ;", "config": ["mk"], "meta": {"best": {"val": 105440.0}}}
+{"tag": "55->4", "sql": "SELECT COUNT(*)::BIGINT FROM title AS t WHERE t.production_year>1950 AND t.production_year<2010 ;", "config": ["t"], "meta": {"best": {"val": 16557547.105651239}}}
+{"tag": "55->10", "sql": "SELECT COUNT(*)::BIGINT FROM movie_keyword AS mk, title AS t WHERE t.id = mk.movie_id AND t.production_year>1950 AND t.production_year<2010 AND mk.keyword_id=398 ;", "config": ["mk", "t"], "meta": {"best": {"val": 38950.456635831724}}}
+{"tag": "55->13", "sql": "SELECT COUNT(*)::BIGINT FROM movie_companies AS mc, movie_keyword AS mk, title AS t WHERE t.id = mk.movie_id AND t.id = mc.movie_id AND mk.movie_id = mc.movie_id AND t.production_year>1950 AND t.production_year<2010 AND mc.company_type_id=2 AND mk.keyword_id=398 ;", "config": ["mc", "mk", "t"], "meta": {"best": {"val": 22742.29118814259}}}
+{"tag": "56->1", "sql": "SELECT COUNT(*)::BIGINT FROM movie_companies AS mc ;", "config": ["mc"], "meta": {"best": {"val": 26091290.0}}}
+{"tag": "56->2", "sql": "SELECT COUNT(*)::BIGINT FROM movie_info AS mi WHERE mi.info_type_id=8 ;", "config": ["mi"], "meta": {"best": {"val": 13253610.0}}}
+{"tag": "56->3", "sql": "SELECT COUNT(*)::BIGINT FROM movie_info_idx AS mi_idx WHERE mi_idx.info_type_id=101 ;", "config": ["mi_idx"], "meta": {"best": {"val": 4599250.0}}}
+{"tag": "56->4", "sql": "SELECT COUNT(*)::BIGINT FROM movie_keyword AS mk ;", "config": ["mk"], "meta": {"best": {"val": 45239300.0}}}
+{"tag": "56->5", "sql": "SELECT COUNT(*)::BIGINT FROM title AS t WHERE t.production_year>2008 ;", "config": ["t"], "meta": {"best": {"val": 6370147.6507604495}}}
+{"tag": "56->10", "sql": "SELECT COUNT(*)::BIGINT FROM movie_info AS mi, movie_info_idx AS mi_idx WHERE mi.movie_id = mi_idx.movie_id AND mi_idx.info_type_id=101 AND mi.info_type_id=8 ;", "config": ["mi", "mi_idx"], "meta": {"best": {"val": 3409710.9154244717}}}
+{"tag": "56->23", "sql": "SELECT COUNT(*)::BIGINT FROM movie_info AS mi, movie_info_idx AS mi_idx, title AS t WHERE t.id = mi.movie_id AND t.id = mi_idx.movie_id AND mi.movie_id = mi_idx.movie_id AND mi_idx.info_type_id=101 AND t.production_year>2008 AND mi.info_type_id=8 ;", "config": ["mi", "mi_idx", "t"], "meta": {"best": {"val": 482307.08904508664}}}
+{"tag": "56->27", "sql": "SELECT COUNT(*)::BIGINT FROM movie_companies AS mc, movie_info AS mi, movie_info_idx AS mi_idx, title AS t WHERE t.id = mi.movie_id AND t.id = mi_idx.movie_id AND t.id = mc.movie_id AND mi.movie_id = mi_idx.movie_id AND mi.movie_id = mc.movie_id AND mi_idx.movie_id = mc.movie_id AND mi_idx.info_type_id=101 AND t.production_year>2008 AND mi.info_type_id=8 ;", "config": ["mc", "mi", "mi_idx", "t"], "meta": {"best": {"val": 422772.31475694693}}}
+{"tag": "57->1", "sql": "SELECT COUNT(*)::BIGINT FROM movie_companies AS mc ;", "config": ["mc"], "meta": {"best": {"val": 26091290.0}}}
+{"tag": "57->2", "sql": "SELECT COUNT(*)::BIGINT FROM movie_info AS mi WHERE mi.info_type_id=8 ;", "config": ["mi"], "meta": {"best": {"val": 13253610.0}}}
+{"tag": "57->3", "sql": "SELECT COUNT(*)::BIGINT FROM movie_info_idx AS mi_idx WHERE mi_idx.info_type_id=101 ;", "config": ["mi_idx"], "meta": {"best": {"val": 4599250.0}}}
+{"tag": "57->4", "sql": "SELECT COUNT(*)::BIGINT FROM movie_keyword AS mk ;", "config": ["mk"], "meta": {"best": {"val": 45239300.0}}}
+{"tag": "57->5", "sql": "SELECT COUNT(*)::BIGINT FROM title AS t WHERE t.production_year>2009 ;", "config": ["t"], "meta": {"best": {"val": 5021536.973399244}}}
+{"tag": "57->10", "sql": "SELECT COUNT(*)::BIGINT FROM movie_info AS mi, movie_info_idx AS mi_idx WHERE mi.movie_id = mi_idx.movie_id AND mi_idx.info_type_id=101 AND mi.info_type_id=8 ;", "config": ["mi", "mi_idx"], "meta": {"best": {"val": 3409710.9154244717}}}
+{"tag": "57->23", "sql": "SELECT COUNT(*)::BIGINT FROM movie_info AS mi, movie_info_idx AS mi_idx, title AS t WHERE t.id = mi.movie_id AND t.id = mi_idx.movie_id AND mi.movie_id = mi_idx.movie_id AND t.production_year>2009 AND mi_idx.info_type_id=101 AND mi.info_type_id=8 ;", "config": ["mi", "mi_idx", "t"], "meta": {"best": {"val": 331727.7053634954}}}
+{"tag": "57->27", "sql": "SELECT COUNT(*)::BIGINT FROM movie_companies AS mc, movie_info AS mi, movie_info_idx AS mi_idx, title AS t WHERE t.id = mi.movie_id AND t.id = mi_idx.movie_id AND t.id = mc.movie_id AND mi.movie_id = mi_idx.movie_id AND mi.movie_id = mc.movie_id AND mi_idx.movie_id = mc.movie_id AND t.production_year>2009 AND mi_idx.info_type_id=101 AND mi.info_type_id=8 ;", "config": ["mc", "mi", "mi_idx", "t"], "meta": {"best": {"val": 297299.4959407002}}}
+{"tag": "58->1", "sql": "SELECT COUNT(*)::BIGINT FROM cast_info AS ci WHERE ci.role_id=2 ;", "config": ["ci"], "meta": {"best": {"val": 74519730.0}}}
+{"tag": "58->2", "sql": "SELECT COUNT(*)::BIGINT FROM movie_companies AS mc ;", "config": ["mc"], "meta": {"best": {"val": 26091290.0}}}
+{"tag": "58->3", "sql": "SELECT COUNT(*)::BIGINT FROM movie_info AS mi WHERE mi.info_type_id=16 ;", "config": ["mi"], "meta": {"best": {"val": 30367190.0}}}
+{"tag": "58->4", "sql": "SELECT COUNT(*)::BIGINT FROM movie_keyword AS mk ;", "config": ["mk"], "meta": {"best": {"val": 45239300.0}}}
+{"tag": "58->5", "sql": "SELECT COUNT(*)::BIGINT FROM title AS t WHERE t.production_year>2010 ;", "config": ["t"], "meta": {"best": {"val": 3681147.889886465}}}
+{"tag": "58->14", "sql": "SELECT COUNT(*)::BIGINT FROM movie_info AS mi, title AS t WHERE t.id = mi.movie_id AND mi.info_type_id=16 AND t.production_year>2010 ;", "config": ["mi", "t"], "meta": {"best": {"val": 2874868.1012553554}}}
+{"tag": "58->23", "sql": "SELECT COUNT(*)::BIGINT FROM movie_companies AS mc, movie_info AS mi, title AS t WHERE t.id = mi.movie_id AND t.id = mc.movie_id AND mi.movie_id = mc.movie_id AND mi.info_type_id=16 AND t.production_year>2010 ;", "config": ["mc", "mi", "t"], "meta": {"best": {"val": 929515.0207724161}}}
+{"tag": "58->27", "sql": "SELECT COUNT(*)::BIGINT FROM cast_info AS ci, movie_companies AS mc, movie_info AS mi, title AS t WHERE t.id = mi.movie_id AND t.id = mc.movie_id AND t.id = ci.movie_id AND mi.movie_id = mc.movie_id AND mi.movie_id = ci.movie_id AND mc.movie_id = ci.movie_id AND mi.info_type_id=16 AND ci.role_id=2 AND t.production_year>2010 ;", "config": ["ci", "mc", "mi", "t"], "meta": {"best": {"val": 669072.7863009889}}}
+{"tag": "59->1", "sql": "SELECT COUNT(*)::BIGINT FROM cast_info AS ci WHERE ci.role_id=2 ;", "config": ["ci"], "meta": {"best": {"val": 74519730.0}}}
+{"tag": "59->2", "sql": "SELECT COUNT(*)::BIGINT FROM movie_companies AS mc WHERE mc.company_id=22956 ;", "config": ["mc"], "meta": {"best": {"val": 0}}}
+{"tag": "59->3", "sql": "SELECT COUNT(*)::BIGINT FROM movie_info AS mi WHERE mi.info_type_id=16 ;", "config": ["mi"], "meta": {"best": {"val": 30367190.0}}}
+{"tag": "59->4", "sql": "SELECT COUNT(*)::BIGINT FROM movie_keyword AS mk ;", "config": ["mk"], "meta": {"best": {"val": 45239300.0}}}
+{"tag": "59->5", "sql": "SELECT COUNT(*)::BIGINT FROM title AS t WHERE t.production_year>2010 ;", "config": ["t"], "meta": {"best": {"val": 3681147.889886465}}}
+{"tag": "59->10", "sql": "SELECT COUNT(*)::BIGINT FROM movie_companies AS mc, movie_info AS mi WHERE mi.movie_id = mc.movie_id AND mc.company_id=22956 AND mi.info_type_id=16 ;", "config": ["mc", "mi"], "meta": {"best": {"val": 0}}}
+{"tag": "59->23", "sql": "SELECT COUNT(*)::BIGINT FROM movie_companies AS mc, movie_info AS mi, title AS t WHERE t.id = mi.movie_id AND t.id = mc.movie_id AND mi.movie_id = mc.movie_id AND mc.company_id=22956 AND t.production_year>2010 AND mi.info_type_id=16 ;", "config": ["mc", "mi", "t"], "meta": {"best": {"val": 0}}}
+{"tag": "59->27", "sql": "SELECT COUNT(*)::BIGINT FROM cast_info AS ci, movie_companies AS mc, movie_info AS mi, title AS t WHERE t.id = mi.movie_id AND t.id = mc.movie_id AND t.id = ci.movie_id AND mi.movie_id = mc.movie_id AND mi.movie_id = ci.movie_id AND mc.movie_id = ci.movie_id AND mc.company_id=22956 AND t.production_year>2010 AND mi.info_type_id=16 AND ci.role_id=2 ;", "config": ["ci", "mc", "mi", "t"], "meta": {"best": {"val": 0}}}
+{"tag": "60->1", "sql": "SELECT COUNT(*)::BIGINT FROM cast_info AS ci WHERE ci.role_id=2 ;", "config": ["ci"], "meta": {"best": {"val": 74519730.0}}}
+{"tag": "60->2", "sql": "SELECT COUNT(*)::BIGINT FROM movie_companies AS mc ;", "config": ["mc"], "meta": {"best": {"val": 26091290.0}}}
+{"tag": "60->3", "sql": "SELECT COUNT(*)::BIGINT FROM movie_info AS mi WHERE mi.info_type_id=16 ;", "config": ["mi"], "meta": {"best": {"val": 30367190.0}}}
+{"tag": "60->4", "sql": "SELECT COUNT(*)::BIGINT FROM movie_keyword AS mk ;", "config": ["mk"], "meta": {"best": {"val": 45239300.0}}}
+{"tag": "60->5", "sql": "SELECT COUNT(*)::BIGINT FROM title AS t WHERE t.production_year>2000 ;", "config": ["t"], "meta": {"best": {"val": 12969512.218656339}}}
+{"tag": "60->14", "sql": "SELECT COUNT(*)::BIGINT FROM movie_info AS mi, title AS t WHERE t.id = mi.movie_id AND mi.info_type_id=16 AND t.production_year>2000 ;", "config": ["mi", "t"], "meta": {"best": {"val": 11824073.208087383}}}
+{"tag": "60->23", "sql": "SELECT COUNT(*)::BIGINT FROM movie_companies AS mc, movie_info AS mi, title AS t WHERE t.id = mi.movie_id AND t.id = mc.movie_id AND mi.movie_id = mc.movie_id AND t.production_year>2000 AND mi.info_type_id=16 ;", "config": ["mc", "mi", "t"], "meta": {"best": {"val": 4105108.5349150454}}}
+{"tag": "60->27", "sql": "SELECT COUNT(*)::BIGINT FROM cast_info AS ci, movie_companies AS mc, movie_info AS mi, title AS t WHERE t.id = mi.movie_id AND t.id = mc.movie_id AND t.id = ci.movie_id AND mi.movie_id = mc.movie_id AND mi.movie_id = ci.movie_id AND mc.movie_id = ci.movie_id AND ci.role_id=2 AND t.production_year>2000 AND mi.info_type_id=16 ;", "config": ["ci", "mc", "mi", "t"], "meta": {"best": {"val": 2929821.882436761}}}
+{"tag": "61->1", "sql": "SELECT COUNT(*)::BIGINT FROM cast_info AS ci ;", "config": ["ci"], "meta": {"best": {"val": 362443440.0}}}
+{"tag": "61->2", "sql": "SELECT COUNT(*)::BIGINT FROM movie_info AS mi WHERE mi.info_type_id=3 ;", "config": ["mi"], "meta": {"best": {"val": 15339090.0}}}
+{"tag": "61->3", "sql": "SELECT COUNT(*)::BIGINT FROM movie_info_idx AS mi_idx WHERE mi_idx.info_type_id=100 ;", "config": ["mi_idx"], "meta": {"best": {"val": 4599250.0}}}
+{"tag": "61->4", "sql": "SELECT COUNT(*)::BIGINT FROM movie_keyword AS mk ;", "config": ["mk"], "meta": {"best": {"val": 45239300.0}}}
+{"tag": "61->5", "sql": "SELECT COUNT(*)::BIGINT FROM title AS t ;", "config": ["t"], "meta": {"best": {"val": 25283120.0}}}
+{"tag": "61->10", "sql": "SELECT COUNT(*)::BIGINT FROM movie_info AS mi, movie_info_idx AS mi_idx WHERE mi.movie_id = mi_idx.movie_id AND mi.info_type_id=3 AND mi_idx.info_type_id=100 ;", "config": ["mi", "mi_idx"], "meta": {"best": {"val": 2699005.888816709}}}
+{"tag": "61->23", "sql": "SELECT COUNT(*)::BIGINT FROM movie_info AS mi, movie_info_idx AS mi_idx, title AS t WHERE t.id = mi.movie_id AND t.id = mi_idx.movie_id AND mi.movie_id = mi_idx.movie_id AND mi.info_type_id=3 AND mi_idx.info_type_id=100 ;", "config": ["mi", "mi_idx", "t"], "meta": {"best": {"val": 2448398.243513723}}}
+{"tag": "61->30", "sql": "SELECT COUNT(*)::BIGINT FROM movie_info AS mi, movie_info_idx AS mi_idx, movie_keyword AS mk, title AS t WHERE t.id = mi.movie_id AND t.id = mi_idx.movie_id AND t.id = mk.movie_id AND mi.movie_id = mi_idx.movie_id AND mi.movie_id = mk.movie_id AND mi_idx.movie_id = mk.movie_id AND mi.info_type_id=3 AND mi_idx.info_type_id=100 ;", "config": ["mi", "mi_idx", "mk", "t"], "meta": {"best": {"val": 1496086.4001307646}}}
+{"tag": "62->1", "sql": "SELECT COUNT(*)::BIGINT FROM cast_info AS ci ;", "config": ["ci"], "meta": {"best": {"val": 362443440.0}}}
+{"tag": "62->2", "sql": "SELECT COUNT(*)::BIGINT FROM movie_info AS mi WHERE mi.info_type_id=3 ;", "config": ["mi"], "meta": {"best": {"val": 15339090.0}}}
+{"tag": "62->3", "sql": "SELECT COUNT(*)::BIGINT FROM movie_info_idx AS mi_idx WHERE mi_idx.info_type_id=100 ;", "config": ["mi_idx"], "meta": {"best": {"val": 4599250.0}}}
+{"tag": "62->4", "sql": "SELECT COUNT(*)::BIGINT FROM movie_keyword AS mk ;", "config": ["mk"], "meta": {"best": {"val": 45239300.0}}}
+{"tag": "62->5", "sql": "SELECT COUNT(*)::BIGINT FROM title AS t WHERE t.production_year>2010 ;", "config": ["t"], "meta": {"best": {"val": 3681147.889886465}}}
+{"tag": "62->10", "sql": "SELECT COUNT(*)::BIGINT FROM movie_info AS mi, movie_info_idx AS mi_idx WHERE mi.movie_id = mi_idx.movie_id AND mi.info_type_id=3 AND mi_idx.info_type_id=100 ;", "config": ["mi", "mi_idx"], "meta": {"best": {"val": 2699005.888816709}}}
+{"tag": "62->23", "sql": "SELECT COUNT(*)::BIGINT FROM movie_info AS mi, movie_info_idx AS mi_idx, title AS t WHERE t.id = mi.movie_id AND t.id = mi_idx.movie_id AND mi.movie_id = mi_idx.movie_id AND mi.info_type_id=3 AND t.production_year>2010 AND mi_idx.info_type_id=100 ;", "config": ["mi", "mi_idx", "t"], "meta": {"best": {"val": 183213.79170503048}}}
+{"tag": "62->30", "sql": "SELECT COUNT(*)::BIGINT FROM movie_info AS mi, movie_info_idx AS mi_idx, movie_keyword AS mk, title AS t WHERE t.id = mi.movie_id AND t.id = mi_idx.movie_id AND t.id = mk.movie_id AND mi.movie_id = mi_idx.movie_id AND mi.movie_id = mk.movie_id AND mi_idx.movie_id = mk.movie_id AND mi.info_type_id=3 AND t.production_year>2010 AND mi_idx.info_type_id=100 ;", "config": ["mi", "mi_idx", "mk", "t"], "meta": {"best": {"val": 64633.81213567876}}}
+{"tag": "63->1", "sql": "SELECT COUNT(*)::BIGINT FROM cast_info AS ci ;", "config": ["ci"], "meta": {"best": {"val": 362443440.0}}}
+{"tag": "63->2", "sql": "SELECT COUNT(*)::BIGINT FROM movie_info_idx AS mi_idx WHERE mi_idx.info_type_id=101 ;", "config": ["mi_idx"], "meta": {"best": {"val": 4599250.0}}}
+{"tag": "63->3", "sql": "SELECT COUNT(*)::BIGINT FROM movie_keyword AS mk ;", "config": ["mk"], "meta": {"best": {"val": 45239300.0}}}
+{"tag": "63->4", "sql": "SELECT COUNT(*)::BIGINT FROM title AS t WHERE t.production_year>2000 AND t.kind_id=1 ;", "config": ["t"], "meta": {"best": {"val": 2442956.3730293284}}}
+{"tag": "63->9", "sql": "SELECT COUNT(*)::BIGINT FROM movie_info_idx AS mi_idx, title AS t WHERE t.id = mi_idx.movie_id AND mi_idx.info_type_id=101 AND t.production_year>2000 AND t.kind_id=1 ;", "config": ["mi_idx", "t"], "meta": {"best": {"val": 691011.0713058196}}}
+{"tag": "63->14", "sql": "SELECT COUNT(*)::BIGINT FROM movie_info_idx AS mi_idx, movie_keyword AS mk, title AS t WHERE t.id = mk.movie_id AND t.id = mi_idx.movie_id AND mk.movie_id = mi_idx.movie_id AND mi_idx.info_type_id=101 AND t.production_year>2000 AND t.kind_id=1 ;", "config": ["mi_idx", "mk", "t"], "meta": {"best": {"val": 347779.581458238}}}
+{"tag": "64->1", "sql": "SELECT COUNT(*)::BIGINT FROM cast_info AS ci ;", "config": ["ci"], "meta": {"best": {"val": 362443440.0}}}
+{"tag": "64->2", "sql": "SELECT COUNT(*)::BIGINT FROM movie_info_idx AS mi_idx WHERE mi_idx.info_type_id=101 ;", "config": ["mi_idx"], "meta": {"best": {"val": 4599250.0}}}
+{"tag": "64->3", "sql": "SELECT COUNT(*)::BIGINT FROM movie_keyword AS mk ;", "config": ["mk"], "meta": {"best": {"val": 45239300.0}}}
+{"tag": "64->4", "sql": "SELECT COUNT(*)::BIGINT FROM title AS t WHERE t.production_year>2005 AND t.kind_id=1 ;", "config": ["t"], "meta": {"best": {"val": 1919708.8731105067}}}
+{"tag": "64->9", "sql": "SELECT COUNT(*)::BIGINT FROM movie_info_idx AS mi_idx, title AS t WHERE t.id = mi_idx.movie_id AND mi_idx.info_type_id=101 AND t.production_year>2005 AND t.kind_id=1 ;", "config": ["mi_idx", "t"], "meta": {"best": {"val": 449222.5314648429}}}
+{"tag": "64->14", "sql": "SELECT COUNT(*)::BIGINT FROM movie_info_idx AS mi_idx, movie_keyword AS mk, title AS t WHERE t.id = mk.movie_id AND t.id = mi_idx.movie_id AND mk.movie_id = mi_idx.movie_id AND mi_idx.info_type_id=101 AND t.production_year>2005 AND t.kind_id=1 ;", "config": ["mi_idx", "mk", "t"], "meta": {"best": {"val": 216269.78799479365}}}
+{"tag": "65->1", "sql": "SELECT COUNT(*)::BIGINT FROM movie_companies AS mc WHERE mc.company_type_id=2 ;", "config": ["mc"], "meta": {"best": {"val": 13348830.0}}}
+{"tag": "65->2", "sql": "SELECT COUNT(*)::BIGINT FROM movie_info AS mi ;", "config": ["mi"], "meta": {"best": {"val": 148357200.0}}}
+{"tag": "65->3", "sql": "SELECT COUNT(*)::BIGINT FROM movie_keyword AS mk WHERE mk.keyword_id=398 ;", "config": ["mk"], "meta": {"best": {"val": 105440.0}}}
+{"tag": "65->4", "sql": "SELECT COUNT(*)::BIGINT FROM title AS t WHERE t.production_year=1998 ;", "config": ["t"], "meta": {"best": {"val": 465830.0}}}
+{"tag": "65->10", "sql": "SELECT COUNT(*)::BIGINT FROM movie_keyword AS mk, title AS t WHERE t.id = mk.movie_id AND t.production_year=1998 AND mk.keyword_id=398 ;", "config": ["mk", "t"], "meta": {"best": {"val": 1265.9069215880254}}}
+{"tag": "65->13", "sql": "SELECT COUNT(*)::BIGINT FROM movie_companies AS mc, movie_keyword AS mk, title AS t WHERE t.id = mk.movie_id AND t.id = mc.movie_id AND mk.movie_id = mc.movie_id AND mc.company_type_id=2 AND t.production_year=1998 AND mk.keyword_id=398 ;", "config": ["mc", "mk", "t"], "meta": {"best": {"val": 3.0}}}
+{"tag": "66->1", "sql": "SELECT COUNT(*)::BIGINT FROM movie_companies AS mc ;", "config": ["mc"], "meta": {"best": {"val": 26091290.0}}}
+{"tag": "66->2", "sql": "SELECT COUNT(*)::BIGINT FROM movie_info AS mi WHERE mi.info_type_id=8 ;", "config": ["mi"], "meta": {"best": {"val": 13253610.0}}}
+{"tag": "66->3", "sql": "SELECT COUNT(*)::BIGINT FROM movie_info_idx AS mi_idx WHERE mi_idx.info_type_id=101 ;", "config": ["mi_idx"], "meta": {"best": {"val": 4599250.0}}}
+{"tag": "66->4", "sql": "SELECT COUNT(*)::BIGINT FROM movie_keyword AS mk ;", "config": ["mk"], "meta": {"best": {"val": 45239300.0}}}
+{"tag": "66->5", "sql": "SELECT COUNT(*)::BIGINT FROM title AS t WHERE t.production_year>2000 ;", "config": ["t"], "meta": {"best": {"val": 12969512.218656339}}}
+{"tag": "66->10", "sql": "SELECT COUNT(*)::BIGINT FROM movie_info AS mi, movie_info_idx AS mi_idx WHERE mi.movie_id = mi_idx.movie_id AND mi_idx.info_type_id=101 AND mi.info_type_id=8 ;", "config": ["mi", "mi_idx"], "meta": {"best": {"val": 3409710.9154244717}}}
+{"tag": "66->23", "sql": "SELECT COUNT(*)::BIGINT FROM movie_info AS mi, movie_info_idx AS mi_idx, title AS t WHERE t.id = mi.movie_id AND t.id = mi_idx.movie_id AND mi.movie_id = mi_idx.movie_id AND t.production_year>2000 AND mi_idx.info_type_id=101 AND mi.info_type_id=8 ;", "config": ["mi", "mi_idx", "t"], "meta": {"best": {"val": 1508513.504978386}}}
+{"tag": "66->27", "sql": "SELECT COUNT(*)::BIGINT FROM movie_companies AS mc, movie_info AS mi, movie_info_idx AS mi_idx, title AS t WHERE t.id = mi.movie_id AND t.id = mi_idx.movie_id AND t.id = mc.movie_id AND mi.movie_id = mi_idx.movie_id AND mi.movie_id = mc.movie_id AND mi_idx.movie_id = mc.movie_id AND t.production_year>2000 AND mi_idx.info_type_id=101 AND mi.info_type_id=8 ;", "config": ["mc", "mi", "mi_idx", "t"], "meta": {"best": {"val": 1307447.4290503727}}}
+{"tag": "67->1", "sql": "SELECT COUNT(*)::BIGINT FROM movie_companies AS mc ;", "config": ["mc"], "meta": {"best": {"val": 26091290.0}}}
+{"tag": "67->2", "sql": "SELECT COUNT(*)::BIGINT FROM movie_info AS mi WHERE mi.info_type_id=8 ;", "config": ["mi"], "meta": {"best": {"val": 13253610.0}}}
+{"tag": "67->3", "sql": "SELECT COUNT(*)::BIGINT FROM movie_info_idx AS mi_idx WHERE mi_idx.info_type_id=101 ;", "config": ["mi_idx"], "meta": {"best": {"val": 4599250.0}}}
+{"tag": "67->4", "sql": "SELECT COUNT(*)::BIGINT FROM movie_keyword AS mk ;", "config": ["mk"], "meta": {"best": {"val": 45239300.0}}}
+{"tag": "67->5", "sql": "SELECT COUNT(*)::BIGINT FROM title AS t WHERE t.production_year>2005 ;", "config": ["t"], "meta": {"best": {"val": 9692203.812917424}}}
+{"tag": "67->10", "sql": "SELECT COUNT(*)::BIGINT FROM movie_info AS mi, movie_info_idx AS mi_idx WHERE mi.movie_id = mi_idx.movie_id AND mi.info_type_id=8 AND mi_idx.info_type_id=101 ;", "config": ["mi", "mi_idx"], "meta": {"best": {"val": 3409710.9154244717}}}
+{"tag": "67->23", "sql": "SELECT COUNT(*)::BIGINT FROM movie_info AS mi, movie_info_idx AS mi_idx, title AS t WHERE t.id = mi.movie_id AND t.id = mi_idx.movie_id AND mi.movie_id = mi_idx.movie_id AND mi.info_type_id=8 AND mi_idx.info_type_id=101 AND t.production_year>2005 ;", "config": ["mi", "mi_idx", "t"], "meta": {"best": {"val": 938381.2387177644}}}
+{"tag": "67->27", "sql": "SELECT COUNT(*)::BIGINT FROM movie_companies AS mc, movie_info AS mi, movie_info_idx AS mi_idx, title AS t WHERE t.id = mi.movie_id AND t.id = mi_idx.movie_id AND t.id = mc.movie_id AND mi.movie_id = mi_idx.movie_id AND mi.movie_id = mc.movie_id AND mi_idx.movie_id = mc.movie_id AND mi_idx.info_type_id=101 AND t.production_year>2005 AND mi.info_type_id=8 ;", "config": ["mc", "mi", "mi_idx", "t"], "meta": {"best": {"val": 829448.4403450981}}}
+{"tag": "68->1", "sql": "SELECT COUNT(*)::BIGINT FROM cast_info AS ci WHERE ci.role_id=2 ;", "config": ["ci"], "meta": {"best": {"val": 74519730.0}}}
+{"tag": "68->2", "sql": "SELECT COUNT(*)::BIGINT FROM movie_companies AS mc ;", "config": ["mc"], "meta": {"best": {"val": 26091290.0}}}
+{"tag": "68->3", "sql": "SELECT COUNT(*)::BIGINT FROM movie_info AS mi WHERE mi.info_type_id=16 ;", "config": ["mi"], "meta": {"best": {"val": 30367190.0}}}
+{"tag": "68->4", "sql": "SELECT COUNT(*)::BIGINT FROM movie_keyword AS mk WHERE mk.keyword_id=7084 ;", "config": ["mk"], "meta": {"best": {"val": 0}}}
+{"tag": "68->5", "sql": "SELECT COUNT(*)::BIGINT FROM title AS t WHERE t.production_year>2000 AND t.production_year<2010 ;", "config": ["t"], "meta": {"best": {"val": 8101285.6265875595}}}
+{"tag": "68->13", "sql": "SELECT COUNT(*)::BIGINT FROM movie_info AS mi, movie_keyword AS mk WHERE mi.movie_id = mk.movie_id AND mk.keyword_id=7084 AND mi.info_type_id=16 ;", "config": ["mi", "mk"], "meta": {"best": {"val": 0}}}
+{"tag": "68->25", "sql": "SELECT COUNT(*)::BIGINT FROM movie_info AS mi, movie_keyword AS mk, title AS t WHERE t.id = mi.movie_id AND t.id = mk.movie_id AND mi.movie_id = mk.movie_id AND mk.keyword_id=7084 AND t.production_year>2000 AND t.production_year<2010 AND mi.info_type_id=16 ;", "config": ["mi", "mk", "t"], "meta": {"best": {"val": 0}}}
+{"tag": "68->30", "sql": "SELECT COUNT(*)::BIGINT FROM movie_companies AS mc, movie_info AS mi, movie_keyword AS mk, title AS t WHERE t.id = mi.movie_id AND t.id = mc.movie_id AND t.id = mk.movie_id AND mi.movie_id = mc.movie_id AND mi.movie_id = mk.movie_id AND mc.movie_id = mk.movie_id AND mk.keyword_id=7084 AND t.production_year>2000 AND t.production_year<2010 AND mi.info_type_id=16 ;", "config": ["mc", "mi", "mk", "t"], "meta": {"best": {"val": 0}}}
+{"tag": "69->1", "sql": "SELECT COUNT(*)::BIGINT FROM cast_info AS ci WHERE ci.role_id=2 ;", "config": ["ci"], "meta": {"best": {"val": 74519730.0}}}
+{"tag": "69->2", "sql": "SELECT COUNT(*)::BIGINT FROM movie_companies AS mc ;", "config": ["mc"], "meta": {"best": {"val": 26091290.0}}}
+{"tag": "69->3", "sql": "SELECT COUNT(*)::BIGINT FROM movie_info AS mi WHERE mi.info_type_id=16 ;", "config": ["mi"], "meta": {"best": {"val": 30367190.0}}}
+{"tag": "69->4", "sql": "SELECT COUNT(*)::BIGINT FROM movie_keyword AS mk WHERE mk.keyword_id=7084 ;", "config": ["mk"], "meta": {"best": {"val": 0}}}
+{"tag": "69->5", "sql": "SELECT COUNT(*)::BIGINT FROM title AS t WHERE t.production_year>2000 AND t.production_year<2005 ;", "config": ["t"], "meta": {"best": {"val": 2556926.2625059667}}}
+{"tag": "69->13", "sql": "SELECT COUNT(*)::BIGINT FROM movie_info AS mi, movie_keyword AS mk WHERE mi.movie_id = mk.movie_id AND mi.info_type_id=16 AND mk.keyword_id=7084 ;", "config": ["mi", "mk"], "meta": {"best": {"val": 0}}}
+{"tag": "69->25", "sql": "SELECT COUNT(*)::BIGINT FROM movie_info AS mi, movie_keyword AS mk, title AS t WHERE t.id = mi.movie_id AND t.id = mk.movie_id AND mi.movie_id = mk.movie_id AND mi.info_type_id=16 AND t.production_year>2000 AND t.production_year<2005 AND mk.keyword_id=7084 ;", "config": ["mi", "mk", "t"], "meta": {"best": {"val": 0}}}
+{"tag": "69->30", "sql": "SELECT COUNT(*)::BIGINT FROM movie_companies AS mc, movie_info AS mi, movie_keyword AS mk, title AS t WHERE t.id = mi.movie_id AND t.id = mc.movie_id AND t.id = mk.movie_id AND mi.movie_id = mc.movie_id AND mi.movie_id = mk.movie_id AND mc.movie_id = mk.movie_id AND mi.info_type_id=16 AND mk.keyword_id=7084 AND t.production_year>2000 AND t.production_year<2005 ;", "config": ["mc", "mi", "mk", "t"], "meta": {"best": {"val": 0}}}
+{"tag": "70->1", "sql": "SELECT COUNT(*)::BIGINT FROM cast_info AS ci ;", "config": ["ci"], "meta": {"best": {"val": 362443440.0}}}
+{"tag": "70->2", "sql": "SELECT COUNT(*)::BIGINT FROM movie_info AS mi WHERE mi.info_type_id=3 ;", "config": ["mi"], "meta": {"best": {"val": 15339090.0}}}
+{"tag": "70->3", "sql": "SELECT COUNT(*)::BIGINT FROM movie_info_idx AS mi_idx WHERE mi_idx.info_type_id=100 ;", "config": ["mi_idx"], "meta": {"best": {"val": 4599250.0}}}
+{"tag": "70->4", "sql": "SELECT COUNT(*)::BIGINT FROM movie_keyword AS mk ;", "config": ["mk"], "meta": {"best": {"val": 45239300.0}}}
+{"tag": "70->5", "sql": "SELECT COUNT(*)::BIGINT FROM title AS t WHERE t.production_year>2000 ;", "config": ["t"], "meta": {"best": {"val": 12969512.218656339}}}
+{"tag": "70->10", "sql": "SELECT COUNT(*)::BIGINT FROM movie_info AS mi, movie_info_idx AS mi_idx WHERE mi.movie_id = mi_idx.movie_id AND mi.info_type_id=3 AND mi_idx.info_type_id=100 ;", "config": ["mi", "mi_idx"], "meta": {"best": {"val": 2699005.888816709}}}
+{"tag": "70->23", "sql": "SELECT COUNT(*)::BIGINT FROM movie_info AS mi, movie_info_idx AS mi_idx, title AS t WHERE t.id = mi.movie_id AND t.id = mi_idx.movie_id AND mi.movie_id = mi_idx.movie_id AND mi.info_type_id=3 AND t.production_year>2000 AND mi_idx.info_type_id=100 ;", "config": ["mi", "mi_idx", "t"], "meta": {"best": {"val": 1184239.3233834307}}}
+{"tag": "70->30", "sql": "SELECT COUNT(*)::BIGINT FROM movie_info AS mi, movie_info_idx AS mi_idx, movie_keyword AS mk, title AS t WHERE t.id = mi.movie_id AND t.id = mi_idx.movie_id AND t.id = mk.movie_id AND mi.movie_id = mi_idx.movie_id AND mi.movie_id = mk.movie_id AND mi_idx.movie_id = mk.movie_id AND mi.info_type_id=3 AND t.production_year>2000 AND mi_idx.info_type_id=100 ;", "config": ["mi", "mi_idx", "mk", "t"], "meta": {"best": {"val": 610079.6542893094}}}
