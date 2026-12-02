@@ -9,6 +9,12 @@ from pathlib import Path
 
 
 def plot_results(results, directory):
+    # Also backfill native checkpoints produced before MSSQL normalization was restored.
+    if results['settings'].get('engine') == 'mssql' and 'summary' not in results:
+        from build_probe_exp.utils.mssql_results import normalize_results
+        settings = results['settings']
+        results = normalize_results(results, directory, threads=settings.get('threads'),
+                                    version=settings.get('version'))
     settings_keys = (
         'threads', 'effective_threads', 'modes', 'prepared_modes', 'warmups',
         'repetitions', 'timing_enabled', 'memory_limit', 'duckdb_version',
@@ -16,7 +22,7 @@ def plot_results(results, directory):
         'started_at', 'finished_at', 'cache_policy', 'measurement',
         'workload_sha256', 'subexpressions_sha256', 'xbound_estimates_sha256',
         'baseline_sources', 'measured_modes',
-        'engine', 'postgres_version', 'work_mem', 'cache_states',
+        'engine', 'postgres_version', 'mssql_version', 'work_mem', 'cache_states',
     )
     settings = {key: results['settings'][key] for key in settings_keys
                 if key in results['settings']}
