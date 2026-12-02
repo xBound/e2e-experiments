@@ -20,6 +20,13 @@ pip install -r requirements.txt
 bash experiments/build_probe/run.sh experiments/build_probe/configs/joblight_sf10.toml
 ```
 
+SQL Server uses the T-SQL runner with saved bounds only. See
+[SQL Server setup and configs](experiments/build_probe/mssql/README.md).
+
+```bash
+bash experiments/build_probe/mssql/run.sh experiments/build_probe/mssql/configs/joblight_sf10.toml --dry-run
+```
+
 ## Spilling Experiment
 
 ```bash

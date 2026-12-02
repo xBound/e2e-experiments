@@ -1,0 +1,19 @@
+# Connection details must be supplied through MSSQL_SERVER and MSSQL_DATABASE.
+engine = "mssql"
+workload = "so_dba_ceb-queries"
+modes = ["estimated", "min_estimate", "actual", "clipped"]
+warmups = 1
+timeout = 1800
+subexpressions = "workloads/so_dba_ceb/so_dba_ceb-subexpressions.jsonl"
+xbound_estimates = "est/so_dba_ceb/sf1/stock/xbound::so_dba::so_dba_ceb-subexpressions_host=hausberg_parts=1_ns=1_ub=0_l0-theta=8_hh-theta=12_heavy-limit=64_stats=vanilla_max-p=2_two-pool=1_mcv=1024.jsonl"
+schema = "so_dba"
+database_name = "so_dba"
+repetitions = 3
+identifier_case = "catalog"
+force_hash = true
+count_barrier = true
+validate_executed = true
+options = ["MAXDOP 1", "USE HINT('DISALLOW_BATCH_MODE', 'DISABLE_ROW_MODE_MEMORY_GRANT_FEEDBACK', 'DISABLE_CE_FEEDBACK')"]
+implied_not_null = "plan"
+nn_bounds = true
+# Requires --nn-bounds with the matching dumped augmented inputs.
